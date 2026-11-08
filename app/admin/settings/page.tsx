@@ -18,7 +18,8 @@ import {
   Eye,
   EyeOff,
 } from "lucide-react";
-import type { WorkspaceSettings } from "@/lib/settings";
+import type { WorkspaceSettings, AboutPolaroidItem, PinnedStravaActivity } from "@/lib/settings";
+import { Camera, Activity as ActivityIcon } from "lucide-react";
 import type { AuthUser } from "@/lib/auth";
 
 export default function AdminSettingsPage() {
@@ -92,6 +93,32 @@ export default function AdminSettingsPage() {
       setFeedback({ type: "error", message: err.message || "An error occurred while saving." });
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleStravaChange = (field: keyof PinnedStravaActivity, val: string) => {
+    if (!settings) return;
+    const current = settings.pinnedStrava || {
+      title: "Morning 5K Tempo Reset",
+      sportType: "Run",
+      distance: "5.24 km",
+      pace: "5:12 /km",
+      duration: "27m 18s",
+      date: "Recent Outdoor Session",
+      stravaUrl: "https://strava.com",
+    };
+    setSettings({
+      ...settings,
+      pinnedStrava: { ...current, [field]: val },
+    });
+  };
+
+  const handlePolaroidChange = (index: number, field: keyof AboutPolaroidItem, val: any) => {
+    if (!settings) return;
+    const polaroids = [...(settings.aboutPolaroids || [])];
+    if (polaroids[index]) {
+      polaroids[index] = { ...polaroids[index], [field]: val };
+      setSettings({ ...settings, aboutPolaroids: polaroids });
     }
   };
 
@@ -434,6 +461,158 @@ export default function AdminSettingsPage() {
                   <p className="text-[10px] text-[#22211f]/40 dark:text-white/40 mt-1 font-sans">
                     Enables viewing system health diagnostics and telemetry pings.
                   </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. About Page & Media */}
+            <div className="bg-white dark:bg-[#18191d] rounded-2xl border border-[#22211f]/10 dark:border-white/10 p-6 sm:p-8 shadow-xs space-y-8">
+              <div className="flex items-center gap-2.5 pb-4 border-b border-[#22211f]/10 dark:border-white/10">
+                <Camera className="w-5 h-5 text-[#d94e34]" />
+                <div>
+                  <h2 className="text-base font-serif font-bold text-[#22211f] dark:text-white">
+                    About Page &amp; Personal Media
+                  </h2>
+                  <p className="text-xs text-[#22211f]/60 dark:text-white/60">
+                    Configure your pinned Strava highlight and personal Polaroid photos displayed on /about.
+                  </p>
+                </div>
+              </div>
+
+              {/* Pinned Strava Activity */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <ActivityIcon className="w-4 h-4 text-orange-500" />
+                  <h3 className="font-serif font-bold text-sm text-[#22211f] dark:text-white">
+                    Pinned Strava Highlight
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+                  <div>
+                    <label className="block uppercase tracking-wider text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1.5">
+                      Activity Title
+                    </label>
+                    <input
+                      type="text"
+                      disabled={!canSave}
+                      value={settings.pinnedStrava?.title || ""}
+                      onChange={(e) => handleStravaChange("title", e.target.value)}
+                      placeholder="e.g. Morning 5K Tempo Reset"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#f6f4ee] dark:bg-[#121316] border border-[#22211f]/10 dark:border-white/10 text-[#22211f] dark:text-white focus:outline-hidden focus:border-[#d94e34]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block uppercase tracking-wider text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1.5">
+                      Distance
+                    </label>
+                    <input
+                      type="text"
+                      disabled={!canSave}
+                      value={settings.pinnedStrava?.distance || ""}
+                      onChange={(e) => handleStravaChange("distance", e.target.value)}
+                      placeholder="e.g. 5.24 km"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#f6f4ee] dark:bg-[#121316] border border-[#22211f]/10 dark:border-white/10 text-[#22211f] dark:text-white focus:outline-hidden focus:border-[#d94e34]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block uppercase tracking-wider text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1.5">
+                      Pace / Duration
+                    </label>
+                    <input
+                      type="text"
+                      disabled={!canSave}
+                      value={settings.pinnedStrava?.pace || ""}
+                      onChange={(e) => handleStravaChange("pace", e.target.value)}
+                      placeholder="e.g. 5:12 /km"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#f6f4ee] dark:bg-[#121316] border border-[#22211f]/10 dark:border-white/10 text-[#22211f] dark:text-white focus:outline-hidden focus:border-[#d94e34]"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block uppercase tracking-wider text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1.5">
+                      Strava URL
+                    </label>
+                    <input
+                      type="url"
+                      disabled={!canSave}
+                      value={settings.pinnedStrava?.stravaUrl || ""}
+                      onChange={(e) => handleStravaChange("stravaUrl", e.target.value)}
+                      placeholder="https://strava.com/activities/..."
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#f6f4ee] dark:bg-[#121316] border border-[#22211f]/10 dark:border-white/10 text-[#22211f] dark:text-white focus:outline-hidden focus:border-[#d94e34]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block uppercase tracking-wider text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1.5">
+                      Date / Note
+                    </label>
+                    <input
+                      type="text"
+                      disabled={!canSave}
+                      value={settings.pinnedStrava?.date || ""}
+                      onChange={(e) => handleStravaChange("date", e.target.value)}
+                      placeholder="e.g. Recent Session"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#f6f4ee] dark:bg-[#121316] border border-[#22211f]/10 dark:border-white/10 text-[#22211f] dark:text-white focus:outline-hidden focus:border-[#d94e34]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Polaroid Photo Roll Editor */}
+              <div className="space-y-4 pt-4 border-t border-[#22211f]/10 dark:border-white/10">
+                <h3 className="font-serif font-bold text-sm text-[#22211f] dark:text-white">
+                  Tactile Polaroid Photo Roll (4 Items)
+                </h3>
+                <div className="space-y-4">
+                  {(settings.aboutPolaroids || []).map((pol, idx) => (
+                    <div
+                      key={pol.id || idx}
+                      className="p-4 rounded-xl border border-[#22211f]/10 dark:border-white/10 bg-[#f6f4ee]/50 dark:bg-[#121316]/50 space-y-3 text-xs"
+                    >
+                      <div className="flex items-center justify-between font-mono text-[11px] font-bold text-[#d94e34]">
+                        <span>POLAROID #{idx + 1}</span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block font-mono uppercase text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1">
+                            Image URL
+                          </label>
+                          <input
+                            type="text"
+                            disabled={!canSave}
+                            value={pol.imageUrl}
+                            onChange={(e) => handlePolaroidChange(idx, "imageUrl", e.target.value)}
+                            placeholder="https://... or /images/..."
+                            className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#18191d] border border-[#22211f]/10 dark:border-white/10 font-mono text-[11px]"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-mono uppercase text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1">
+                            Location or Subtitle
+                          </label>
+                          <input
+                            type="text"
+                            disabled={!canSave}
+                            value={pol.locationOrDate || ""}
+                            onChange={(e) => handlePolaroidChange(idx, "locationOrDate", e.target.value)}
+                            placeholder="e.g. Cycling & Roads // 6:00 AM"
+                            className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#18191d] border border-[#22211f]/10 dark:border-white/10 font-mono text-[11px]"
+                          />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className="block font-mono uppercase text-[10px] text-[#22211f]/60 dark:text-white/60 mb-1">
+                            Handwritten Caption
+                          </label>
+                          <input
+                            type="text"
+                            disabled={!canSave}
+                            value={pol.caption}
+                            onChange={(e) => handlePolaroidChange(idx, "caption", e.target.value)}
+                            placeholder="e.g. Early morning trail kilometers & road resets."
+                            className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#18191d] border border-[#22211f]/10 dark:border-white/10 font-sans"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

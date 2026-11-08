@@ -1,5 +1,24 @@
 import { prisma } from "./prisma";
 
+export interface AboutPolaroidItem {
+  id: string;
+  imageUrl: string;
+  caption: string;
+  locationOrDate?: string;
+  rotation?: number;
+  linkUrl?: string;
+}
+
+export interface PinnedStravaActivity {
+  title: string;
+  sportType: string; // "Run" | "Ride" | "Workout"
+  distance: string; // e.g. "5.2 km"
+  pace: string; // e.g. "5:12 /km"
+  duration: string; // e.g. "26m 40s"
+  date: string; // e.g. "Recent Activity"
+  stravaUrl: string;
+}
+
 export interface WorkspaceSettings {
   displayName: string;
   headline: string;
@@ -19,6 +38,8 @@ export interface WorkspaceSettings {
     adminPasscode: string;
     devPasscode: string;
   };
+  aboutPolaroids?: AboutPolaroidItem[];
+  pinnedStrava?: PinnedStravaActivity;
   lastUpdated: string;
 }
 
@@ -40,6 +61,49 @@ let memorySettings: WorkspaceSettings = {
     superAdminPasscode: "super123",
     adminPasscode: "admin123",
     devPasscode: "dev123",
+  },
+  aboutPolaroids: [
+    {
+      id: "polaroid-1",
+      imageUrl: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80",
+      caption: "Early morning trail kilometers & road resets.",
+      locationOrDate: "Cycling & Roads // 6:00 AM",
+      rotation: -2,
+      linkUrl: "https://instagram.com",
+    },
+    {
+      id: "polaroid-2",
+      imageUrl: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=600&q=80",
+      caption: "Court time: quick reflexes, smashes & zero screens.",
+      locationOrDate: "Weekend Badminton Sessions",
+      rotation: 1.5,
+      linkUrl: "https://instagram.com",
+    },
+    {
+      id: "polaroid-3",
+      imageUrl: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
+      caption: "Distortion pedals, heavy riffs & late night focus.",
+      locationOrDate: "Royal Blood / Linkin Park / Tool",
+      rotation: -1,
+      linkUrl: "https://instagram.com",
+    },
+    {
+      id: "polaroid-4",
+      imageUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
+      caption: "Cohort debates, case breakdowns & building ventures.",
+      locationOrDate: "Masters' Union // Gurugram",
+      rotation: 2,
+      linkUrl: "https://instagram.com",
+    },
+  ],
+  pinnedStrava: {
+    title: "Morning 5K Tempo Reset",
+    sportType: "Run",
+    distance: "5.24 km",
+    pace: "5:12 /km",
+    duration: "27m 18s",
+    date: "Recent Outdoor Session",
+    stravaUrl: "https://strava.com",
   },
   lastUpdated: "2026-09-10",
 };
