@@ -21,7 +21,7 @@ export type Loc = { k: number; d: number; s: number };
  *  - otherwise at the chalk tip.
  * Below the desktop layout there are no scenes and no perches, so he just follows the trail.
  */
-export function getTarget(geo: Geometry, progress: number, trailLen: number, station: number): Loc {
+export function getTarget(geo: Geometry, progress: number, trailLen: number, stationFor: (k: number) => number): Loc {
   const line = innerHeight * 0.6;
   const rs = geo.routes;
   const roaming = !!rs[0] && !!geo.perches[0] && !!geo.perches[1];
@@ -31,7 +31,7 @@ export function getTarget(geo: Geometry, progress: number, trailLen: number, sta
     const b = r.el.getBoundingClientRect();
     return line >= b.top + b.height / 2 && line <= b.bottom + 40;
   });
-  if (hit >= 0) return { k: hit, d: rs[hit]!.stops[station], s: 0 };
+  if (hit >= 0) return { k: hit, d: rs[hit]!.stops[stationFor(hit)], s: 0 };
 
   if (rs[0]) {
     const b = rs[0].el.getBoundingClientRect();
@@ -46,7 +46,7 @@ export function getTarget(geo: Geometry, progress: number, trailLen: number, sta
   geo.islands.forEach((r, i) => {
     if (r && line >= r.el.getBoundingClientRect().top + r.el.getBoundingClientRect().height / 2) island = i;
   });
-  if (roaming && island >= 0) return { k: ISLAND + island, d: geo.islands[island]!.stops[station], s: 0 };
+  if (roaming && island >= 0) return { k: ISLAND + island, d: geo.islands[island]!.stops[stationFor(ISLAND + island)], s: 0 };
 
   if (roaming && progress >= 0.999) return { k: AT.NEXT, d: 0, s: trailLen };
   return { k: AT.TRAIL, d: 0, s: trailLen * progress };

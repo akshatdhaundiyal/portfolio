@@ -8,7 +8,7 @@ import PersonalTrajectory from "@/components/about/PersonalTrajectory";
 import MusicRow from "@/components/about/MusicRow";
 import StravaRow from "@/components/about/StravaRow";
 import { SAMPLE_RUN_ACTIVITY, SAMPLE_RUN_ROUTE } from "@/lib/data/runSample";
-import DowntimeCassette from "@/components/about/DowntimeCassette";
+import DowntimeRoom from "@/components/about/downtime/DowntimeRoom";
 import PolaroidRoll from "@/components/about/PolaroidRoll";
 import { getWorkspaceSettings } from "@/lib/settings";
 import WalkerStage from "@/components/about/walker/WalkerStage";
@@ -119,7 +119,7 @@ export default async function AboutPage() {
 
       {/* 4. Downtime Cassette: Screen & Print */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h2 className="font-chalk text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-[#ece5d8]">
             Downtime &amp; Brain Diet
           </h2>
@@ -127,7 +127,7 @@ export default async function AboutPage() {
             ~ House M.D., anime &amp; page-turners
           </span>
         </div>
-        <DowntimeCassette />
+        <DowntimeRoom />
       </section>
 
       {/* 5. Tactile Polaroid Photo Roll */}
