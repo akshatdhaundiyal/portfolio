@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Bookshelf from "@/components/about/downtime/Bookshelf";
+import Bookshelf, { Sketch } from "@/components/about/downtime/Bookshelf";
 import TvScreen from "@/components/about/downtime/TvScreen";
 
 /**
@@ -32,10 +32,18 @@ export default function DowntimeRoom() {
             <path className="clock-hr" d="M 20,20 V 11" />
             <path className="clock-min" d="M 20,20 V 6" />
           </svg>
-          {/* Couch, facing the TV */}
-          <svg viewBox="0 0 130 64" aria-hidden="true" className="absolute bottom-0 left-[54px] h-16 w-[130px] text-neutral-700 dark:text-[#ece5d8]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round">
-            <path d="M 30,50 H 118 V 62 H 30 Z M 10,12 H 30 V 62 H 10 Z M 108,34 H 124 V 62 H 108 Z" className="fill-[#f6f4ee] dark:fill-[#121316]" />
-          </svg>
+          {/* A rug, then the couch facing the TV, with a pillow */}
+          <Sketch vw={170} vh={10} shapes={[{ rect: [2, 2, 166, 6] }]} stroke="#d94e34" seed={21} className="absolute -bottom-1 left-4 h-2.5 w-[170px]" />
+          <Sketch
+            vw={130}
+            vh={64}
+            shapes={[{ path: "M 30,48 H 118 V 62 H 30 Z" }, { path: "M 10,12 H 30 V 62 H 10 Z" }, { path: "M 108,32 H 124 V 62 H 108 Z" }, { line: [74, 48, 74, 62] }]}
+            fill="#6366f188"
+            seed={31}
+            boil
+            className="absolute bottom-0 left-[54px] h-16 w-[130px] text-neutral-700 dark:text-[#ece5d8]"
+          />
+          <Sketch vw={26} vh={26} shapes={[{ path: "M 4,22 L 8,4 H 22 L 20,22 Z" }]} stroke="#eab308" fill="#eab30888" seed={41} className="absolute bottom-3 left-[96px] h-6 w-6" />
         </div>
 
         {/* The TV on its console */}
@@ -44,11 +52,13 @@ export default function DowntimeRoom() {
             <TvScreen onInteract={() => setUsing("tv")} />
           </div>
           <div className="mx-auto h-3 w-14 border-x-2 border-neutral-800 dark:border-[#ece5d8]/80" />
-          <div className="mx-auto hidden h-10 w-[88%] rounded-sm border-2 border-neutral-800 dark:border-[#ece5d8]/80 lg:block" />
+          <div className="relative mx-auto hidden h-10 w-[88%] text-neutral-800 dark:text-[#ece5d8]/80 lg:block">
+            <Sketch vw={100} vh={40} shapes={[{ rect: [1, 1, 98, 38] }, { line: [30, 1, 30, 39] }, { line: [60, 1, 60, 39] }]} seed={51} stretch boil className="absolute inset-0 h-full w-full" />
+          </div>
         </div>
 
         {/* The floor */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden border-b-2 border-neutral-700/60 dark:border-[#ece5d8]/60 lg:block" />
+        <Sketch vw={100} vh={6} shapes={[{ line: [0, 3, 100, 3] }]} seed={61} stretch className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-1.5 w-full text-neutral-700/70 dark:text-[#ece5d8]/70 lg:block" />
 
         {/* Where he stands (desktop): on the couch (watching), and at the shelf (reading) */}
         <div data-stand="act" className="absolute bottom-3 left-[calc(34%+128px)] hidden h-0 w-0 lg:block" />
