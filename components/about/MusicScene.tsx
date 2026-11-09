@@ -1,8 +1,7 @@
 import React from "react";
 import SceneFrame from "@/components/about/SceneFrame";
 import { ISLANDS } from "@/components/about/walker/sceneConfig";
-
-export type Genre = "rock" | "electronic";
+import type { Genre } from "@/lib/data/music";
 
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 
