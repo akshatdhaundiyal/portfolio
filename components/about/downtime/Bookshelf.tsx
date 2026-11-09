@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import rough from "roughjs";
 import { BOOKS, activeStatus, shelvesInUse, type Book } from "@/lib/data/interests";
 
@@ -67,14 +67,120 @@ export function Sketch({ vw, vh, shapes, seed = 1, stroke = "currentColor", fill
   );
 }
 
+const PAGE = "border-2 border-neutral-700/60 bg-[#fcfbf9] text-neutral-800 dark:border-[#ece5d8]/60 dark:bg-[#1a1d28] dark:text-[#ece5d8]";
+const FACE = `absolute inset-0 flex flex-col gap-2 overflow-hidden p-3 [backface-visibility:hidden] sm:p-4 ${PAGE}`;
+const LEAF = "absolute right-0 top-0 h-full w-1/2 origin-left transition-transform duration-[900ms] ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none";
+
+/** Writes a text in sentence by sentence */
+const WriteIn = ({ text, delay }: { text: string; delay: number }) => (
+  <p className="font-sans text-[11px] leading-relaxed sm:text-sm">
+    {(text.match(/[^.!?]+[.!?]*\s*/g) ?? [text]).map((sentence, i) => (
+      <span key={i} className="write-in" style={{ animationDelay: `${delay + i * 0.45}s` }}>
+        {sentence}
+      </span>
+    ))}
+  </p>
+);
+
+/**
+ * A book pulled off the shelf: it flies to the middle, its cover swings open onto a title page and the blurb, and
+ * turning the page shows your own note (if the book has one).
+ */
+function OpenBook({ book, origin, onClose }: { book: Book; origin: { dx: number; dy: number }; onClose: () => void }) {
+  const [opened, setOpened] = useState(false);
+  const [turned, setTurned] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const status = activeStatus(book.status);
+  const s = spine(book);
+
+  useEffect(() => {
+    ref.current?.focus();
+    const t = setTimeout(() => setOpened(true), 650);
+    return () => clearTimeout(t);
+  }, []);
+
+  const close = () => {
+    setClosing(true);
+    setTimeout(onClose, 300);
+  };
+
+  return (
+    <div
+      ref={ref}
+      role="dialog"
+      aria-modal="true"
+      aria-label={book.title}
+      tabIndex={-1}
+      onKeyDown={(e) => e.key === "Escape" && close()}
+      onClick={close}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 outline-none"
+    >
+      <div onClick={(e) => e.stopPropagation()} style={{ "--dx": `${origin.dx}px`, "--dy": `${origin.dy}px` } as React.CSSProperties} className={`relative ${closing ? "book-out" : "book-pull"}`}>
+        <button type="button" onClick={close} aria-label="Close" className="absolute -top-9 right-0 font-chalk text-3xl text-white/80 hover:text-[#ff7860]">
+          ×
+        </button>
+        <div style={{ perspective: 1600 }}>
+          <div
+            style={{ transform: opened ? "none" : "translateX(-25%)" }}
+            className="relative h-[min(60vh,360px)] w-[min(88vw,540px)] transition-transform duration-700 ease-out [transform-style:preserve-3d] motion-reduce:transition-none"
+          >
+            {/* Right-hand page underneath: your note */}
+            <div className={`absolute right-0 top-0 h-full w-1/2 rounded-r-md p-3 sm:p-4 ${PAGE}`}>
+              {turned && book.note && <WriteIn text={book.note} delay={0.5} />}
+            </div>
+
+            {/* Leaf 1: the cover (front) and the title page (back) */}
+            <div className={`${LEAF} rounded-r-md`} style={{ transform: `translateZ(${opened ? 1 : 3}px) rotateY(${opened ? -180 : 0}deg)` }}>
+              <div className={`${FACE} items-center justify-center rounded-r-md text-center`} style={{ background: `${s.color}22`, borderColor: s.color }}>
+                <Sketch vw={100} vh={140} shapes={[{ rect: [8, 8, 84, 124] }, { path: "M 50,40 L 70,62 L 50,84 L 30,62 Z" }]} stroke={s.color} fill={`${s.color}66`} seed={s.seed} stretch className="pointer-events-none absolute inset-0 h-full w-full" />
+                <h4 className="relative mt-24 font-chalk text-lg font-bold leading-tight text-neutral-900 dark:text-white sm:text-2xl">{book.title}</h4>
+                <span className="relative font-handwritten text-xs sm:text-sm">{book.author}</span>
+              </div>
+              <div className={`${FACE} rounded-l-md [transform:rotateY(180deg)]`}>
+                <div className="flex flex-wrap items-center gap-2 font-handwritten text-xs font-bold text-[#d94e34] dark:text-[#ff7860]">
+                  <span>{book.shelf}</span>
+                  {status && <span className="rounded-full bg-[#d94e34]/15 px-2 py-0.5">{status.state === "reading" ? "reading now" : status.state}</span>}
+                </div>
+                <h4 className="font-chalk text-lg font-bold leading-tight text-neutral-900 dark:text-white sm:text-2xl">{book.title}</h4>
+                <span className="font-handwritten text-xs text-neutral-500 sm:text-sm dark:text-neutral-400">by {book.author}</span>
+                {book.rating && <span className="font-chalk text-lg text-amber-500">{"★".repeat(book.rating)}</span>}
+              </div>
+            </div>
+
+            {/* Leaf 2: the blurb (front) and a "my take" heading (back), turned by the button */}
+            <div className={`${LEAF} rounded-r-md`} style={{ transform: `translateZ(${turned ? 3 : 2}px) rotateY(${turned ? -180 : 0}deg)` }}>
+              <div className={`${FACE} rounded-r-md`}>
+                <span className="font-handwritten text-xs font-bold text-neutral-500 dark:text-neutral-400">The story</span>
+                {opened && <WriteIn text={book.blurb} delay={0.3} />}
+                {book.note && (
+                  <button type="button" onClick={() => setTurned(true)} className="mt-auto self-end font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
+                    my take →
+                  </button>
+                )}
+              </div>
+              <div className={`${FACE} rounded-l-md [transform:rotateY(180deg)]`}>
+                <h4 className="font-chalk text-lg font-bold text-neutral-900 dark:text-white sm:text-2xl">My take</h4>
+                <Sketch vw={60} vh={20} shapes={[{ line: [2, 10, 58, 10] }]} stroke="#d94e34" seed={s.seed} className="h-4 w-24" />
+                <button type="button" onClick={() => setTurned(false)} className="mt-auto self-start font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
+                  ← back
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * The downtime bookshelf: one shelf per `shelf` name in the data, drawn in chalk. Hover wiggles a book, a bookmark
- * marks the one you are reading, and clicking opens it to show your blurb. `onInteract` tells the room you went
- * to the shelf.
+ * marks the one you are reading, and clicking pulls it off the shelf and opens it. `onInteract` tells the room you
+ * went to the shelf.
  */
 export default function Bookshelf({ onInteract }: { onInteract?: () => void }) {
-  const [open, setOpen] = useState<Book | null>(null);
-  const openStatus = open && activeStatus(open.status);
+  const [open, setOpen] = useState<{ book: Book; dx: number; dy: number } | null>(null);
 
   return (
     <div className="relative px-3 pb-1 pt-3 text-neutral-700 dark:text-[#ece5d8]/80">
@@ -98,14 +204,19 @@ export default function Bookshelf({ onInteract }: { onInteract?: () => void }) {
             {BOOKS.filter((b) => b.shelf === shelf).map((book) => {
               const s = spine(book);
               const reading = !!activeStatus(book.status);
+              // The slot of the book that is out stays as a dashed outline
+              if (open?.book.title === book.title) {
+                return <span key={book.title} aria-hidden="true" style={{ width: s.width, height: s.height }} className="shrink-0 rounded-t-sm border-2 border-dashed border-current opacity-30" />;
+              }
               return (
                 <button
                   key={book.title}
                   type="button"
                   aria-label={`${book.title} by ${book.author}`}
-                  onClick={() => {
+                  onClick={(e) => {
                     onInteract?.();
-                    setOpen(book);
+                    const r = e.currentTarget.getBoundingClientRect();
+                    setOpen({ book, dx: r.left + r.width / 2 - innerWidth / 2, dy: r.top + r.height / 2 - innerHeight / 2 });
                   }}
                   style={{ width: s.width, height: s.height }}
                   className="spine group relative shrink-0 origin-bottom focus-visible:-translate-y-2"
@@ -126,28 +237,7 @@ export default function Bookshelf({ onInteract }: { onInteract?: () => void }) {
         </div>
       ))}
 
-      {/* The opened book */}
-      {open && (
-        <div
-          role="dialog"
-          aria-label={open.title}
-          className="book-open absolute inset-x-2 bottom-2 z-10 space-y-1.5 rounded-lg border-2 border-neutral-700/70 bg-[#fcfbf9] p-3 shadow-xl dark:border-[#ece5d8]/70 dark:bg-[#1a1d28]"
-        >
-          <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="absolute right-2 top-1 font-chalk text-lg text-neutral-500 hover:text-[#d94e34]">
-            ×
-          </button>
-          <div className="flex items-center gap-2 font-handwritten text-xs font-bold text-[#d94e34] dark:text-[#ff7860]">
-            <span>{open.shelf}</span>
-            {openStatus && <span className="rounded-full bg-[#d94e34]/15 px-2 py-0.5">{openStatus.state === "reading" ? "reading now" : openStatus.state}</span>}
-          </div>
-          <h4 className="pr-5 font-chalk text-xl font-bold leading-tight text-neutral-900 dark:text-white">{open.title}</h4>
-          <div className="flex items-center justify-between font-handwritten text-sm text-neutral-500 dark:text-neutral-400">
-            <span>by {open.author}</span>
-            {open.rating && <span className="font-chalk text-amber-500">{"★".repeat(open.rating)}</span>}
-          </div>
-          <p className="font-sans text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">{open.blurb}</p>
-        </div>
-      )}
+      {open && <OpenBook book={open.book} origin={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }
