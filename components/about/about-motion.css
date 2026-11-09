@@ -379,6 +379,23 @@
 .mt-spin { transform-box: fill-box; transform-origin: center; animation: poSpin 7s linear infinite; }
 .mt-bob { animation: mtBob 0.6s ease-in-out infinite alternate; }
 
+/* Home hero: the stickman writes a word on the board; a messy-to-decision sketch draws itself on a loop */
+@keyframes chalkWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes chalkWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+@keyframes walkWrite {
+  0%, 100% { transform: rotate(-112deg); }
+  50% { transform: rotate(-88deg); }
+}
+@keyframes sketchLoop {
+  0% { stroke-dashoffset: 1; }
+  14%, 88% { stroke-dashoffset: 0; }
+  96%, 100% { stroke-dashoffset: 1; }
+}
+.chalk-write { display: inline-block; animation: chalkWrite 1s steps(16) both; }
+.chalk-wipe { display: inline-block; animation: chalkWipe 0.45s ease-in both; }
+.walker[data-pose="write"] .arm-r { animation: walkWrite 0.28s ease-in-out infinite; }
+.sk { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketchLoop 9s ease-in-out infinite both; animation-delay: var(--d); }
+
 /* Strava row: the route draws in once the scene is on screen, kilometre markers pop along it */
 @keyframes scRouteDraw { to { stroke-dashoffset: 0; } }
 @keyframes scKmPop {
@@ -500,8 +517,9 @@
 
 /* Reduced motion: every looping or scroll-driven animation above shows its finished still instead */
 @media (prefers-reduced-motion: reduce) {
-  .banner-drop, .banner-sway, .mt-spin, .mt-bob, .walker[data-pose="sing"] .walker-hop, .walker[data-pose="sway"] .walker-hop, .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
+  .chalk-write, .chalk-wipe, .sk, .walker[data-pose="write"] .arm-r, .banner-drop, .banner-sway, .mt-spin, .mt-bob, .walker[data-pose="sing"] .walker-hop, .walker[data-pose="sway"] .walker-hop, .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
   .boil-b { opacity: 0; }
+  .sk { stroke-dashoffset: 0; }
   .lcd-marquee > span + span { display: none; }
   .poster [class^="po-"], .tv-progress { animation: none !important; }
   .walker[data-pose="watch"] .walker-hop { animation: none; }
