@@ -13,6 +13,8 @@ import ChalkButton from "@/components/chalk/ChalkButton";
 import { getAllProjects } from "@/lib/projects";
 import { getAllBlogs } from "@/lib/blogs";
 import { getWorkspaceSettings } from "@/lib/settings";
+import Doodle, { type DoodleName } from "@/components/about/Doodle";
+import { Sketch } from "@/components/about/downtime/Bookshelf";
 import "@/components/about/about-motion.css"; // the hero stickman and its sketch
 
 export const metadata: Metadata = {
@@ -39,6 +41,13 @@ export default async function HomePage() {
 
   const otherWorkProjects = projects.filter((p) => p.section === "other-work");
 
+  // Three ways in: whoever you are, one of these is yours
+  const paths: { icon: DoodleName; title: string; line: string; href: string; accent: string }[] = [
+    { icon: "briefcase", title: "Hire me", line: "The CV, and the road that got me here", href: "/resume", accent: "#d94e34" },
+    { icon: "chip", title: "Work with me", line: "Have a messy data problem? Say hi", href: `mailto:${settings.contactEmail || "akshatdhaundiyal@gmail.com"}`, accent: "#10b981" },
+    { icon: "book", title: "Read my thinking", line: "Papers and dispatches on shipping ML", href: "/blog", accent: "#06b6d4" },
+  ];
+
   return (
     <div className="relative space-y-20 sm:space-y-28 pb-24">
       {/* 3D Neural-Terrain & Chalk Dust Background */}
@@ -49,8 +58,21 @@ export default async function HomePage() {
         <HeroSection />
       </div>
 
-      {/* 2. Featured Systems Index (All 3 core architectures with live blueprints & deep-dive CTAs) */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. Three ways in */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-5 sm:grid-cols-3">
+        {paths.map((path, i) => (
+          <Link key={path.title} href={path.href} className="group relative block p-5 transition-transform duration-200 hover:-translate-y-1.5 hover:rotate-1">
+            <Sketch vw={100} vh={100} shapes={[{ rect: [2, 2, 96, 96] }]} stroke={path.accent} seed={i * 13 + 5} stretch className="pointer-events-none absolute inset-0 h-full w-full" />
+            <Doodle name={path.icon} className="h-8 w-8" />
+            <span className="mt-2 block font-chalk text-xl font-bold text-neutral-900 dark:text-[#f4ede2]">{path.title}</span>
+            <span className="mt-1 block font-handwritten text-sm text-neutral-600 dark:text-neutral-400">{path.line}</span>
+            <ArrowRight className="mt-2 h-4 w-4 transition-transform group-hover:translate-x-1" style={{ color: path.accent }} />
+          </Link>
+        ))}
+      </section>
+
+      {/* 3. Featured Systems: one flagship across the full width, the other two side by side */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkSectionHeading
           title="Featured Systems"
           symbol="▶"
@@ -59,21 +81,22 @@ export default async function HomePage() {
           actionLink={{ href: "/work", label: "All Works" }}
         />
 
-        <div className="space-y-8">
-          {flagshipProjects.map((project) => (
-            <SlateProjectCard key={project.id} project={project} />
+        {flagshipProjects[0] && <SlateProjectCard project={flagshipProjects[0]} variant="featured" />}
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          {flagshipProjects.slice(1).map((project) => (
+            <SlateProjectCard key={project.id} project={project} variant="compact" />
           ))}
         </div>
       </section>
 
-      {/* 3. Exploratory Works (Curated 2 items) */}
+      {/* 4. Exploratory Works (Curated 2 items) */}
       {otherWorkProjects.length > 0 && (
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <OtherWorkList projects={otherWorkProjects} limit={2} />
         </section>
       )}
 
-      {/* 4. Selected Technical Papers & System Dispatches */}
+      {/* 5. Selected Technical Papers & System Dispatches */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <ChalkSectionHeading
           title="Writing & Papers"
@@ -90,7 +113,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Executive Snapshot (Concise, punchy replacement for 4-paragraph bio dump) */}
+      {/* 6. Executive Snapshot (Concise, punchy replacement for 4-paragraph bio dump) */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkCard variant="slate" cornerTicks accentColor="#d94e34">
           <div className="p-8 sm:p-10 space-y-6">

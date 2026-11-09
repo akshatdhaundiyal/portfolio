@@ -15,13 +15,17 @@ interface SlateProjectCardProps {
   project: ProjectItem;
   blueprintSlot?: ReactNode;
   caseStudyUrl?: string;
+  /** featured: a bigger headline for the flagship. compact: no blueprint, just the story and links (home page grid). */
+  variant?: "full" | "featured" | "compact";
 }
 
 export default function SlateProjectCard({
   project,
   blueprintSlot,
   caseStudyUrl,
+  variant = "full",
 }: SlateProjectCardProps) {
+  const compact = variant === "compact";
   const [activeTab, setActiveTab] = useState<"blueprint" | "impact">("blueprint");
 
   // Determine the primary deep-dive destination
@@ -59,11 +63,11 @@ export default function SlateProjectCard({
       variant="slate"
       accentColor={project.accentColor}
       cornerTicks
-      className="my-8"
+      className={compact ? "h-full" : "my-8"}
     >
       <div className="p-6 sm:p-8 space-y-6">
         {/* Card Header: Category, Role, and Metric Callout */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div className={`flex flex-col gap-4 ${compact ? "" : "sm:flex-row sm:items-start justify-between"}`}>
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2.5 font-mono text-xs">
               <span
@@ -82,7 +86,7 @@ export default function SlateProjectCard({
               </span>
             </div>
 
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight mt-1">
+            <h3 className={`font-serif font-bold text-neutral-900 dark:text-white tracking-tight mt-1 ${variant === "featured" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>
               {project.title}
             </h3>
 
@@ -107,6 +111,7 @@ export default function SlateProjectCard({
         </div>
 
         {/* View Switcher: Chalk Blueprint vs Executive Impact */}
+        {!compact && (
         <div className="flex items-center gap-2 border-b border-black/10 dark:border-white/[0.08] pb-3">
           <button
             type="button"
@@ -134,9 +139,12 @@ export default function SlateProjectCard({
             <span>Executive Narrative &amp; Tradeoffs</span>
           </button>
         </div>
+        )}
 
         {/* Tab Content */}
-        {activeTab === "blueprint" ? (
+        {compact ? (
+          <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed font-sans">{project.summary}</p>
+        ) : activeTab === "blueprint" ? (
           <div className="transition-all duration-300">
             {renderBlueprint()}
           </div>
@@ -160,7 +168,7 @@ export default function SlateProjectCard({
         {/* Tech Stack Pills & Action Links */}
         <div className="pt-4 border-t border-black/10 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-1.5">
-            {project.techStack.map((tech) => (
+            {project.techStack.slice(0, compact ? 4 : undefined).map((tech) => (
               <span
                 key={tech}
                 className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.08] text-neutral-700 dark:text-neutral-300"
