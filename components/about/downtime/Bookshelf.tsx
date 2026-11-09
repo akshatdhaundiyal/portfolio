@@ -67,7 +67,14 @@ export function Sketch({ vw, vh, shapes, seed = 1, stroke = "currentColor", fill
   );
 }
 
-const PAGE = "border-2 border-neutral-700/60 bg-[#fcfbf9] text-neutral-800 dark:border-[#ece5d8]/60 dark:bg-[#1a1d28] dark:text-[#ece5d8]";
+// Doodles for the title page: a planet, a lightbulb and a magnifier. The title picks one.
+const DOODLES: Shape[][] = [
+  [{ path: "M 40,20 C 52,20 60,28 60,40 C 60,52 52,60 40,60 C 28,60 20,52 20,40 C 20,28 28,20 40,20 Z" }, { path: "M 6,52 C 30,34 60,30 76,26" }, { path: "M 12,14 L 14,18 M 68,62 L 70,66" }],
+  [{ path: "M 40,14 C 56,14 62,34 50,46 L 50,54 H 30 L 30,46 C 18,34 24,14 40,14 Z" }, { path: "M 32,60 H 48 M 34,66 H 46" }, { path: "M 40,4 V 8 M 14,20 L 18,23 M 66,20 L 62,23" }],
+  [{ path: "M 34,14 C 48,14 56,24 56,36 C 56,48 46,58 34,58 C 22,58 12,48 12,36 C 12,24 22,14 34,14 Z" }, { path: "M 50,52 L 70,72" }, { path: "M 26,30 C 30,24 38,24 42,28" }],
+];
+
+const PAGE ="border-2 border-neutral-700/60 bg-[#fcfbf9] text-neutral-800 dark:border-[#ece5d8]/60 dark:bg-[#1a1d28] dark:text-[#ece5d8]";
 const FACE = `absolute inset-0 flex flex-col gap-2 overflow-hidden p-3 [backface-visibility:hidden] sm:p-4 ${PAGE}`;
 const LEAF = "absolute right-0 top-0 h-full w-1/2 origin-left transition-transform duration-[900ms] ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none";
 
@@ -145,6 +152,7 @@ function OpenBook({ book, origin, onClose }: { book: Book; origin: { dx: number;
                 <h4 className="font-chalk text-lg font-bold leading-tight text-neutral-900 dark:text-white sm:text-2xl">{book.title}</h4>
                 <span className="font-handwritten text-xs text-neutral-500 sm:text-sm dark:text-neutral-400">by {book.author}</span>
                 {book.rating && <span className="font-chalk text-lg text-amber-500">{"★".repeat(book.rating)}</span>}
+                <Sketch vw={80} vh={80} shapes={DOODLES[s.seed % DOODLES.length]} stroke={s.color} seed={s.seed} className="sway pointer-events-none mt-auto h-20 w-20 self-center sm:h-24 sm:w-24" />
               </div>
             </div>
 
@@ -162,7 +170,8 @@ function OpenBook({ book, origin, onClose }: { book: Book; origin: { dx: number;
               <div className={`${FACE} rounded-l-md [transform:rotateY(180deg)]`}>
                 <h4 className="font-chalk text-lg font-bold text-neutral-900 dark:text-white sm:text-2xl">My take</h4>
                 <Sketch vw={60} vh={20} shapes={[{ line: [2, 10, 58, 10] }]} stroke="#d94e34" seed={s.seed} className="h-4 w-24" />
-                <button type="button" onClick={() => setTurned(false)} className="mt-auto self-start font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
+                <Sketch vw={80} vh={80} shapes={[{ path: "M 14,66 L 20,48 L 58,10 L 70,22 L 32,60 Z M 20,48 L 32,60 M 14,66 L 22,64" }, { path: "M 44,72 C 52,66 58,76 66,70 C 70,67 72,70 74,72" }]} stroke="#d94e34" seed={s.seed} className="sway pointer-events-none my-auto h-20 w-20 self-center sm:h-24 sm:w-24" />
+                <button type="button" onClick={() => setTurned(false)} className="self-start font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
                   ← back
                 </button>
               </div>
