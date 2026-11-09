@@ -2,7 +2,7 @@
 // what he does: ChapterScenes.tsx renders the marker for each stand point, and the walker hook visits
 // them in order, using the pose and facing below at each one. Coordinates are in the scene's 440x280 viewBox.
 
-export type Pose = "stand" | "tweak" | "type" | "point" | "raise" | "talk" | "scratch" | "bang" | "run" | "cheer";
+export type Pose = "stand" | "tweak" | "type" | "point" | "raise" | "talk" | "scratch" | "bang" | "run" | "cheer" | "watch" | "read";
 
 export interface Station {
   x: number;
@@ -52,6 +52,8 @@ export interface IslandConfig {
   speed?: number;
   /** Pose while moving between stations (default: the ordinary walk). */
   movePose?: Pose;
+  /** The page picks his station through the island element's data-station (the tab chosen) instead of him cycling. */
+  followTab?: boolean;
   /** Stations in visiting order. For a route scene (data-route path) the first station is the start of the
    *  route and the second its finish, and x/y are unused. */
   stations: Station[];
@@ -72,6 +74,15 @@ export const ISLANDS: IslandConfig[] = [
     stations: [
       { x: 0, y: 0, pose: "stand", facing: "right" },
       { x: 0, y: 0, pose: "cheer", facing: "left" },
+    ],
+  },
+  // Downtime room: follows what you use. On the couch watching the TV, or at the shelf reading. The stand points
+  // are markers placed in the room itself (x and y here are unused), so the room can lay out however it likes.
+  {
+    followTab: true,
+    stations: [
+      { x: 0, y: 0, pose: "watch", facing: "right" },
+      { x: 0, y: 0, pose: "read", facing: "left" },
     ],
   },
 ];

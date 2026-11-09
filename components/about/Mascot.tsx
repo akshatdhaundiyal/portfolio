@@ -103,6 +103,10 @@ export function WalkerMascot({ className = "" }: { className?: string }) {
           <rect x="10.5" y="7" width="3.6" height="7" rx="1.6" stroke="none" />
           <rect x="25.9" y="7" width="3.6" height="7" rx="1.6" stroke="none" />
         </g>
+        {/* A little book, shown only while reading at the shelf */}
+        <g className="walker-book" fill="currentColor" fillOpacity={0.25}>
+          <path d="M 29,15 L 37,14 V 25 L 29,26 Z M 33,14.5 V 25.5" />
+        </g>
         <g fill="currentColor" stroke="none">
           <circle cx="21.5" cy="10.5" r="1.1" className="mascot-eye" />
           <circle cx="25" cy="10.5" r="1.1" className="mascot-eye" />

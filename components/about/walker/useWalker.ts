@@ -43,6 +43,9 @@ export function useWalker({ stage, walker }: WalkerRefs) {
     const len = pathEl.getTotalLength();
     const measure = () => measureGeometry(stageEl, trailEl, pathEl, scenes, islandEls);
 
+    // Some islands let the page choose his station (data-station), e.g. the downtime row follows its tab
+    const forcedStation = (k: number) => (k >= ISLAND && ISLANDS[k - ISLAND]?.followTab ? Number(islandEls[k - ISLAND]?.dataset.station ?? 0) : null);
+
     let geo: Geometry = measure();
     let raf = 0;
     let lastT = 0;
@@ -51,6 +54,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
     let air: { from: Point; to: Point; t0: number; dur: number; peak: number; land: Loc } | null = null;
     let station = 0; // which of the current scene's stations he is at
     let stationTimer: ReturnType<typeof setTimeout> | undefined;
+    const stationFor = (k: number) => forcedStation(k) ?? station;
     let hopTimer: ReturnType<typeof setTimeout>;
     let walkOffTimer: ReturnType<typeof setTimeout> | undefined;
     let faceAcc = 0; // sideways travel, clamped: he only turns after ~20px of real reverse movement
@@ -147,7 +151,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
       // The scene he was in can disappear (window resized below the desktop layout): back to the trail
       if (loc.k >= 0 && !routeOf(loc.k)) loc = { k: AT.TRAIL, d: 0, s: len * progress() };
 
-      let T = getTarget(geo, progress(), len, station);
+      let T = getTarget(geo, progress(), len, stationFor);
       const cab = rs[0] ? { k: 0, d: rs[0].total, s: 0 } : null;
       const inCab = !!cab && loc.k === 0 && loc.d === cab.d;
       const atPerch = (k: number) => k === AT.HERO || k === AT.NEXT;
@@ -245,7 +249,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
 
       // After a while at one station he walks to the next (and round again) while he stays in the scene
       const stationCount = loc.k >= 0 ? (routeOf(loc.k)?.stops.length ?? 0) : 0;
-      if (done && stationCount > 1) {
+      if (done && stationCount > 1 && forcedStation(loc.k) === null) {
         stationTimer ??= setTimeout(() => {
           station = (station + 1) % stationCount;
           stationTimer = undefined;
@@ -259,7 +263,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
 
       // Pose
       const riding = loc.k === 0 && !!cab && loc.d === cab.d && truck.state !== "parked";
-      const stationPose = stationsOf(loc.k)?.[station]?.pose ?? "stand";
+      const stationPose = stationsOf(loc.k)?.[stationFor(loc.k)]?.pose ?? "stand";
       const movePose = (isIsland(loc.k) && ISLANDS[loc.k - ISLAND].movePose) || "walk";
       walkerEl.dataset.pose = moving
         ? movePose
@@ -272,7 +276,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
               : "stand";
       // At a station he faces what he is working on, whichever way he walked in; in the cab he faces left
       if (riding) walkerEl.dataset.facing = "left";
-      else if (done && loc.k >= 0) walkerEl.dataset.facing = stationsOf(loc.k)?.[station]?.facing ?? "right";
+      else if (done && loc.k >= 0) walkerEl.dataset.facing = stationsOf(loc.k)?.[stationFor(loc.k)]?.facing ?? "right";
 
       stubEl.style.opacity = loc.k === AT.TRAIL ? "0" : "1";
       raf = done ? 0 : requestAnimationFrame(frame);
@@ -315,6 +319,7 @@ export function useWalker({ stage, walker }: WalkerRefs) {
       update();
     });
     stageEl.querySelectorAll("[data-route]").forEach((p) => mo.observe(p, { attributes: true, attributeFilter: ["d"] }));
+    islandEls.forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ["data-station"] })); // a tab changed
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });

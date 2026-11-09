@@ -396,8 +396,75 @@
 .walker[data-pose="cheer"] .arm-r { animation: walkCheerR 0.5s ease-in-out 0.25s infinite alternate; }
 .walker[data-pose="cheer"] .walker-hop { animation: walkBang 0.5s ease-in-out infinite; }
 
+/* Downtime row: flickering TV light, glowing lamp; he watches seated, or reads standing with a book */
+@keyframes walkLaugh {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+.walker[data-pose="watch"] .leg-l { transform: rotate(-95deg); }
+.walker[data-pose="watch"] .leg-r { transform: rotate(-50deg); }
+.walker[data-pose="watch"] .arm-r { transform: rotate(-42deg); }
+.walker[data-pose="watch"] .arm-l { transform: rotate(-84deg); }
+.walker[data-pose="watch"] .walker-hop { animation: walkLaugh 1.4s ease-in-out infinite; }
+
+.walker-book { visibility: hidden; }
+.walker[data-pose="read"] .walker-book { visibility: visible; }
+.walker[data-pose="read"] .arm-r { transform: rotate(-65deg); }
+.walker[data-pose="read"] .arm-l { transform: rotate(-122deg); }
+
+/* Downtime TV posters: each motif animates only while its poster is active (focused) */
+@keyframes poDraw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes poFlash { 0%, 55%, 100% { opacity: 0.12; } 65%, 80% { opacity: 1; } }
+@keyframes poAura { from { transform: scaleY(0.82); } to { transform: scaleY(1.1); } }
+@keyframes poFly {
+  0% { transform: translateX(-44px); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { transform: translateX(44px); opacity: 0; }
+}
+@keyframes poSpin { to { transform: rotate(360deg); } }
+@keyframes poFlip { 0%, 40%, 60%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.05); } }
+@keyframes poRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes poBlink { 50% { opacity: 0.15; } }
+@keyframes poClap { 0%, 55%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-24deg); } }
+@keyframes tvProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.poster .po-draw { stroke-dasharray: 1; }
+.poster .po-flash { opacity: 0.7; }
+.po-aura { transform-box: fill-box; transform-origin: 50% 100%; }
+.po-flip, .po-ring { transform-box: fill-box; transform-origin: center; }
+.po-spin, .po-orbit { transform-origin: 50px 70px; }
+.po-clap { transform-origin: 18px 66px; }
+
+.poster[data-active] .po-draw { animation: poDraw 2.2s ease-in-out infinite; }
+.poster[data-active] .po-flash { animation: poFlash 1.6s ease-in-out infinite; }
+.poster[data-active] .po-aura { animation: poAura 0.9s ease-in-out infinite alternate; }
+.poster[data-active] .po-fly { animation: poFly 3s linear infinite; }
+.poster[data-active] .po-spin { animation: poSpin 8s linear infinite; }
+.poster[data-active] .po-orbit { animation: poSpin 4s linear infinite; }
+.poster[data-active] .po-flip { animation: poFlip 2.4s ease-in-out infinite; }
+.poster[data-active] .po-ring { animation: poRing 1.8s ease-out infinite; }
+.poster[data-active] .po-blink { animation: poBlink 0.8s steps(1) infinite; }
+.poster[data-active] .po-clap { animation: poClap 1.6s ease-in-out infinite; }
+
+/* The TV's idle-demo timer bar */
+.tv-progress { transform-origin: left; animation: tvProgress 5s linear both; }
+
+/* Downtime room: an opening book, and a wall clock that keeps time */
+@keyframes bookOpen {
+  from { opacity: 0; transform: perspective(600px) rotateY(-70deg) scale(0.9); }
+  to { opacity: 1; transform: perspective(600px) rotateY(0deg) scale(1); }
+}
+
+.book-open { transform-origin: left center; animation: bookOpen 0.35s ease-out both; }
+.clock-min { transform-origin: 20px 20px; animation: poSpin 60s linear infinite; }
+.clock-hr { transform-origin: 20px 20px; animation: poSpin 720s linear infinite; }
+
 /* Reduced motion: every looping or scroll-driven animation above shows its finished still instead */
 @media (prefers-reduced-motion: reduce) {
+  .book-open, .clock-min, .clock-hr { animation: none; }
+  .poster [class^="po-"], .tv-progress { animation: none !important; }
+  .walker[data-pose="watch"] .walker-hop { animation: none; }
   .sc-route, .scene[data-live] .sc-route, .sc-profile, .scene[data-live] .sc-profile { animation: none; stroke-dashoffset: 0; }
   .sc-km, .scene[data-live] .sc-km { animation: none; opacity: 1; }
   .sc-flag, .anim-bike, .anim-shuttle, .walker[data-pose="cheer"] .arm-l, .walker[data-pose="cheer"] .arm-r, .walker[data-pose="cheer"] .walker-hop { animation: none; }
