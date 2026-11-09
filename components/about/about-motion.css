@@ -456,13 +456,23 @@
   to { opacity: 1; transform: perspective(600px) rotateY(0deg) scale(1); }
 }
 
+/* Hand-drawn shimmer: two seeded drawings of the same shape swap places */
+@keyframes boilA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes boilB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+.boil-a { animation: boilA 0.9s steps(1) infinite; }
+.boil-b { animation: boilB 0.9s steps(1) infinite; }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.sway { transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes spineWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: translateY(-8px) rotate(-4deg); } 55% { transform: translateY(-8px) rotate(3deg); } 80% { transform: translateY(-8px) rotate(-1deg); } }
+.spine:hover { animation: spineWiggle 0.6s ease-in-out forwards; }
 .book-open { transform-origin: left center; animation: bookOpen 0.35s ease-out both; }
 .clock-min { transform-origin: 20px 20px; animation: poSpin 60s linear infinite; }
 .clock-hr { transform-origin: 20px 20px; animation: poSpin 720s linear infinite; }
 
 /* Reduced motion: every looping or scroll-driven animation above shows its finished still instead */
 @media (prefers-reduced-motion: reduce) {
-  .book-open, .clock-min, .clock-hr { animation: none; }
+  .book-open, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
+  .boil-b { opacity: 0; }
   .poster [class^="po-"], .tv-progress { animation: none !important; }
   .walker[data-pose="watch"] .walker-hop { animation: none; }
   .sc-route, .scene[data-live] .sc-route, .sc-profile, .scene[data-live] .sc-profile { animation: none; stroke-dashoffset: 0; }
