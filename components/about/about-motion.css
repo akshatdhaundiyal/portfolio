@@ -347,11 +347,37 @@
 }
 
 .walker-phones { visibility: hidden; }
-.walker[data-pose="scratch"] .walker-phones, .walker[data-pose="bang"] .walker-phones { visibility: visible; }
+.walker[data-pose="scratch"] .walker-phones, .walker[data-pose="bang"] .walker-phones, .walker[data-pose="sing"] .walker-phones, .walker[data-pose="sway"] .walker-phones { visibility: visible; }
 .walker[data-pose="scratch"] .arm-r { animation: walkScratch 0.35s ease-in-out infinite; }
 .walker[data-pose="bang"] .arm-r { animation: walkStrum 0.28s ease-in-out infinite; }
 .walker[data-pose="bang"] .arm-l { transform: rotate(-100deg); }
 .walker[data-pose="bang"] .walker-hop { animation: walkBang 0.5s ease-in-out infinite; }
+
+/* Music scene, per artist: singing at the mic and swaying, plus the banner's motifs */
+@keyframes walkSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes mtBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+@keyframes bannerDrop {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes bannerSway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+.walker[data-pose="sing"] .arm-r { transform: rotate(-135deg); }
+.walker[data-pose="sing"] .arm-l { transform: rotate(-22deg); }
+.walker[data-pose="sing"] .walker-hop { animation: walkLaugh 0.9s ease-in-out infinite; }
+.walker[data-pose="sway"] .walker-hop { transform-box: fill-box; transform-origin: 50% 100%; animation: walkSway 2.6s ease-in-out infinite; }
+.banner-drop { animation: bannerDrop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.banner-sway { transform-box: fill-box; transform-origin: 50% 0; animation: bannerSway 3s ease-in-out infinite alternate; }
+.mt-spin { transform-box: fill-box; transform-origin: center; animation: poSpin 7s linear infinite; }
+.mt-bob { animation: mtBob 0.6s ease-in-out infinite alternate; }
 
 /* Strava row: the route draws in once the scene is on screen, kilometre markers pop along it */
 @keyframes scRouteDraw { to { stroke-dashoffset: 0; } }
@@ -474,7 +500,7 @@
 
 /* Reduced motion: every looping or scroll-driven animation above shows its finished still instead */
 @media (prefers-reduced-motion: reduce) {
-  .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
+  .banner-drop, .banner-sway, .mt-spin, .mt-bob, .walker[data-pose="sing"] .walker-hop, .walker[data-pose="sway"] .walker-hop, .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
   .boil-b { opacity: 0; }
   .lcd-marquee > span + span { display: none; }
   .poster [class^="po-"], .tv-progress { animation: none !important; }

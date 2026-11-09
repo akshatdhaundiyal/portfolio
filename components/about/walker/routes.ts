@@ -55,8 +55,8 @@ export function measureGeometry(
 
   const routes = scenes.map((el): Route | null => {
     if (!el.offsetWidth) return null;
-    // stations in visiting order: act, act2, act3
-    const stands = ["act", "act2", "act3"].flatMap((name) => {
+    // stations in visiting order: act, act2, act3, act4
+    const stands = ["act", "act2", "act3", "act4"].flatMap((name) => {
       const marker = el.querySelector(`[data-stand="${name}"]`);
       return marker ? [at(marker)] : [];
     });
@@ -98,7 +98,7 @@ export function measureGeometry(
       });
       stands = [pts[0], pts[N]];
     } else {
-      stands = ["act", "act2", "act3"].flatMap((name) => {
+      stands = ["act", "act2", "act3", "act4"].flatMap((name) => {
         const marker = el.querySelector(`[data-stand="${name}"]`);
         return marker ? [at(marker)] : [];
       });
