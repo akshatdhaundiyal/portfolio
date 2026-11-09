@@ -1,13 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText, Compass, ExternalLink } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import Hero3DBackground from "@/components/background/Hero3DBackground";
 import SlateProjectCard from "@/components/chalk/SlateProjectCard";
 import OtherWorkList from "@/components/OtherWorkList";
 import BlogCard from "@/components/BlogCard";
-import ChalkCard from "@/components/chalk/ChalkCard";
 import ChalkSectionHeading from "@/components/chalk/ChalkSectionHeading";
 import ChalkButton from "@/components/chalk/ChalkButton";
 import { getAllProjects } from "@/lib/projects";
@@ -15,6 +14,9 @@ import { getAllBlogs } from "@/lib/blogs";
 import { getWorkspaceSettings } from "@/lib/settings";
 import Doodle, { type DoodleName } from "@/components/about/Doodle";
 import { Sketch } from "@/components/about/downtime/Bookshelf";
+import Mascot from "@/components/about/Mascot";
+import { BOOKS, SHOWS, activeStatus } from "@/lib/data/interests";
+import { PLAYLISTS } from "@/lib/data/music";
 import "@/components/about/about-motion.css"; // the hero stickman and its sketch
 
 export const metadata: Metadata = {
@@ -40,6 +42,15 @@ export default async function HomePage() {
   ].filter(Boolean) as typeof projects;
 
   const otherWorkProjects = projects.filter((p) => p.section === "other-work");
+
+  // Right now: read from the same data files as the About page, so there is nothing extra to keep up to date
+  const watching = SHOWS.find((s) => activeStatus(s.status));
+  const reading = BOOKS.find((b) => activeStatus(b.status));
+  const now: { icon: DoodleName; verb: string; title: string; note: string }[] = [
+    ...(watching ? [{ icon: "tv" as const, verb: "watching", title: watching.title, note: watching.note }] : []),
+    ...(reading ? [{ icon: "book" as const, verb: "reading", title: reading.title, note: `by ${reading.author}` }] : []),
+    { icon: "headphones", verb: "listening to", title: PLAYLISTS.rock.headline, note: "heavy rock & bass, loud" },
+  ];
 
   // Three ways in: whoever you are, one of these is yours
   const paths: { icon: DoodleName; title: string; line: string; href: string; accent: string }[] = [
@@ -113,77 +124,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Executive Snapshot (Concise, punchy replacement for 4-paragraph bio dump) */}
+      {/* 6. Right now */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ChalkCard variant="slate" cornerTicks accentColor="#d94e34">
-          <div className="p-8 sm:p-10 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/[0.08] pb-4">
-              <div className="flex items-center gap-3">
-                <span className="traditional-seal text-xs font-bold">AD</span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
-                  Executive Snapshot <span className="text-[#d94e34]">⌘</span>
-                </h2>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-                  ● MIT Manipal DSP
-                </span>
-                <span className="px-2.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-500/20">
-                  MBA Candidate
-                </span>
-              </div>
+        <ChalkSectionHeading title="Right now" symbol="✦" symbolColor="#f59e0b" note="what's on my screen, shelf and headphones" actionLink={{ href: "/about", label: "The full story" }} />
+        <div className="grid gap-5 sm:grid-cols-3">
+          {now.map((item, i) => (
+            <div key={item.verb} className="relative p-5" style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}>
+              <Sketch vw={100} vh={100} shapes={[{ rect: [2, 2, 96, 96] }]} stroke="#f59e0b" seed={i * 7 + 3} stretch className="pointer-events-none absolute inset-0 h-full w-full" />
+              <Doodle name={item.icon} className="h-7 w-7" />
+              <span className="mt-2 block font-handwritten text-sm font-bold text-[#d94e34]">{item.verb}</span>
+              <span className="block font-chalk text-lg font-bold leading-tight text-neutral-900 dark:text-[#f4ede2]">{item.title}</span>
+              <span className="mt-1 line-clamp-2 block font-sans text-xs text-neutral-600 dark:text-neutral-400">{item.note}</span>
             </div>
+          ))}
+        </div>
+      </section>
 
-            {/* 2-Sentence Punchy Positioning */}
-            <div className="font-sans text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed space-y-3">
-              <p>
-                Lead Data Scientist and MBA candidate bridging commercial unit economics with production machine learning systems. Former Lead Analytics Architect at <strong>EXL Service</strong>, engineering actuarial GLM triage engines that recovered <strong className="text-emerald-600 dark:text-emerald-400 font-mono font-bold">+$12M</strong> in commercial exposure and sub-100ms NLP threat detection microservices on Google Vertex AI.
-              </p>
-              <p className="italic font-serif text-neutral-600 dark:text-neutral-400 text-sm">
-                &ldquo;I believe the best machine learning models are the ones that make it to production, earn the trust of human underwriters, and deliver verifiable ROI.&rdquo;
-              </p>
-            </div>
-
-            {/* Quick Navigation Action Strip */}
-            <div className="pt-4 border-t border-black/10 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                <a
-                  href={settings.linkedinUrl || "https://linkedin.com/in/akshatdhaundiyal"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-                >
-                  LinkedIn
-                </a>
-                <span>•</span>
-                <a
-                  href={`https://github.com/${settings.githubUsername || "akshatdhaundiyal"}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-                >
-                  GitHub
-                </a>
-                <span>•</span>
-                <a
-                  href={`mailto:${settings.contactEmail || "akshatdhaundiyal@gmail.com"}`}
-                  className="text-[#d94e34] hover:underline font-semibold"
-                >
-                  {settings.contactEmail || "akshatdhaundiyal@gmail.com"}
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <ChalkButton href="/about" variant="secondary" icon={<Compass className="w-3.5 h-3.5" />}>
-                  Full Story &amp; Toolchain
-                </ChalkButton>
-                <ChalkButton href="/resume" variant="primary" icon={<FileText className="w-3.5 h-3.5" />}>
-                  Official CV
-                </ChalkButton>
-              </div>
-            </div>
-          </div>
-        </ChalkCard>
+      {/* 7. Closing */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Mascot className="mx-auto h-28 w-28 sm:h-36 sm:w-36" />
+        <h2 className="mt-4 font-chalk text-3xl font-bold text-neutral-900 dark:text-[#f4ede2] sm:text-5xl">Got a messy data problem?</h2>
+        <p className="mt-2 font-handwritten text-xl text-[#d94e34]">say hi, the footer has my email &darr;</p>
+        <div className="mt-6 flex justify-center">
+          <ChalkButton href="/about" variant="secondary" icon={<Compass className="w-3.5 h-3.5" />}>
+            Full Story &amp; Toolchain
+          </ChalkButton>
+        </div>
       </section>
     </div>
   );
