@@ -36,6 +36,8 @@ export interface Book {
   /** Any word: each shelf name becomes a shelf on the bookshelf. */
   shelf: string;
   blurb: string;
+  /** Your own take, shown on the second page of the opened book. Optional. */
+  note?: string;
   rating?: number; // 1-5
   status?: Status;
   sample?: true;
@@ -80,6 +82,7 @@ export const BOOKS: Book[] = [
     author: "Cixin Liu",
     shelf: "Sci-Fi",
     blurb: "Interstellar dread, cosmic sociology, and what happens when humanity sends a message into the dark forest of space.",
+    note: "Sample note: write your own take here. What stuck with you, and who should read it?",
     rating: 5,
     status: { state: "reading", asOf: "2026-11-01" },
   },
