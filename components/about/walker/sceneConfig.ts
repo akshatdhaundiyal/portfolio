@@ -2,7 +2,7 @@
 // what he does: ChapterScenes.tsx renders the marker for each stand point, and the walker hook visits
 // them in order, using the pose and facing below at each one. Coordinates are in the scene's 440x280 viewBox.
 
-export type Pose = "stand" | "tweak" | "type" | "point" | "raise" | "talk" | "scratch" | "bang" | "run" | "cheer" | "watch" | "read";
+export type Pose = "stand" | "tweak" | "type" | "point" | "raise" | "talk" | "scratch" | "bang" | "sing" | "sway" | "run" | "cheer" | "watch" | "read";
 
 export interface Station {
   x: number;
@@ -60,11 +60,15 @@ export interface IslandConfig {
 }
 
 export const ISLANDS: IslandConfig[] = [
-  // Music: scratches at the turntable with the headphones on, then headbangs in front of the speakers
+  // Music: follows the selected artist (headphones on): scratches at the turntable, headbangs in front of the
+  // speakers, sings at the mic or sways at centre stage. The player picks the station by the artist's pose.
   {
+    followTab: true,
     stations: [
       { x: 205, y: 238, pose: "scratch", facing: "left" },
       { x: 275, y: 238, pose: "bang", facing: "right" },
+      { x: 262, y: 238, pose: "sing", facing: "left" },
+      { x: 228, y: 238, pose: "sway", facing: "right" },
     ],
   },
   // Strava: runs the real route from its start to its finish, then cheers

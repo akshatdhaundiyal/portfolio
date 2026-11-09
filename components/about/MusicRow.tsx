@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import HandDrawnOvalSvg from "@/components/nav/HandDrawnOvalSvg";
 import Doodle from "@/components/about/Doodle";
 import MusicScene from "@/components/about/MusicScene";
+import { ISLANDS } from "@/components/about/walker/sceneConfig";
 import { Sketch } from "@/components/about/downtime/Bookshelf";
 import { ExternalLink } from "lucide-react";
 import { PLAYLISTS, songsOf, type Genre } from "@/lib/data/music";
@@ -17,6 +19,8 @@ interface NowPlaying {
 }
 
 const POLL_MS = 60_000;
+const IDLE_MS = 6000; // the idle demo moves to the next song on this often
+const PAUSE_AFTER_TOUCH_MS = 15000;
 const BARS = 16;
 const GENRES = Object.keys(PLAYLISTS) as Genre[];
 // Transport buttons: 20x20 icons
@@ -43,7 +47,8 @@ function Elapsed({ playing }: { playing: boolean }) {
  * The music row, as two grid cells for the page's two-column grid: a chalk-drawn Winamp-style player on the
  * left and the music scene on the right (desktop). The playlist holds the artists and songs from
  * lib/data/music.ts; nothing plays, the play button just starts and freezes the display. The scene follows the
- * genre tab. The live Spotify track (if the API is configured) sits on top of the curated rotation.
+ * genre tab and the selected artist hangs a banner and sets the stickman's pose. Left alone it plays through
+ * the playlist, like the TV in the downtime room. The live Spotify track (if the API is configured) sits on top of the curated rotation.
  */
 export default function MusicRow() {
   const [genre, setGenre] = useState<Genre>("rock");
@@ -51,6 +56,10 @@ export default function MusicRow() {
   const [playing, setPlaying] = useState(true);
   const [stops, setStops] = useState(0); // restarts the timer on stop
   const [now, setNow] = useState<NowPlaying>({ isPlaying: false, fallback: true });
+  const lastTouch = useRef(0);
+  const playerRef = useRef<HTMLDivElement>(null);
+  const onScreen = useInView(playerRef, { margin: "0px" });
+  const reduceMotion = useReducedMotion();
 
   // Poll the now-playing endpoint, but only while the tab is visible
   useEffect(() => {
@@ -72,15 +81,27 @@ export default function MusicRow() {
   const song = songs[index];
   const live = now.isPlaying && now.title;
   const select = (i: number) => {
+    lastTouch.current = Date.now();
     setIndex((i + songs.length) % songs.length);
     setStops((n) => n + 1);
     setPlaying(true);
   };
+
+  // Idle demo: play on to the next song while on screen, unpaused and untouched
+  useEffect(() => {
+    if (!onScreen || !playing || reduceMotion) return;
+    const timer = setInterval(() => {
+      if (Date.now() - lastTouch.current < PAUSE_AFTER_TOUCH_MS) return;
+      setIndex((i) => (i + 1) % songs.length);
+      setStops((n) => n + 1);
+    }, IDLE_MS);
+    return () => clearInterval(timer);
+  }, [onScreen, playing, reduceMotion, songs.length]);
   const marquee = `${song.artist} – ${song.title}   ***   `;
 
   return (
     <>
-      <div className="relative space-y-3 p-5 text-neutral-800 dark:text-[#ece5d8] sm:p-6 lg:[grid-row:1] lg:col-start-1" data-paused={!playing || undefined}>
+      <div ref={playerRef} className="relative space-y-3 p-5 text-neutral-800 dark:text-[#ece5d8] sm:p-6 lg:[grid-row:1] lg:col-start-1" data-paused={!playing || undefined}>
         <Sketch vw={100} vh={100} shapes={[{ rect: [1, 1, 98, 98] }]} seed={71} stretch boil className="pointer-events-none absolute inset-0 h-full w-full text-neutral-700/80 dark:text-[#ece5d8]/70" />
 
         {/* Title bar */}
@@ -172,6 +193,7 @@ export default function MusicRow() {
               key={g}
               type="button"
               onClick={() => {
+                lastTouch.current = Date.now();
                 setGenre(g);
                 setIndex(0);
                 setStops((n) => n + 1);
@@ -205,8 +227,8 @@ export default function MusicRow() {
       </div>
 
       {/* The scene (desktop): an island the walker jumps into */}
-      <div data-island className="hidden self-center lg:block lg:[grid-row:1] lg:col-start-2">
-        <MusicScene genre={genre} />
+      <div data-island data-station={ISLANDS[0].stations.findIndex((s) => s.pose === song.pose)} className="hidden self-center lg:block lg:[grid-row:1] lg:col-start-2">
+        <MusicScene genre={genre} artist={song} />
       </div>
     </>
   );

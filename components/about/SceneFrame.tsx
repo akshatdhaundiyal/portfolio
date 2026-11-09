@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import { useInView } from "framer-motion";
 
 // Where the walker stands is marked with zero-size elements the walker hook measures (see walker/sceneConfig.ts):
-// "cab", then "act", "act2", "act3" for the stations in visiting order. Positions are in the 440x280 viewBox.
+// "cab", then "act", "act2", "act3", "act4" for the stations in visiting order. Positions are in the 440x280 viewBox.
 const marker = (name: string, x: number, y: number) => (
   <div key={name} data-stand={name} className="absolute h-0 w-0" style={{ left: `${(x / 440) * 100}%`, top: `${(y / 280) * 100}%` }} />
 );
