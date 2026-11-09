@@ -13,6 +13,7 @@ import ChalkButton from "@/components/chalk/ChalkButton";
 import { getAllProjects } from "@/lib/projects";
 import { getAllBlogs } from "@/lib/blogs";
 import { getWorkspaceSettings } from "@/lib/settings";
+import "@/components/about/about-motion.css"; // the hero stickman and its sketch
 
 export const metadata: Metadata = {
   title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
