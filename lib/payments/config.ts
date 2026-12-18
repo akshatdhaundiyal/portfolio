@@ -28,28 +28,6 @@ export const PRODUCT_CATALOG: Record<string, ProductConfig> = {
       version: "1.0.0-rc",
       installerName: "MediaChronicle-Setup-x64.exe",
     }
-  },
-  "executive-advisory": {
-    slug: "executive-advisory",
-    title: "Applied ML Architecture Review",
-    subtitle: "1-on-1 Strategic Technical Advisory & Code Audit",
-    tagline: "60-minute intensive teardown of your ML inference pipelines, model evaluation, or data platforms with an Applied ML Lead.",
-    badge: "1-ON-1 CONSULTING SESSION",
-    priceInr: 14999, // ₹14,999 INR
-    priceUsd: 199,   // $199 USD
-    deliverableType: "consulting_session",
-    highlights: [
-      "Architecture, SLA & GPU cloud inference cost teardown",
-      "Model deployment, latency, and telemetry bottleneck analysis",
-      "Comprehensive written technical action memo delivered within 48h",
-      "Direct follow-up access via private asynchronous channel"
-    ],
-    accentColor: "#f59e0b",
-    active: true,
-    metadata: {
-      durationMinutes: 60,
-      deliveryChannel: "Google Meet / Private Channel",
-    }
   }
 };
 
