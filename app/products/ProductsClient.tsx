@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { PRODUCT_CATALOG } from "@/lib/payments/config";
 import { ProductConfig, PaymentCurrency } from "@/lib/payments/types";
 import RazorpayCheckoutModal from "@/components/payments/RazorpayCheckoutModal";
-import { ShieldCheck, Zap, Download, Calendar, CheckCircle2, ChevronDown } from "lucide-react";
+import { ShieldCheck, Zap, Download, CheckCircle2, ChevronDown } from "lucide-react";
 
 export default function ProductsClient() {
   const [currency, setCurrency] = useState<PaymentCurrency>("INR");
@@ -24,7 +24,7 @@ export default function ProductsClient() {
   const faqs = [
     {
       q: "How is my purchase delivered immediately after payment?",
-      a: "Upon successful cryptographic verification of your Razorpay payment, your unique cryptographic license key string (for Media Chronicle) or private calendar scheduling link (for Advisory) is rendered instantly on-screen and dispatched to your email address."
+      a: "Upon successful cryptographic verification of your Razorpay payment, your unique cryptographic license key string for Media Chronicle is rendered immediately on-screen and emailed to your delivery address."
     },
     {
       q: "What payment methods are supported via Razorpay?",
@@ -77,10 +77,10 @@ export default function ProductsClient() {
       </div>
 
       {/* Product Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+      {/* Product Cards Grid */}
+      <div className={products.length === 1 ? "max-w-2xl mx-auto w-full" : "grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"}>
         {products.map((product) => {
           const price = currency === "USD" ? product.priceUsd : product.priceInr;
-          const isChronicle = product.slug === "media-chronicle";
 
           return (
             <div
@@ -111,15 +111,7 @@ export default function ProductsClient() {
                   </span>
 
                   <span className="text-xs font-mono text-neutral-400 flex items-center gap-1">
-                    {isChronicle ? (
-                      <>
-                        <Download className="w-3.5 h-3.5 text-rose-400" /> Windows x64
-                      </>
-                    ) : (
-                      <>
-                        <Calendar className="w-3.5 h-3.5 text-amber-400" /> 60-Min Session
-                      </>
-                    )}
+                    <Download className="w-3.5 h-3.5 text-rose-400" /> Windows x64
                   </span>
                 </div>
 
@@ -148,7 +140,7 @@ export default function ProductsClient() {
                   </div>
 
                   <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded">
-                    {isChronicle ? "30-Day Guarantee" : "Memo Included"}
+                    30-Day Money-Back Guarantee
                   </span>
                 </div>
 
@@ -181,9 +173,7 @@ export default function ProductsClient() {
                   }}
                 >
                   <Zap className="w-4 h-4" />
-                  <span>
-                    {isChronicle ? "Acquire Lifetime License →" : "Book Architecture Review →"}
-                  </span>
+                  <span>Acquire Lifetime License →</span>
                 </button>
                 <p className="text-center text-[11px] font-mono text-neutral-500 mt-2.5">
                   Instant checkout via Razorpay • 256-Bit SSL Encryption
