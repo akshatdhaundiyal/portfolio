@@ -94,3 +94,42 @@ The Showcase domain embodies **The Craft of Engineering & Thought Leadership**. 
 - ❌ **No Flat Gray Box Blandness**: Cards must always have subtle depth, grain, or border articulation.
 - ❌ **No Over-Sanitized Sans-Only Layouts**: Balance technical sans with monospace metadata or handwritten chalk cues.
 - ❌ **Never Bleed into Platform Layouts**: Showcase visual styles (chalk filter, canvas, roughjs) must **never** be imported into `app/(platform)/**`.
+
+---
+
+## 7. The Architect's Field Journal & Personal Journey
+
+**Scope**: `components/about/**`, `app/about/page.tsx`.
+
+### 7.1 Metaphor & Atmospheric Tone
+The personal journey is framed as an open **Architect's Field Journal on Slate** resting on the deep chalkboard desk canvas. Instead of a sterile chronological list, the trajectory is experienced as a continuous, hand-drawn chalk trace path visiting tangible archival artifacts across four pivotal chapters.
+
+### 7.2 Surface & Material Tokens
+- **Journal Binder Cover**: `#14161f` (Deep slate panel with `box-shadow: 0 24px 48px -12px rgba(0,0,0,0.7)`).
+- **Journal Pages / Grid Canvas**: `rgba(255, 255, 255, 0.03)` chalk grid (24px square pattern) on `#0e1017`.
+- **Brass Hardware Accents**: `#d97706` (Amber rivets and binding spine brackets).
+- **Chalk Trace Vector**: Stroke `#7dd3fc` (accent cyan) and `#f3f4f6` (chalk white) with Rough.js hand-drawn jitter.
+- **Spotlight Focus Vignette**: Radial gradient mask (`--spot-x`, `--spot-y`) illuminating active node with soft falloff (`280px` radius).
+
+### 7.3 Milestone Artifact Anatomy (The 4 Stops)
+1. **Stop 01: MIT Manipal (2019 — 2023)**:
+   - *Artifact*: Polaroid-style card with subtle masking tape overlay, handwritten coastal coordinates (`13.34°N, 74.78°E`), and chalk Fourier wave sketch (`x(t) = \sum X_k e^{j\omega t}`).
+   - *Accent*: Cyan (`#06b6d4`).
+2. **Stop 02: EXL Service (2023 — 2024)**:
+   - *Artifact*: Actuarial GLM snippet card, emerald rubber ink stamp (`+$12M RECOVERED`), and sub-100ms BERT inference chip.
+   - *Accent*: Indigo (`#6366f1`) with Emerald (`#10b981`) stamp.
+3. **Stop 03: MBA Candidate (2024 — Present)**:
+   - *Artifact*: Tech strategy 2×2 matrix card, rough-cut PRD sticky note with hand-drawn box boundaries.
+   - *Accent*: Amber / Yellow (`#f59e0b`).
+4. **Stop 04: Off-Duty Field Notes**:
+   - *Artifact*: 10k road run split badge, manual V60 coffee brew ratio tag (`1:16.5`), planar headphone audio sketch.
+   - *Accent*: Coral / Rose (`#f43f5e`).
+
+### 7.4 Camera & Motion Engine Invariants
+- **2.5D Isometric Perspective**: Outer journal wrapper has `perspective: 1200px`, `transform: rotateX(12deg) rotateZ(-1deg)`.
+- **GSAP ScrollTrigger**: Pinned outer wrapper (`sticky top-0 h-screen`, `scrub: 1.8`, `anticipatePin: 1`).
+- **GPU-Accelerated Transforms**: Camera panning uses `gsap.quickSetter` exclusively on `xPercent`, `yPercent`, and `scale`. Layout properties (`top`, `left`, `width`, `height`) must **never** be animated.
+- **Rough.js Vector Stability**: All hand-drawn borders and SVG curves must be memoized or generated with deterministic seeds to prevent re-render wobble.
+- **Adaptive Degradation**:
+  - Viewports `< 768px` or devices matching `@media (prefers-reduced-motion: reduce)` must automatically bypass the 3D pin and camera transforms, rendering an accessible vertical chalk-stepper layout.
+
