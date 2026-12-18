@@ -59,6 +59,13 @@ pnpm-debug.log*
 *.sln
 *.sw?
 
+# AI Agent Tooling & Local State
+.claude/
+.gemini/
+.cursor/
+.agents/
+.antigravity/
+
 # Misc & Notebooks
 *.tsbuildinfo
 test_notebook.ipynb
