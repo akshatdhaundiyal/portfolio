@@ -200,29 +200,29 @@ export const initialProjects: ProjectItem[] = [
     id: "proj-claims-vertex",
     slug: "claims-text-analytics-vertex-ai",
     title: "Claims NLP Triage on Google Vertex AI",
-    subtitle: "Sub-100ms Inference Pipeline Extracting Subrogation & Litigation Threats from Unstructured Notes",
+    subtitle: "Team-Built Text Analytics Pipeline Flagging Subrogation & Litigation Signals in Unstructured Notes",
     category: "NLP & Cloud Architecture",
-    role: "ML Engineer & Systems Architect",
+    role: "Contributor",
     organization: "EXL Service",
     period: "2023 — 2024",
     accentColor: "#06b6d4",
     metricValue: "70%",
-    metricLabel: "Reduction in Triage Latency",
+    metricLabel: "Team Result: Reduction in Triage Latency",
     summary:
-      "Sub-100ms text ingestion and transformer inference pipeline extracting subrogation and litigation threat signals from unstructured insurance adjuster clinical notes on Google Vertex AI.",
+      "A team-built text ingestion and transformer inference pipeline on Google Vertex AI that extracts subrogation and litigation signals from unstructured insurance adjuster notes. I contributed to it as part of the team.",
     context:
       "Insurance adjusters generate tens of thousands of freeform clinical and accident notes every day. Hidden inside these unstructured text blocks were critical indicators: impending attorney involvement and third-party recovery opportunities that expired if not acted upon rapidly.",
     architecture: [
-      "Constructed a high-throughput text ingestion pipeline using spaCy for custom named-entity recognition and automated PII scrubbing (SSNs, policy IDs, medical codes).",
-      "Fine-tuned transformer models and sentence embeddings to classify litigation risk and subrogation recovery flags.",
-      "Packaged weights in an asynchronous FastAPI inference container deployed onto Google Vertex AI custom prediction endpoints with auto-scaling.",
+      "The team's ingestion pipeline used spaCy for custom named-entity recognition and automated PII scrubbing (SSNs, policy IDs, medical codes).",
+      "Fine-tuned transformer models and sentence embeddings classified litigation risk and subrogation recovery flags.",
+      "Weights were packaged in an asynchronous FastAPI inference container on Google Vertex AI custom prediction endpoints with auto-scaling.",
     ],
     techStack: ["Google Vertex AI", "Hugging Face BERT", "spaCy", "Sentence Transformers", "FastAPI", "Docker"],
     tradeoffs: [
       {
         tension: "Transformer Model Size vs. Production SLA Latency",
         resolution:
-          "Applied post-training int8 quantization and torchscript compilation, cutting container memory footprint by 60% and dropping p95 inference latency below 85ms.",
+          "The team applied post-training int8 quantization and torchscript compilation, cutting container memory footprint by 60% and dropping p95 inference latency below 85ms.",
       },
       {
         tension: "Cold Start Latency vs. Cloud Compute Idle Cost",
@@ -231,7 +231,7 @@ export const initialProjects: ProjectItem[] = [
       },
     ],
     learntThat:
-      "Model accuracy on static validation sets is meaningless if cold starts breach SLA. Int8 quantization and container warmup hooks proved 5x more impactful to user adoption than squeezing another 0.5% F1 score in offline experiments.",
+      "Model accuracy on static validation sets is meaningless if cold starts breach SLA. Watching the team trade a little offline F1 for quantization and container warmup showed me how much serving latency drives adoption.",
     artifactSkin: "baggage-tag",
     artifactMetadata: {
       tagNumber: "VTX-77402-NLP",
@@ -239,10 +239,10 @@ export const initialProjects: ProjectItem[] = [
       stampColor: "#10b981",
       eyeletColor: "#cbd5e1",
     },
-    section: "recently-made",
+    section: "other-work",
     status: "Shipped",
-    displayOrder: 3,
-    featured: true,
+    displayOrder: 8,
+    featured: false,
     githubUrl: "https://github.com/akshatdhaundiyal",
   },
   {

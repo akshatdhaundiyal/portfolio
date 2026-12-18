@@ -14,7 +14,7 @@ export default function JourneyTimeline() {
       period: "2019 — 2024",
       accentColor: "#06b6d4",
       description:
-        "Rooted in Electronics & Communication (DSP Minor) at Manipal Institute of Technology (MIT). Shipped production actuarial GLM systems recovering +$12M annually and containerized BERT NLP pipelines on Google Vertex AI at EXL Service.",
+        "Rooted in Electronics & Communication (DSP Minor) at Manipal Institute of Technology (MIT). Shipped production actuarial GLM systems recovering +$12M annually and contributed to an NLP triage pipeline on Google Vertex AI at EXL Service.",
       highlights: [
         "Frequency-Severity statistical models & Expected Audit Value matrices",
         "Sub-100ms BERT transformer inference on Vertex AI endpoints",

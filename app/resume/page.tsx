@@ -97,18 +97,14 @@ export default async function ResumePage() {
 
           {/* Executive Summary */}
           <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 pt-2 font-sans">
-            {settings.bio || "Data Scientist pursuing an MBA, blending Digital Signal Processing (DSP) mathematical rigor with commercial unit economics. Battle-tested delivering +$12M in premium adjustments with compound actuarial GLMs at EXL Service and orchestrating cloud/edge AI systems on Google Vertex AI. Positioned for high-leverage roles leading Technical AI Product Management and Applied ML Engineering."}
+            {settings.bio || "Data Scientist pursuing an MBA, blending Digital Signal Processing (DSP) mathematical rigor with commercial unit economics. Battle-tested delivering +$12M in premium adjustments with compound actuarial GLMs at EXL Service and building edge AI systems. Positioned for high-leverage roles leading Technical AI Product Management and Applied ML Engineering."}
           </p>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-3 gap-3 pt-3">
+          <div className="grid grid-cols-2 gap-3 pt-3">
             <div className="p-3 rounded-xl bg-neutral-50 dark:bg-[#1f2026] border border-black/5 dark:border-white/5">
               <div className="font-mono text-lg font-bold text-[#d94e34] dark:text-[#f87171]">+$12M</div>
               <div className="text-[11px] font-mono text-neutral-500 uppercase">Annual GLM Recovery</div>
-            </div>
-            <div className="p-3 rounded-xl bg-neutral-50 dark:bg-[#1f2026] border border-black/5 dark:border-white/5">
-              <div className="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400">70%</div>
-              <div className="text-[11px] font-mono text-neutral-500 uppercase">NLP Underwriting Speedup</div>
             </div>
             <div className="p-3 rounded-xl bg-neutral-50 dark:bg-[#1f2026] border border-black/5 dark:border-white/5">
               <div className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">&lt;100ms</div>

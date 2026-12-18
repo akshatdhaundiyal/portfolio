@@ -15,7 +15,6 @@ const filterCategories = [
   "All Systems",
   "Enterprise AI",
   "Applied ML & Vision",
-  "NLP & Cloud",
   "IoT & Edge",
 ] as const;
 
@@ -33,11 +32,6 @@ export default function WorkListClient({
       return (
         project.category.toLowerCase().includes("vision") ||
         project.category.toLowerCase().includes("applied ml")
-      );
-    if (selectedCategory === "NLP & Cloud")
-      return (
-        project.category.toLowerCase().includes("nlp") ||
-        project.category.toLowerCase().includes("cloud")
       );
     if (selectedCategory === "IoT & Edge")
       return (

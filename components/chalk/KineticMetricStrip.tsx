@@ -19,12 +19,6 @@ const metrics: MetricItem[] = [
     color: "#10b981",
   },
   {
-    value: "<85ms",
-    label: "p95 Inference Latency",
-    sublabel: "Quantized NLP on Google Vertex AI",
-    color: "#06b6d4",
-  },
-  {
     value: "100%",
     label: "On-Device Privacy",
     sublabel: "Local YOLOv8 photo memory intelligence",
@@ -63,7 +57,7 @@ export default function KineticMetricStrip() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {metrics.map((m, idx) => (
               <motion.div
                 key={m.label}

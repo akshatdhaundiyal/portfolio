@@ -6,7 +6,7 @@ import { BookOpen } from "lucide-react";
 export const metadata = {
   title: "Technical Writing & System Papers | Akshat Dhaundiyal",
   description:
-    "Technical articles and system papers by Akshat Dhaundiyal on Machine Learning, Actuarial GLMs, Google Vertex AI, and high-contrast architecture.",
+    "Technical articles and system papers by Akshat Dhaundiyal on Machine Learning, Actuarial GLMs, and high-contrast architecture.",
 };
 
 export default async function BlogPage() {

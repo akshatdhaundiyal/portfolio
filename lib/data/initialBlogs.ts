@@ -132,8 +132,8 @@ Every inference endpoint must log its inputs, predicted distribution, and downst
     accentColor: "#f43f5e",
     tags: ["NLP", "BERT", "Google Vertex AI", "Hugging Face", "FastAPI"],
     summary: "Step-by-step walkthrough of building a low-latency text classification and summarization pipeline on Google Vertex AI using spaCy, Hugging Face, and FastAPI.",
-    featured: true,
-    status: "published",
+    featured: false,
+    status: "draft",
     content: `Claims adjusters produce hundreds of thousands of unstructured text notes daily. Within these raw paragraphs lie vital indicators:
 - Potential third-party liability (subrogation).
 - Escalating medical litigation threats.

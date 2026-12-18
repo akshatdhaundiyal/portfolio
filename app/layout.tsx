@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
     description:
-      "Bridging data science rigor with product strategy: Actuarial GLMs (+$12M impact), Google Vertex AI NLP pipelines, and local-first AI systems.",
+      "Bridging data science rigor with product strategy: Actuarial GLMs (+$12M impact), and local-first AI systems.",
     type: "website",
   },
 };
