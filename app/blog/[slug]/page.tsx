@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
 
-  if (!blog) {
+  if (!blog || blog.status !== "published") {
     return { title: "Article Not Found" };
   }
 
@@ -42,7 +42,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
 
-  if (!blog) {
+  if (!blog || blog.status !== "published") {
     notFound();
   }
 

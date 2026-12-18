@@ -25,7 +25,7 @@ export const initialExperiences: ExperienceItem[] = [
     description: "Insurance & Actuarial AI Practice Lead",
     highlights: [
       "Architected and deployed enterprise compound Generalized Linear Models (Poisson frequency × Gamma severity) for commercial property casualty underwriting, unlocking +$12M in annual premium adjustments.",
-      "Engineered automated NLP triage pipeline on Google Vertex AI utilizing fine-tuned transformer architectures to extract unstructured claimant injury severity, reducing triage cycle duration by 70%.",
+      "Contributed to a team-built NLP triage pipeline on Google Vertex AI that extracts claimant injury severity from unstructured notes.",
       "Authored end-to-end model governance whitepapers complying with strict US state regulatory filing standards, ensuring zero black-box bias and full statistical auditability.",
       "Directed cross-functional sprints across actuaries, software engineers, and underwriting executives to align algorithmic output with commercial loss-ratio targets.",
     ],

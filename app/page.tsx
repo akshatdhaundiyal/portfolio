@@ -34,11 +34,10 @@ export default async function HomePage() {
     getWorkspaceSettings(),
   ]);
 
-  // The 3 Core Flagship Architectures (Edge Vision, Enterprise ML, Cloud Inference)
+  // The 2 Core Flagship Architectures (Edge Vision, Enterprise ML)
   const flagshipProjects = [
     projects.find((p) => p.slug === "media-chronicle"),
     projects.find((p) => p.slug === "frequency-severity-pricing-model"),
-    projects.find((p) => p.slug === "claims-text-analytics-vertex-ai"),
   ].filter(Boolean) as typeof projects;
 
   const otherWorkProjects = projects.filter((p) => p.section === "other-work");

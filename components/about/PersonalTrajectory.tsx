@@ -68,7 +68,7 @@ const CHAPTERS: Chapter[] = [
     title: "EXL Service",
     location: "Gurugram / Hybrid",
     period: "2023 — 2024",
-    blurb: "Data Scientist & Analytics Architect. Built large-scale predictive models, automated NLP triage pipelines, and learned how massive enterprise organizations really move.",
+    blurb: "Data Scientist & Analytics Architect. Built large-scale predictive models, contributed to an NLP triage pipeline, and learned how massive enterprise organizations really move.",
     doodleNote: "Big models at big scale",
     rotation: "rotate-1 sm:rotate-2",
     accentColor: "#6366f1",

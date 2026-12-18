@@ -9,7 +9,7 @@ interface Props {
   initialBlogs: BlogPost[];
 }
 
-const categories = ["All Articles", "Enterprise AI", "Applied ML", "NLP & Cloud", "Design Systems"];
+const categories = ["All Articles", "Enterprise AI", "Applied ML", "Design Systems"];
 
 export default function BlogListClient({ initialBlogs }: Props) {
   const [activeCategory, setActiveCategory] = useState("All Articles");
