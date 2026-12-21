@@ -144,7 +144,7 @@ Visit `/admin/chalk-lab` in your local development environment (`http://localhos
 
 ---
 
-## 5. Flow diagrams (`components/chalk/flow/Flow.tsx`)
+## 6. Flow diagrams (`components/chalk/flow/Flow.tsx`)
 
 Small pieces that draw themselves. A diagram is a `FlowStage` holding pieces at explicit x/y. Each piece takes
 a `step`, and draws at `step * 0.35s`, so the story order is one number per piece. Diagrams wait until they scroll
