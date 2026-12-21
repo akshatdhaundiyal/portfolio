@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { createContext, useContext, useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import ChalkSchematicFrame from "../ChalkSchematicFrame";
 
 /**
@@ -11,20 +11,25 @@ import ChalkSchematicFrame from "../ChalkSchematicFrame";
  */
 const STEP = 0.35;
 
+/** True once the diagram has scrolled into view: pieces wait for it, so readers see the drawing happen. */
+const FlowPlay = createContext(true);
+
 function useDraw(step: number, duration: number) {
   const reduce = useReducedMotion();
+  const play = useContext(FlowPlay);
   return {
     initial: reduce ? false : { pathLength: 0 },
-    animate: { pathLength: 1 },
+    animate: { pathLength: play || reduce ? 1 : 0 },
     transition: { duration, delay: step * STEP },
   };
 }
 
 function useFade(step: number, offset: number) {
   const reduce = useReducedMotion();
+  const play = useContext(FlowPlay);
   return {
     initial: reduce ? false : { opacity: 0 },
-    animate: { opacity: 1 },
+    animate: { opacity: play || reduce ? 1 : 0 },
     transition: { duration: 0.3, delay: step * STEP + offset },
   };
 }
@@ -42,11 +47,14 @@ interface FlowStageProps {
 }
 
 export function FlowStage({ title, badge, badgeColor, viewBox, footer, tall, children }: FlowStageProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
   return (
     <ChalkSchematicFrame title={title} badge={badge} badgeColor={badgeColor}>
       {(redrawKey) => (
         <>
-          <div className={tall ? "overflow-x-auto" : undefined}>
+          <div ref={ref} className={tall ? "overflow-x-auto" : undefined}>
+            <FlowPlay.Provider value={inView}>
             <svg
               key={redrawKey}
               viewBox={viewBox}
@@ -55,6 +63,7 @@ export function FlowStage({ title, badge, badgeColor, viewBox, footer, tall, chi
             >
               {children}
             </svg>
+            </FlowPlay.Provider>
           </div>
           {footer}
         </>
@@ -223,6 +232,7 @@ interface FlowScanProps {
 /** A line sweeping down and back over a node. Held still under reduced motion. */
 export function FlowScan({ x, y, w, h, color = "#06b6d4" }: FlowScanProps) {
   const reduce = useReducedMotion();
+  const play = useContext(FlowPlay);
   return (
     <motion.line
       x1={x}
@@ -231,7 +241,7 @@ export function FlowScan({ x, y, w, h, color = "#06b6d4" }: FlowScanProps) {
       y2={y}
       stroke={color}
       strokeWidth={2}
-      animate={reduce ? undefined : { y1: [y, y + h, y], y2: [y, y + h, y] }}
+      animate={reduce || !play ? undefined : { y1: [y, y + h, y], y2: [y, y + h, y] }}
       transition={{ repeat: Infinity, duration: 2.5, ease: "linear" }}
     />
   );
@@ -271,6 +281,7 @@ interface FlowPulseProps {
 /** A dashed box that breathes, like a detection box locked on a subject. Still under reduced motion. */
 export function FlowPulse({ x, y, w, h, color = "#38bdf8", step = 0 }: FlowPulseProps) {
   const reduce = useReducedMotion();
+  const play = useContext(FlowPlay);
   return (
     <motion.rect
       x={x}
@@ -283,7 +294,7 @@ export function FlowPulse({ x, y, w, h, color = "#38bdf8", step = 0 }: FlowPulse
       strokeWidth={1.5}
       strokeDasharray="2 2"
       initial={reduce ? false : { opacity: 0 }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, scale: [1, 1.05, 1] }}
+      animate={reduce ? { opacity: 1 } : play ? { opacity: 1, scale: [1, 1.05, 1] } : { opacity: 0 }}
       transition={{
         opacity: { duration: 0.3, delay: step * STEP },
         scale: { repeat: Infinity, duration: 2 },
