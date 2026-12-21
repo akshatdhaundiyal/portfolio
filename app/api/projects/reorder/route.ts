@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { reorderProjects } from "@/lib/projects";
 
 export async function POST(req: NextRequest) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
