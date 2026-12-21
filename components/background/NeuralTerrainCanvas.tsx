@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import * as THREE from "three";
+import { BufferAttribute, BufferGeometry, CanvasTexture, OrthographicCamera, Points, PointsMaterial, Scene, WebGLRenderer } from "three";
 import { useTheme } from "@/components/ThemeProvider";
 
 // Chalk dust: soft specks that drift slowly and are pushed away by the pointer. (The file keeps the name of the
@@ -26,12 +26,12 @@ export default function NeuralTerrainCanvas() {
 
     let w = container.clientWidth;
     let h = container.clientHeight;
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    const renderer = new WebGLRenderer({ alpha: true, antialias: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h);
     container.appendChild(renderer.domElement);
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, -10, 10);
+    const scene = new Scene();
+    const camera = new OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, -10, 10);
 
     // A soft round speck
     const speck = document.createElement("canvas");
@@ -42,7 +42,7 @@ export default function NeuralTerrainCanvas() {
     gradient.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 32, 32);
-    const texture = new THREE.CanvasTexture(speck);
+    const texture = new CanvasTexture(speck);
 
     const count = w < 640 ? COUNT_MOBILE : COUNT_DESKTOP;
     const home = new Float32Array(count * 2); // where each speck drifts around
@@ -58,10 +58,10 @@ export default function NeuralTerrainCanvas() {
     };
     layout();
 
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const material = new THREE.PointsMaterial({ size: 5, map: texture, transparent: true, depthWrite: false, sizeAttenuation: false });
-    scene.add(new THREE.Points(geometry, material));
+    const geometry = new BufferGeometry();
+    geometry.setAttribute("position", new BufferAttribute(positions, 3));
+    const material = new PointsMaterial({ size: 5, map: texture, transparent: true, depthWrite: false, sizeAttenuation: false });
+    scene.add(new Points(geometry, material));
 
     const pointer = { x: 1e9, y: 1e9 };
     const onMove = (e: PointerEvent) => {
