@@ -10,9 +10,15 @@ export interface AuthUser {
   badge: string;
 }
 
+// Local development keeps easy default passwords. In production a role with no password set in the
+// environment gets a random one nobody knows, so the published defaults can never log in.
+const isProd = process.env.NODE_ENV === "production";
+const rolePassword = (fromEnv: string | undefined, devDefault: string) =>
+  fromEnv || (isProd ? crypto.randomUUID() : devDefault);
+
 export const USERS: Record<string, { password: string; user: AuthUser }> = {
   superadmin: {
-    password: process.env.SUPER_ADMIN_PASSWORD || "super123",
+    password: rolePassword(process.env.SUPER_ADMIN_PASSWORD, "super123"),
     user: {
       username: "superadmin",
       role: "superadmin",
@@ -21,7 +27,7 @@ export const USERS: Record<string, { password: string; user: AuthUser }> = {
     },
   },
   admin: {
-    password: process.env.ADMIN_PASSWORD || "admin123",
+    password: rolePassword(process.env.ADMIN_PASSWORD, "admin123"),
     user: {
       username: "admin",
       role: "admin",
@@ -30,7 +36,7 @@ export const USERS: Record<string, { password: string; user: AuthUser }> = {
     },
   },
   dev: {
-    password: process.env.DEV_PASSWORD || "dev123",
+    password: rolePassword(process.env.DEV_PASSWORD, "dev123"),
     user: {
       username: "dev",
       role: "dev",
@@ -39,7 +45,7 @@ export const USERS: Record<string, { password: string; user: AuthUser }> = {
     },
   },
   user: {
-    password: process.env.USER_PASSWORD || "user123",
+    password: rolePassword(process.env.USER_PASSWORD, "user123"),
     user: {
       username: "user",
       role: "user",
@@ -48,7 +54,7 @@ export const USERS: Record<string, { password: string; user: AuthUser }> = {
     },
   },
   guest: {
-    password: process.env.GUEST_PASSWORD || "guest123",
+    password: rolePassword(process.env.GUEST_PASSWORD, "guest123"),
     user: {
       username: "guest",
       role: "guest",
@@ -59,7 +65,7 @@ export const USERS: Record<string, { password: string; user: AuthUser }> = {
 };
 
 const COOKIE_NAME = "portfolio_auth_session";
-const SESSION_SECRET = process.env.SESSION_SECRET || "akshat-studio-salt-key-99210";
+const SESSION_SECRET = process.env.SESSION_SECRET || (isProd ? crypto.randomUUID() : "akshat-studio-salt-key-99210");
 
 function getSecret() {
   return crypto.createHash("sha256").update(SESSION_SECRET).digest("hex");
