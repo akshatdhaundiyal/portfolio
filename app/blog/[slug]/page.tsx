@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-            Writing on production machine learning architectures, actuarial statistics, cloud inference SLA calibration, and AI product economics.
+            Notes on shipping ML and AI products.
           </p>
 
           {/* Deep-Dive Action CTAs */}

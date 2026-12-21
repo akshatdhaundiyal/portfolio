@@ -6,7 +6,7 @@ import type { ProjectItem } from "@/lib/data/projects";
 
 export default function RetroCrtSkin({ project }: { project: ProjectItem }) {
   const [powerOn, setPowerOn] = useState(true);
-  const terminalText = project.artifactMetadata?.terminalText || "LOCAL INFERENCE // ACTIVE [YOLOv8]";
+  const terminalText = project.artifactMetadata?.terminalText || "LOCAL INDEX // READY";
 
   return (
     <article className="relative w-full max-w-4xl mx-auto my-12 group">
