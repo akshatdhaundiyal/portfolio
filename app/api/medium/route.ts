@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getBlogBySlug } from "@/lib/blogs";
 import { getMediumUser, publishToMedium } from "@/lib/medium";
 
 export async function POST(req: NextRequest) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized: Super Admin access required." }, { status: 401 });
     }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { getAllBlogs } from "@/lib/blogs";
 
 export async function GET(req: NextRequest) {
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get("search") || undefined;
     const status = searchParams.get("status") || "published";
 
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     // If user is super admin, allow viewing drafts
     const targetStatus = authed && searchParams.get("all") === "true" ? undefined : status;
 
@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized: Super Admin access required." }, { status: 401 });
     }

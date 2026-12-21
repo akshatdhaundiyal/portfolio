@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { updateProject, deleteProject, getProjectBySlug } from "@/lib/projects";
 
 export async function GET(
@@ -23,7 +23,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -47,7 +47,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

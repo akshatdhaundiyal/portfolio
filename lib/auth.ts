@@ -124,6 +124,12 @@ export async function isAuthenticated(): Promise<boolean> {
   return user !== null;
 }
 
+/** Content-editing rights: the owner and admins only. Anyone can sign up as a "user", so being logged in is not enough. */
+export async function isAdmin(): Promise<boolean> {
+  const user = await getCurrentUser();
+  return user?.role === "superadmin" || user?.role === "admin";
+}
+
 export function validateCredentials(username?: string, password?: string): AuthUser | null {
   if (!password) return null;
 
