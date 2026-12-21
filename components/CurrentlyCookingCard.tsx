@@ -15,7 +15,7 @@ export default function CurrentlyCookingCard({ project }: CurrentlyCookingCardPr
 
   const wipNote =
     project.artifactMetadata?.wipNote ||
-    "Currently refining int8 ONNX quantization & testing v0.4 release on macOS/Linux.";
+    "Next up: licence and trial, an installer, then macOS.";
 
   return (
     <section className="relative w-full max-w-4xl mx-auto my-14">
@@ -30,7 +30,7 @@ export default function CurrentlyCookingCard({ project }: CurrentlyCookingCardPr
         {/* Live Active Pulse Pill */}
         <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs">
           <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
-          <span className="font-medium">Active Build • v0.4</span>
+          <span className="font-medium">Work in progress</span>
         </div>
       </div>
 
@@ -58,7 +58,7 @@ export default function CurrentlyCookingCard({ project }: CurrentlyCookingCardPr
             {/* Latency / SLA Box */}
             <div className="sm:text-right bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.08] p-3 rounded-lg flex sm:flex-col items-center sm:items-end justify-between gap-2">
               <span className="font-mono text-[10px] uppercase text-neutral-500 dark:text-neutral-400 tracking-wider">
-                Inference Target
+                Indexing speed
               </span>
               <span className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
                 {project.metricValue}
@@ -69,13 +69,7 @@ export default function CurrentlyCookingCard({ project }: CurrentlyCookingCardPr
             </div>
           </div>
 
-          {/* Narrative Summary */}
-          <div className="text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed font-sans space-y-3">
-            <p>
-              Designing and training a local-first desktop memory intelligence application. Instead of paying recurring monthly subscription fees and uploading personal family photos to third-party corporate servers,{" "}
-              <strong className="text-neutral-900 dark:text-white font-semibold">Media Chronicle</strong> executes neural face recognition and semantic embedding search directly on consumer CPU/GPU hardware.
-            </p>
-          </div>
+          <p className="text-neutral-700 dark:text-neutral-300 text-sm sm:text-base font-sans">{project.summary}</p>
 
           {/* Interactive Chalkboard Blueprint */}
           <MediaChronicleBlueprint />
