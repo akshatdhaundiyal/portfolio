@@ -45,15 +45,18 @@ export async function getAllProjects(options?: {
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
-  try {
-    const dbProj = await prisma.project.findUnique({
-      where: { slug },
-    });
-    if (dbProj) {
-      return dbProj as unknown as ProjectItem;
+  if (isDbAvailable !== false) {
+    try {
+      const dbProj = await prisma.project.findUnique({
+        where: { slug },
+      });
+      if (dbProj) {
+        return dbProj as unknown as ProjectItem;
+      }
+    } catch (error) {
+      isDbAvailable = false;
+      console.warn("Database query failed or not initialized, falling back to local dataset");
     }
-  } catch (error) {
-    console.warn("Database query failed or not initialized, falling back to local dataset:", error);
   }
 
   return memoryProjects.find((p) => p.slug === slug) || null;

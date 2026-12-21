@@ -20,7 +20,7 @@ export const metadata = {
   description: "Personal origin story, life trajectory from nomad roots and MIT Manipal to Masters' Union, music, sports, and life outside the terminal.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60; // cached for a minute instead of rendered on every visit
 
 export default async function AboutPage() {
   const settings = await getWorkspaceSettings();

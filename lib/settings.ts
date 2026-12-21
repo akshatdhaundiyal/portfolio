@@ -108,16 +108,21 @@ let memorySettings: WorkspaceSettings = {
   lastUpdated: "2026-09-10",
 };
 
+let isSettingsDbDown = false;
+
 export async function getWorkspaceSettings(): Promise<WorkspaceSettings> {
-  try {
-    const record = await prisma.setting.findUnique({
-      where: { key: "workspace_settings" },
-    });
-    if (record?.value) {
-      return { ...memorySettings, ...JSON.parse(record.value) };
+  if (!isSettingsDbDown) {
+    try {
+      const record = await prisma.setting.findUnique({
+        where: { key: "workspace_settings" },
+      });
+      if (record?.value) {
+        return { ...memorySettings, ...JSON.parse(record.value) };
+      }
+    } catch {
+      // Retain memory fallback if DB is not reachable, and stop retrying it on every request
+      isSettingsDbDown = true;
     }
-  } catch {
-    // Retain memory fallback if DB is not reachable
   }
   return memorySettings;
 }
