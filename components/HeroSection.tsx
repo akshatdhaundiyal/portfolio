@@ -90,8 +90,8 @@ export default function HeroSection() {
       {/* The plain version, for anyone who just wants the facts */}
       <div className="mx-auto mt-10 max-w-2xl space-y-5 text-center">
         <p className="font-sans text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-base">
-          Lead data scientist and MBA candidate. I ship machine learning that underwriters actually trust:{" "}
-          <strong className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+$12M</strong> in recovered exposure and sub-100ms on-device face recognition.
+          Data scientist and MBA candidate. I turn ML into things people trust:{" "}
+          <strong className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+$12M</strong> recovered in insurance audits, and two products in the works.
         </p>
         <div className="flex select-none flex-col items-center gap-1.5 font-mono text-xs text-neutral-500 dark:text-neutral-400">
           <span className="font-handwritten text-base text-[#d94e34]">explore flagship architectures below</span>

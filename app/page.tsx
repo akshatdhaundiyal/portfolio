@@ -34,9 +34,10 @@ export default async function HomePage() {
     getWorkspaceSettings(),
   ]);
 
-  // The 2 Core Flagship Architectures (Edge Vision, Enterprise ML)
+  // Flagships: Media Chronicle takes the wide slot, the other two sit side by side
   const flagshipProjects = [
     projects.find((p) => p.slug === "media-chronicle"),
+    projects.find((p) => p.slug === "nowsentinel"),
     projects.find((p) => p.slug === "frequency-severity-pricing-model"),
   ].filter(Boolean) as typeof projects;
 
