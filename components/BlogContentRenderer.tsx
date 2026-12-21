@@ -110,7 +110,7 @@ export default function BlogContentRenderer({ content }: Props) {
             // Flow diagram from a JSON spec: ```flow
             if (language === "flow") {
               return (
-                <div className="my-8">
+                <div className="reveal my-8">
                   <FlowDiagram spec={JSON.parse(String(children)) as FlowSpec} />
                 </div>
               );
@@ -199,7 +199,7 @@ export default function BlogContentRenderer({ content }: Props) {
           },
           table({ children }) {
             return (
-              <div className="my-6 overflow-x-auto rounded-xl border border-black/10 dark:border-white/[0.08]">
+              <div className="reveal my-6 overflow-x-auto rounded-xl border border-black/10 dark:border-white/[0.08]">
                 <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse">
                   {children}
                 </table>
