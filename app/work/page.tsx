@@ -3,7 +3,7 @@ import WorkListClient from "./WorkListClient";
 import { getAllProjects } from "@/lib/projects";
 import { Layers } from "lucide-react";
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export const metadata = {
   title: "Case Studies & Systems | Akshat Dhaundiyal",

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBlogBySlug } from "@/lib/blogs";
+import { getAllBlogs, getBlogBySlug } from "@/lib/blogs";
 import BlogContentRenderer from "@/components/BlogContentRenderer";
 import ChalkCard from "@/components/chalk/ChalkCard";
 import ChalkButton from "@/components/chalk/ChalkButton";
@@ -10,6 +10,14 @@ import type { Metadata } from "next";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export const revalidate = 60;
+
+// Build the known posts ahead of time; anything new is built on first visit and then cached
+export async function generateStaticParams() {
+  const blogs = await getAllBlogs({ status: "published" });
+  return blogs.map((b) => ({ slug: b.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

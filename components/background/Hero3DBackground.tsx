@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 
 // Dynamic import with SSR disabled to safely load WebGL in Next.js App Router
@@ -13,6 +13,17 @@ const NeuralTerrainCanvas = dynamic(
 );
 
 export default function Hero3DBackground() {
+  // The dust is decoration: wait until the page is idle so it never competes with the content, and skip it
+  // (and the whole three.js download) for people who asked for less motion.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setReady(true));
+    return () => cancel(id);
+  }, []);
+
   return (
     <div
       aria-hidden="true"
@@ -26,7 +37,7 @@ export default function Hero3DBackground() {
       }}
     >
       {/* 3D WebGL Canvas */}
-      <NeuralTerrainCanvas />
+      {ready && <NeuralTerrainCanvas />}
 
       {/* Gentle bottom edge fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#f6f4ee] dark:from-[#121316] to-transparent pointer-events-none opacity-80" />

@@ -69,13 +69,16 @@ export async function getAllBlogs(options?: {
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
-  try {
-    const blog = await prisma.blog.findUnique({
-      where: { slug },
-    });
-    if (blog) return blog as unknown as BlogPost;
-  } catch (error) {
-    console.warn("Database fetch failed for slug, checking fallback dataset:", slug, error);
+  if (isBlogDbAvailable !== false) {
+    try {
+      const blog = await prisma.blog.findUnique({
+        where: { slug },
+      });
+      if (blog) return blog as unknown as BlogPost;
+    } catch (error) {
+      isBlogDbAvailable = false;
+      console.warn("Database fetch failed for slug, checking fallback dataset:", slug);
+    }
   }
 
   const fallback = initialBlogs.find((b) => b.slug === slug);
