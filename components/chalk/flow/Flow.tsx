@@ -139,11 +139,13 @@ interface FlowEdgeProps {
   via?: [number, number];
   /** Small caption sitting on the edge's midpoint. */
   label?: string;
+  /** For steep edges the caption sits to the right; set this to put it on the left. */
+  labelLeft?: boolean;
   color?: string;
   step?: number;
 }
 
-export function FlowEdge({ from, to, via, label, color = "#fef08a", step = 0 }: FlowEdgeProps) {
+export function FlowEdge({ from, to, via, label, labelLeft, color = "#fef08a", step = 0 }: FlowEdgeProps) {
   const draw = useDraw(step, 0.4);
   const fade = useFade(step, 0.3);
   const [x1, y1] = from;
@@ -151,6 +153,7 @@ export function FlowEdge({ from, to, via, label, color = "#fef08a", step = 0 }: 
   const [bx, by] = via ?? from;
   const angle = Math.atan2(y2 - by, x2 - bx);
   const head = (spread: number) => `${x2 - 7 * Math.cos(angle + spread)},${y2 - 7 * Math.sin(angle + spread)}`;
+  const steep = Math.abs(y2 - y1) > Math.abs(x2 - x1) * 0.5;
   const mx = via ? (x1 + 2 * bx + x2) / 4 : (x1 + x2) / 2;
   const my = via ? (y1 + 2 * by + y2) / 4 : (y1 + y2) / 2;
   return (
@@ -165,7 +168,15 @@ export function FlowEdge({ from, to, via, label, color = "#fef08a", step = 0 }: 
         {...draw}
       />
       {label && (
-        <motion.text x={mx} y={my - 7} fill={color} fontSize={10} fontFamily="sans-serif" textAnchor="middle" {...fade}>
+        <motion.text
+          x={steep ? mx + (labelLeft ? -8 : 8) : mx}
+          y={steep ? my + 3 : my - 8}
+          fill={color}
+          fontSize={10}
+          fontFamily="sans-serif"
+          textAnchor={steep ? (labelLeft ? "end" : "start") : "middle"}
+          {...fade}
+        >
           {label}
         </motion.text>
       )}
