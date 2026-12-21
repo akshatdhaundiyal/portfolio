@@ -70,7 +70,7 @@ export default function WorkListClient({
           title="Flagship Architectures"
           symbol="▶"
           symbolColor="#d94e34"
-          note={`showing ${filteredFlagships.length} verified system${filteredFlagships.length === 1 ? "" : "s"}`}
+          note={`showing ${filteredFlagships.length} system${filteredFlagships.length === 1 ? "" : "s"}`}
         />
 
         {filteredFlagships.length > 0 ? (
