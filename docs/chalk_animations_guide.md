@@ -141,3 +141,37 @@ Visit `/admin/chalk-lab` in your local development environment (`http://localhos
 1. **Interactive Sandbox**: Adjust roughness, stroke thickness, duration, and colors with live sliders.
 2. **SVG Paste Tester**: Paste any raw SVG from Figma or Excalidraw and see how it animates with chalk filters.
 3. **One-Click Code Generation**: Click **Copy JSX** to grab production-ready component code.
+
+---
+
+## 5. Flow diagrams (`components/chalk/flow/Flow.tsx`)
+
+Small pieces that draw themselves. A diagram is a `FlowStage` holding pieces at explicit x/y. Each piece takes
+a `step`, and draws at `step * 0.35s`, so the story order is one number per piece. Diagrams wait until they scroll
+into view, loop only while visible, and render already drawn under `prefers-reduced-motion`.
+
+| Piece | What it is |
+| :--- | :--- |
+| `FlowStage` | Frame, `<svg>` and chalk filter. `tall` lifts the height cap and scrolls sideways on phones. `footer` adds a bar underneath. |
+| `FlowGroup` | A dashed boundary with a caption ("Your PC. Nothing leaves.") |
+| `FlowNode` | A box or circle (`shape="circle"`) with text lines. `accent` is a 6-digit hex. |
+| `FlowEdge` | An arrow. `via` bends it, `label` captions it, `labelLeft` moves the caption for steep edges. |
+| `FlowText` / `FlowLabel` | Free text lines, and the handwritten caption |
+| `FlowHighlight` | A hand-drawn ring around a number, with its text |
+| `FlowScan` / `FlowPulse` | Looping decorations |
+
+In a blog post, put the same pieces in a `flow` code fence as JSON (`FlowDiagram` renders it):
+
+````
+```flow
+{"title":"How it works","badge":"DEMO","color":"#06b6d4","viewBox":"0 0 400 120","tall":true,"items":[
+  {"t":"node","x":10,"y":30,"w":120,"h":60,"step":1,"lines":[{"text":"Start","bold":true,"sans":true}]},
+  {"t":"edge","from":[135,60],"to":[165,60],"step":2,"label":"then"},
+  {"t":"node","x":170,"y":30,"w":120,"h":60,"step":3,"accent":"#86efac","lines":[{"text":"Done","sans":true}]}
+]}
+```
+````
+
+`t` is one of `group`, `node`, `edge`, `text`, `label`. The post pages `media-chronicle-prd` and `nowsentinel-prd` in
+`lib/data/initialBlogs.ts` are full examples. Posts live in the database once seeded: run `npx prisma db seed` to add
+new fallback posts (it only creates rows that are missing).
