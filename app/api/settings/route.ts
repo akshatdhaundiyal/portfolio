@@ -10,6 +10,8 @@ export async function GET() {
   if (user?.role !== "superadmin") {
     const safeSettings = {
       ...settings,
+      githubToken: "",
+      mediumToken: "",
       rolesConfig: {
         superAdminPasscode: "••••••••",
         adminPasscode: "••••••••",

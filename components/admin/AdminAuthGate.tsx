@@ -15,8 +15,10 @@ export default function AdminAuthGate({
   title = "Studio Authorization",
   subtitle = "Enter your role passcode to access the unified editorial workbench and project artifacts.",
 }: AdminAuthGateProps) {
-  const [loginUsername, setLoginUsername] = useState("superadmin");
-  const [loginPasscode, setLoginPasscode] = useState("super123");
+  // Development convenience only: the default passwords never ship in the production bundle
+  const isDev = process.env.NODE_ENV !== "production";
+  const [loginUsername, setLoginUsername] = useState(isDev ? "superadmin" : "");
+  const [loginPasscode, setLoginPasscode] = useState(isDev ? "super123" : "");
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
 
@@ -79,7 +81,8 @@ export default function AdminAuthGate({
           </p>
         </div>
 
-        {/* Role Quick Pick */}
+        {/* Role quick pick: development only */}
+        {isDev && (
         <div className="space-y-2">
           <span className="block font-mono text-[10px] uppercase tracking-wider text-[#8a8780] dark:text-[#9c968f]">
             Quick-Select Role
@@ -137,6 +140,7 @@ export default function AdminAuthGate({
             </button>
           </div>
         </div>
+        )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
