@@ -83,7 +83,7 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Featured Systems: one flagship across the full width, the other two side by side */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="reveal max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkSectionHeading
           title="Featured Systems"
           symbol="▶"
@@ -102,13 +102,13 @@ export default async function HomePage() {
 
       {/* 4. Exploratory Works (Curated 2 items) */}
       {otherWorkProjects.length > 0 && (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <OtherWorkList projects={otherWorkProjects} limit={2} />
         </section>
       )}
 
       {/* 5. Selected Technical Papers & System Dispatches */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <ChalkSectionHeading
           title="Writing & Papers"
           symbol="✎"
@@ -125,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       {/* 6. Right now */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkSectionHeading title="Right now" symbol="✦" symbolColor="#f59e0b" note="what's on my screen, shelf and headphones" actionLink={{ href: "/about", label: "The full story" }} />
         <div className="grid gap-5 sm:grid-cols-3">
           {now.map((item, i) => (
@@ -141,7 +141,7 @@ export default async function HomePage() {
       </section>
 
       {/* 7. Closing */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="reveal max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <Mascot className="mx-auto h-28 w-28 sm:h-36 sm:w-36" />
         <h2 className="mt-4 font-chalk text-3xl font-bold text-neutral-900 dark:text-[#f4ede2] sm:text-5xl">Got a messy data problem?</h2>
         <p className="mt-2 font-handwritten text-xl text-[#d94e34]">say hi, the footer has my email &darr;</p>
