@@ -199,7 +199,7 @@ export default async function ResumePage() {
                 Machine Learning & Vision
               </div>
               <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                PyTorch, YOLOv8, Google Vertex AI, Hugging Face Transformers, Actuarial GLMs (Poisson / Gamma), Scikit-Learn, XGBoost, SpaCy.
+                PyTorch, YOLO, Google Vertex AI, Hugging Face Transformers, Actuarial GLMs (Poisson / Gamma), Scikit-Learn, XGBoost, SpaCy.
               </p>
             </div>
 
@@ -244,7 +244,7 @@ export default async function ResumePage() {
               • <strong>Actuarial GLM Compound Modeling:</strong> Recovering +$12M in Non-Standard Property Casualty Books via Poisson-Gamma Optimization.
             </p>
             <p>
-              • <strong>Sub-100ms Edge Biometric Inference:</strong> Zero-Cloud Local Computer Vision Pipeline Calibrated for IoT Constraints.
+              • <strong>Private On-Device Photo Search:</strong> Faces and Plain-Word Search That Never Leave the PC.
             </p>
             <p>
               • <strong>The Unit Economics of Production AI:</strong> Overcoming Inference Margin Erosion in Enterprise LLM Deployments.
