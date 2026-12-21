@@ -88,7 +88,7 @@ export default async function HomePage() {
           title="Featured Systems"
           symbol="▶"
           symbolColor="#d94e34"
-          note="production machine learning architectures"
+          note="things I have built"
           actionLink={{ href: "/work", label: "All Works" }}
         />
 
@@ -113,7 +113,7 @@ export default async function HomePage() {
           title="Writing & Papers"
           symbol="✎"
           symbolColor="#06b6d4"
-          note="mathematical modeling & MLOps dispatches"
+          note="short, practical write-ups"
           actionLink={{ href: "/blog", label: "Read All" }}
         />
 

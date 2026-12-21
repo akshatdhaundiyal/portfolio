@@ -94,7 +94,7 @@ export default function HeroSection() {
           <strong className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+$12M</strong> recovered in insurance audits, and two products in the works.
         </p>
         <div className="flex select-none flex-col items-center gap-1.5 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-          <span className="font-handwritten text-base text-[#d94e34]">explore flagship architectures below</span>
+          <span className="font-handwritten text-base text-[#d94e34]">scroll for the good stuff</span>
           <span className="animate-bounce text-[#d94e34]">↓</span>
         </div>
       </div>

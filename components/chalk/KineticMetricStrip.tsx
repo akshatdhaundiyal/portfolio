@@ -21,13 +21,13 @@ const metrics: MetricItem[] = [
   {
     value: "100%",
     label: "On-Device Privacy",
-    sublabel: "Local YOLOv8 photo memory intelligence",
+    sublabel: "Media Chronicle: photos never leave your PC",
     color: "#f43f5e",
   },
   {
-    value: "Sub-100ms",
-    label: "Real-Time Face Retraining",
-    sublabel: "Zero-cloud edge IPC vector search",
+    value: "23×",
+    label: "Faster Indexing on a GPU",
+    sublabel: "0.6s vs 13s to index one photo",
     color: "#f59e0b",
   },
 ];
