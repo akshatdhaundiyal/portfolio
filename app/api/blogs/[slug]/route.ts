@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { getBlogBySlug } from "@/lib/blogs";
 
 export async function GET(
@@ -26,7 +26,7 @@ export async function PUT(
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized: Super Admin access required." }, { status: 401 });
     }
@@ -62,7 +62,7 @@ export async function DELETE(
   context: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized: Super Admin access required." }, { status: 401 });
     }

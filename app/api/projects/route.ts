@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAuthenticated } from "@/lib/auth";
+import { isAdmin } from "@/lib/auth";
 import { getAllProjects, createProject } from "@/lib/projects";
 import type { ProjectSection } from "@/lib/data/projects";
 
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const authed = await isAuthenticated();
+    const authed = await isAdmin();
     if (!authed) {
       return NextResponse.json({ error: "Unauthorized: Super Admin access required." }, { status: 401 });
     }
