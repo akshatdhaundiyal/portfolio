@@ -2,83 +2,76 @@
 
 import React from "react";
 import Link from "next/link";
-import { FlowStage, FlowNode, FlowEdge, FlowLabel, FlowPulse, FlowText } from "../flow/Flow";
+import { FlowStage, FlowGroup, FlowNode, FlowEdge, FlowLabel } from "../flow/Flow";
 
 export default function MediaChronicleBlueprint() {
   return (
     <FlowStage
-      title="Architecture: Local Multi-Modal Vision"
-      badge="COMPUTER VISION"
+      title="How Media Chronicle works"
+      badge="PRIVATE PHOTOS"
       badgeColor="#f43f5e"
       viewBox="0 0 560 260"
       footer={
-        <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-          <span className="text-neutral-400">Shipped as Air-Gapped Desktop Appliance</span>
+        <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs">
+          <span className="text-neutral-400">Work in progress · Windows</span>
           <Link
-            href="/products"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-all font-sans font-medium text-[11px]"
+            href="/blog/media-chronicle-prd"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-all font-medium text-[11px]"
           >
-            <span>Acquire License (v1) →</span>
+            <span>Read the full write-up →</span>
           </Link>
         </div>
       }
     >
+      <FlowGroup x={10} y={8} w={540} h={188} title="🔒 Your PC. Nothing leaves." color="#86efac" />
+
       <FlowNode
-        x={20}
-        y={40}
+        x={30}
+        y={48}
         w={130}
-        h={80}
+        h={100}
         accent="#f3f4f6"
+        step={1}
         lines={[
-          { text: "Local Library", size: 12, bold: true },
-          { text: "Raw Photos / Video", color: "#9ca3af", sans: true },
-          { text: "Zero-Cloud Sandbox", color: "#f43f5e", size: 9 },
+          { text: "📷 Your photos", size: 12, bold: true, sans: true },
+          { text: "Stay on your drive", color: "#9ca3af", sans: true },
+          { text: "Never copied", color: "#9ca3af", sans: true },
         ]}
       />
-
-      <FlowEdge from={[155, 80]} to={[215, 80]} step={1} />
-
-      <FlowNode x={220} y={25} w={170} h={110} accent="#f43f5e" step={2} lines={[]} />
-      <FlowPulse x={235} y={40} w={45} h={45} step={3} />
-      <FlowNode x={245} y={46} w={24} h={24} shape="circle" accent="#38bdf8" step={3} lines={[]} />
-      <FlowText
-        x={290}
-        y={55}
-        step={3}
-        lines={[
-          { text: "YOLOv8.0n", color: "#ffffff", size: 12, bold: true },
-          { text: "Sub-100ms", color: "#86efac" },
-        ]}
-      />
-      <FlowText
-        x={235}
-        y={105}
-        step={3}
-        lines={[
-          { text: "Quantized ONNX (Int8)", color: "#fef08a", sans: true },
-          { text: "Dynamic Batch Retraining", color: "#9ca3af", size: 9 },
-        ]}
-      />
-
-      <FlowEdge from={[395, 80]} to={[445, 80]} step={4} />
+      <FlowEdge from={[165, 98]} to={[195, 98]} step={2} />
 
       <FlowNode
-        x={450}
-        y={35}
-        w={100}
-        h={90}
+        x={200}
+        y={48}
+        w={150}
+        h={100}
+        accent="#f43f5e"
+        step={3}
+        lines={[
+          { text: "🧠 Local engine", size: 12, bold: true, sans: true },
+          { text: "Finds faces", color: "#fef08a", sans: true },
+          { text: "Reads the scene", color: "#fef08a", sans: true },
+          { text: "Shares one GPU", color: "#9ca3af", sans: true },
+        ]}
+      />
+      <FlowEdge from={[355, 98]} to={[385, 98]} step={4} />
+
+      <FlowNode
+        x={390}
+        y={48}
+        w={140}
+        h={100}
         accent="#86efac"
         step={5}
         lines={[
-          { text: "Face Vector", color: "#86efac", size: 11, bold: true },
-          { text: "256-dim index", color: "#ffffff" },
-          { text: "Instant Search", color: "#9ca3af", sans: true },
+          { text: "🗂 Private index", size: 12, bold: true, sans: true },
+          { text: "Names, dates, places", color: "#9ca3af", sans: true },
+          { text: "Search in plain words", color: "#86efac", sans: true },
         ]}
       />
 
-      <FlowEdge from={[305, 140]} via={[305, 190]} to={[230, 200]} step={6} />
-      <FlowLabel x={240} y={225} step={7}>
-        &ldquo;Zero cloud dependencies. Runs 100% on laptop CPU/GPU.&rdquo;
+      <FlowLabel x={280} y={232} step={6}>
+        &ldquo;Mom at the beach, sunset&rdquo; &rarr; found in a blink
       </FlowLabel>
     </FlowStage>
   );

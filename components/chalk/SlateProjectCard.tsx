@@ -10,6 +10,7 @@ import ChalkButton from "@/components/chalk/ChalkButton";
 import MediaChronicleBlueprint from "@/components/chalk/diagrams/MediaChronicleBlueprint";
 import ActuarialGlmBlueprint from "@/components/chalk/diagrams/ActuarialGlmBlueprint";
 import ClaimsNlpBlueprint from "@/components/chalk/diagrams/ClaimsNlpBlueprint";
+import NowSentinelBlueprint from "@/components/chalk/diagrams/NowSentinelBlueprint";
 
 interface SlateProjectCardProps {
   project: ProjectItem;
@@ -31,7 +32,11 @@ export default function SlateProjectCard({
   // Determine the primary deep-dive destination
   const effectiveCaseStudyUrl =
     caseStudyUrl ||
-    (project.slug === "frequency-severity-pricing-model"
+    (project.slug === "media-chronicle"
+      ? "/blog/media-chronicle-prd"
+      : project.slug === "nowsentinel"
+      ? "/blog/nowsentinel-prd"
+      : project.slug === "frequency-severity-pricing-model"
       ? "/blog/audit-recommender-glms-case-study"
       : project.slug === "claims-text-analytics-vertex-ai"
       ? "/blog/form-follows-function-applied-ml"
@@ -49,6 +54,8 @@ export default function SlateProjectCard({
         return <ActuarialGlmBlueprint />;
       case "claims-text-analytics-vertex-ai":
         return <ClaimsNlpBlueprint />;
+      case "nowsentinel":
+        return <NowSentinelBlueprint />;
       default:
         return (
           <div className="p-8 text-center text-neutral-500 dark:text-neutral-400 font-mono text-xs border border-dashed border-black/15 dark:border-white/10 rounded-xl bg-black/[0.02] dark:bg-black/20">

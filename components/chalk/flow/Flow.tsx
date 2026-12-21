@@ -36,22 +36,26 @@ interface FlowStageProps {
   viewBox: string;
   /** Rendered under the drawing, e.g. a call-to-action bar. */
   footer?: React.ReactNode;
+  /** For big diagrams: no height cap, and a minimum width so phones scroll sideways instead of shrinking the text. */
+  tall?: boolean;
   children: React.ReactNode;
 }
 
-export function FlowStage({ title, badge, badgeColor, viewBox, footer, children }: FlowStageProps) {
+export function FlowStage({ title, badge, badgeColor, viewBox, footer, tall, children }: FlowStageProps) {
   return (
     <ChalkSchematicFrame title={title} badge={badge} badgeColor={badgeColor}>
       {(redrawKey) => (
         <>
-          <svg
-            key={redrawKey}
-            viewBox={viewBox}
-            className="w-full h-auto max-h-[300px]"
-            filter="url(#chalk-grit)"
-          >
-            {children}
-          </svg>
+          <div className={tall ? "overflow-x-auto" : undefined}>
+            <svg
+              key={redrawKey}
+              viewBox={viewBox}
+              className={tall ? "w-full h-auto min-w-[640px]" : "w-full h-auto max-h-[300px]"}
+              filter="url(#chalk-grit)"
+            >
+              {children}
+            </svg>
+          </div>
           {footer}
         </>
       )}
@@ -133,27 +137,39 @@ interface FlowEdgeProps {
   to: [number, number];
   /** Control point; bends the edge into a quadratic curve. */
   via?: [number, number];
+  /** Small caption sitting on the edge's midpoint. */
+  label?: string;
   color?: string;
   step?: number;
 }
 
-export function FlowEdge({ from, to, via, color = "#fef08a", step = 0 }: FlowEdgeProps) {
+export function FlowEdge({ from, to, via, label, color = "#fef08a", step = 0 }: FlowEdgeProps) {
   const draw = useDraw(step, 0.4);
+  const fade = useFade(step, 0.3);
   const [x1, y1] = from;
   const [x2, y2] = to;
   const [bx, by] = via ?? from;
   const angle = Math.atan2(y2 - by, x2 - bx);
   const head = (spread: number) => `${x2 - 7 * Math.cos(angle + spread)},${y2 - 7 * Math.sin(angle + spread)}`;
+  const mx = via ? (x1 + 2 * bx + x2) / 4 : (x1 + x2) / 2;
+  const my = via ? (y1 + 2 * by + y2) / 4 : (y1 + y2) / 2;
   return (
-    <motion.path
-      d={`M ${x1},${y1} ${via ? `Q ${bx},${by}` : "L"} ${x2},${y2} M ${head(0.5)} L ${x2},${y2} L ${head(-0.5)}`}
-      fill="none"
-      stroke={color}
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...draw}
-    />
+    <g>
+      <motion.path
+        d={`M ${x1},${y1} ${via ? `Q ${bx},${by}` : "L"} ${x2},${y2} M ${head(0.5)} L ${x2},${y2} L ${head(-0.5)}`}
+        fill="none"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...draw}
+      />
+      {label && (
+        <motion.text x={mx} y={my - 7} fill={color} fontSize={10} fontFamily="sans-serif" textAnchor="middle" {...fade}>
+          {label}
+        </motion.text>
+      )}
+    </g>
   );
 }
 
@@ -262,5 +278,70 @@ export function FlowPulse({ x, y, w, h, color = "#38bdf8", step = 0 }: FlowPulse
         scale: { repeat: Infinity, duration: 2 },
       }}
     />
+  );
+}
+
+interface FlowGroupProps {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  color?: string;
+  step?: number;
+}
+
+/** A dashed boundary with a caption, for "everything in here stays on your PC" style zones. */
+export function FlowGroup({ x, y, w, h, title, color = "#94a3b8", step = 0 }: FlowGroupProps) {
+  const fade = useFade(step, 0);
+  return (
+    <motion.g {...fade}>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={`${color}0a`} stroke={color} strokeWidth={1.5} strokeDasharray="6 5" />
+      <text x={x + 14} y={y + 20} fill={color} fontSize={11} fontFamily="sans-serif" fontWeight="bold">
+        {title}
+      </text>
+    </motion.g>
+  );
+}
+
+type FlowItem =
+  | ({ t: "group" } & FlowGroupProps)
+  | ({ t: "node" } & FlowNodeProps)
+  | ({ t: "edge" } & FlowEdgeProps)
+  | ({ t: "text" } & FlowTextProps)
+  | ({ t: "label" } & Omit<FlowLabelProps, "children"> & { text: string });
+
+export interface FlowSpec {
+  title: string;
+  badge: string;
+  color: string;
+  viewBox: string;
+  tall?: boolean;
+  items: FlowItem[];
+}
+
+/** The same pieces, driven by plain data, so a blog post can carry a diagram in a ```flow fence. */
+export function FlowDiagram({ spec }: { spec: FlowSpec }) {
+  return (
+    <FlowStage title={spec.title} badge={spec.badge} badgeColor={spec.color} viewBox={spec.viewBox} tall={spec.tall}>
+      {spec.items.map((it, i) => {
+        switch (it.t) {
+          case "group":
+            return <FlowGroup key={i} {...it} />;
+          case "node":
+            return <FlowNode key={i} {...it} />;
+          case "edge":
+            return <FlowEdge key={i} {...it} />;
+          case "text":
+            return <FlowText key={i} {...it} />;
+          case "label":
+            return (
+              <FlowLabel key={i} {...it}>
+                {it.text}
+              </FlowLabel>
+            );
+        }
+      })}
+    </FlowStage>
   );
 }
