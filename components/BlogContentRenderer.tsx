@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Check, Copy, Play, Terminal } from "lucide-react";
@@ -98,7 +99,7 @@ function VideoEmbed({ url }: { url: string }) {
 
 export default function BlogContentRenderer({ content }: Props) {
   return (
-    <div className="prose dark:prose-invert max-w-none prose-headings:tracking-tight prose-headings:font-semibold prose-headings:text-neutral-900 dark:prose-headings:text-white prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-p:text-neutral-700 dark:prose-p:text-neutral-300 prose-p:leading-relaxed prose-a:text-indigo-600 dark:prose-a:text-cyan-300 prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-amber-500 prose-blockquote:bg-amber-500/[0.05] prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg prose-blockquote:text-neutral-800 dark:prose-blockquote:text-neutral-200 prose-blockquote:not-italic prose-li:text-neutral-700 dark:prose-li:text-neutral-300">
+    <div className="blog-prose max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -184,6 +185,15 @@ export default function BlogContentRenderer({ content }: Props) {
                 >
                   {children}
                 </ChalkAnnotation>
+              );
+            }
+
+            // Links within the site open in the same tab
+            if (href.startsWith("/")) {
+              return (
+                <Link href={href} className="text-indigo-600 dark:text-cyan-400 hover:text-indigo-800 dark:hover:text-cyan-300 underline font-medium">
+                  {children}
+                </Link>
               );
             }
 
