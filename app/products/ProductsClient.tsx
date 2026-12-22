@@ -24,7 +24,7 @@ export default function ProductsClient() {
   const faqs = [
     {
       q: "How is my purchase delivered immediately after payment?",
-      a: "Upon successful cryptographic verification of your Razorpay payment, your unique cryptographic license key string for Media Chronicle is rendered immediately on-screen and emailed to your delivery address."
+      a: "Your licence key shows on screen and is emailed to you right after payment. This is early access: the app is still being built, so the installer follows when v1 is ready."
     },
     {
       q: "What payment methods are supported via Razorpay?",
@@ -173,7 +173,7 @@ export default function ProductsClient() {
                   }}
                 >
                   <Zap className="w-4 h-4" />
-                  <span>Acquire Lifetime License →</span>
+                  <span>Get early access →</span>
                 </button>
                 <p className="text-center text-[11px] font-mono text-neutral-500 mt-2.5">
                   Instant checkout via Razorpay • 256-Bit SSL Encryption
