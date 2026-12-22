@@ -10,8 +10,8 @@ export const PRODUCT_CATALOG: Record<string, ProductConfig> = {
     slug: "media-chronicle",
     title: "Media Chronicle",
     subtitle: "Air-Gapped Vault & Offline Multi-Modal Photo Indexer",
-    tagline: "Index and semantically query 100,000+ RAW photos across external hard drives in milliseconds with zero cloud egress.",
-    badge: "DESKTOP SOFTWARE // PERPETUAL V1",
+    tagline: "Find your photos by who, where and what. Everything stays on your PC, and nothing is uploaded.",
+    badge: "EARLY ACCESS // WINDOWS",
     priceInr: 6499, // ₹6,499 INR
     priceUsd: 79,   // $79 USD
     deliverableType: "license_key",
@@ -25,7 +25,7 @@ export const PRODUCT_CATALOG: Record<string, ProductConfig> = {
     active: true,
     metadata: {
       platform: "Windows x64",
-      version: "1.0.0-rc",
+      version: "early-access",
       installerName: "MediaChronicle-Setup-x64.exe",
     }
   }
