@@ -9,6 +9,11 @@
     --paper-ink: #18181b;
   }
 
+  /* Keep anchor targets clear of the sticky header */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
     background-color: var(--bg-desk);
     color: #f3f4f6;

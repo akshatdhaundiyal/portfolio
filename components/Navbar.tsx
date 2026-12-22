@@ -25,6 +25,19 @@ export default function Navbar() {
   const [user, setUser] = useState<{ username: string; role: string; displayName: string } | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const isAdmin = pathname.startsWith("/admin"); // the studio has its own full-height sidebar
+  const compact = scrolled && !isAdmin;
+
+  // A marker near the top of the page: once it scrolls out of sight the header is stuck
+  useEffect(() => {
+    const marker = sentinelRef.current;
+    if (!marker) return;
+    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    observer.observe(marker);
+    return () => observer.disconnect();
+  }, [isAdmin]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -100,10 +113,20 @@ export default function Navbar() {
   };
 
   return (
+    <>
+    {!isAdmin && <div ref={sentinelRef} aria-hidden="true" className="absolute left-0 top-2 h-px w-px" />}
+    {/* Sticky with a negative top: the spare top padding scrolls away, so the header shrinks without changing
+        height (a height change would shift the page and make the shrink flicker). */}
     <header
-      className="relative w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-3 sm:pb-4 lg:pb-6 select-none z-50 pointer-events-auto px-4 sm:px-6"
+      className={`${isAdmin ? "relative" : "sticky -top-2 sm:-top-6 lg:-top-9 print:static"} w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-3 sm:pb-4 lg:pb-6 select-none z-50 pointer-events-auto px-4 sm:px-6`}
       onMouseLeave={handleMouseLeave}
     >
+      {/* Background is its own layer: a blur on the header itself would trap the fixed menu and login modal */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 border-b border-black/10 dark:border-white/[0.08] bg-[#f6f4ee]/90 dark:bg-[#121316]/90 backdrop-blur-md transition-opacity duration-200 motion-reduce:transition-none pointer-events-none ${compact ? "opacity-100" : "opacity-0"}`}
+      />
+
       {/* Mobile / Tablet Top Bar (< lg) */}
       <div className="w-full max-w-4xl flex lg:hidden items-center justify-between py-2">
         <Link
@@ -160,7 +183,7 @@ export default function Navbar() {
       </div>
 
       {/* Hand-Drawn Navigation Cluster (Desktop >= lg) */}
-      <nav className="hidden lg:flex items-center gap-6 xl:gap-10 font-chalk text-2xl xl:text-3xl text-neutral-800 dark:text-[#ece5d8] transition-colors">
+      <nav className={`hidden lg:flex items-center gap-6 xl:gap-10 font-chalk text-2xl xl:text-3xl text-neutral-800 dark:text-[#ece5d8] transition duration-200 motion-reduce:transition-none ${compact ? "scale-90" : ""}`}>
         
         {/* ITEM 0: :) (Smiley with Red Sunburst Rays) */}
         <div
@@ -182,7 +205,7 @@ export default function Navbar() {
             {activeItem === "home" && (
               <svg
                 viewBox="0 0 54 50"
-                className="absolute -top-7 -left-3 w-16 h-16 text-[#d94e34] pointer-events-none overflow-visible animate-doodle-drop-spring"
+                className={`absolute ${compact ? "-top-3 -left-1 w-10 h-10" : "-top-7 -left-3 w-16 h-16"} text-[#d94e34] pointer-events-none overflow-visible animate-doodle-drop-spring`}
               >
                 <path d="M 14,14 L 4,3" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                 <path d="M 28,10 L 28,-3" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
@@ -563,5 +586,6 @@ export default function Navbar() {
         }}
       />
     </header>
+    </>
   );
 }
