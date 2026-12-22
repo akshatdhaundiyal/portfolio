@@ -101,7 +101,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="relative w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-6 sm:pb-10 lg:pb-16 select-none z-50 pointer-events-auto px-4 sm:px-6"
+      className="relative w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-3 sm:pb-4 lg:pb-6 select-none z-50 pointer-events-auto px-4 sm:px-6"
       onMouseLeave={handleMouseLeave}
     >
       {/* Mobile / Tablet Top Bar (< lg) */}
