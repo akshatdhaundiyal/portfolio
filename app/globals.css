@@ -420,6 +420,8 @@
   .blog-prose { line-height: 1.75; color: #404040; }
   .dark .blog-prose { color: #d4d4d4; }
   .blog-prose > :where(* + *) { margin-top: 1.1rem; }
+  /* Text keeps a comfortable line length; tables and diagrams use the full width */
+  .blog-prose > :where(p, ul, ol, h1, h2, h3, blockquote, hr) { max-width: 46rem; }
   .blog-prose :where(h1, h2, h3) {
     font-family: var(--font-serif), Georgia, serif;
     font-weight: 700;

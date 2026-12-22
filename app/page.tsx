@@ -65,7 +65,8 @@ export default async function HomePage() {
       <Hero3DBackground />
 
       {/* 1. Punchy Hero Section */}
-      <div className="relative z-10">
+      {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here */}
+      <div className="relative z-10 !mt-0">
         <HeroSection />
       </div>
 

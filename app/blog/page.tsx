@@ -13,7 +13,7 @@ export default async function BlogPage() {
   const blogs = await getAllBlogs({ status: "published" });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-16 space-y-12">
       {/* Header Banner */}
       <div className="space-y-4 border-b border-black/10 dark:border-white/[0.08] pb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-400 font-mono text-xs">

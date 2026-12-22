@@ -26,7 +26,7 @@ export default async function AboutPage() {
   const settings = await getWorkspaceSettings();
 
   return (
-    <WalkerStage className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+    <WalkerStage className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-16">
       
       {/* 1. Playful Chalkboard Hero */}
       <section className="relative space-y-6 text-center sm:text-left select-none">
