@@ -41,7 +41,7 @@ export default function HeroSection() {
   }, [reduceMotion]);
 
   return (
-    <section className="relative mx-auto max-w-4xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+    <section className="relative mx-auto max-w-4xl px-4 pb-8 pt-2 sm:px-6 sm:pt-4 lg:px-8">
       <div className="mx-auto max-w-3xl">
         {/* The board */}
         <div className="rounded-2xl border-[6px] border-[#8d6e53] bg-[#1a2220] px-6 py-8 text-[#f4ede2] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)] sm:px-12 sm:py-12">

@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-16 space-y-12">
       {/* Top Back Navigation & Medium Link */}
       <div className="flex items-center justify-between gap-4 border-b border-black/10 dark:border-white/[0.08] pb-6 font-mono text-xs">
         <Link
