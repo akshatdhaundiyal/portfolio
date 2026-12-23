@@ -8,6 +8,7 @@ import { Check, Copy, Play, Terminal } from "lucide-react";
 import ChalkAnnotation, { ChalkAnnotationType } from "@/components/chalk/ChalkAnnotation";
 import ChalkSvgDiagram from "@/components/chalk/ChalkSvgDiagram";
 import { FlowDiagram, type FlowSpec } from "@/components/chalk/flow/Flow";
+import Seesaw, { type SeesawItem } from "@/components/chalk/Seesaw";
 
 interface Props {
   content: string;
@@ -113,6 +114,15 @@ export default function BlogContentRenderer({ content }: Props) {
               return (
                 <div className="reveal my-8">
                   <FlowDiagram spec={JSON.parse(String(children)) as FlowSpec} />
+                </div>
+              );
+            }
+
+            // Trade-offs as a tipping seesaw, from a JSON spec: ```seesaw
+            if (language === "seesaw") {
+              return (
+                <div className="reveal my-8">
+                  <Seesaw items={JSON.parse(String(children)) as SeesawItem[]} />
                 </div>
               );
             }

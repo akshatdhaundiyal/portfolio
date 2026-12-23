@@ -33,7 +33,7 @@ export default function SlateProjectCard({
   const effectiveCaseStudyUrl =
     caseStudyUrl ||
     (project.slug === "media-chronicle"
-      ? "/blog/media-chronicle-prd"
+      ? "/work/media-chronicle"
       : project.slug === "nowsentinel"
       ? "/blog/nowsentinel-prd"
       : project.slug === "frequency-severity-pricing-model"
