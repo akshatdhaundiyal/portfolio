@@ -19,7 +19,7 @@ const COLUMNS = [
 ];
 
 /** Goals and non-goals: ticks and crosses draw themselves when scrolled into view. */
-export default function GoalsBoard() {
+export default function GoalsBoard({ goals, nonGoals }: { goals?: string[]; nonGoals?: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
 
@@ -29,7 +29,7 @@ export default function GoalsBoard() {
         <div key={column.title}>
           <h3 className="font-chalk text-2xl font-bold">{column.title}</h3>
           <ul className="mt-2 space-y-2 font-handwritten text-xl">
-            {column.items.map((item, i) => (
+            {((column.title === "Goals" ? goals : nonGoals) ?? column.items).map((item, i) => (
               <li key={item} className="flex items-start gap-2">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className={`mt-1 h-5 w-5 shrink-0 ${column.color}`}>
                   {inView && <path d={column.mark} pathLength={1} className="mascot-draw" style={{ "--d": `${i * 0.35}s` } as React.CSSProperties} />}

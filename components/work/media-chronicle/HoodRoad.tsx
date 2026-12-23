@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { WalkerMascot } from "@/components/about/Mascot";
 
 /** A small chalk road: pick "Under the hood", the stickman hops in the car and drives to the technical write-up. */
-export default function HoodRoad({ href }: { href: string }) {
+export default function HoodRoad({ href, back }: { href: string; back?: string }) {
   const [phase, setPhase] = useState<"parked" | "boarding" | "driving">("parked");
   const router = useRouter();
   const still = useReducedMotion();
@@ -22,7 +22,7 @@ export default function HoodRoad({ href }: { href: string }) {
 
   return (
     <Link href={href} onClick={start} className="group mt-3 block">
-      <div aria-hidden="true" className="relative h-14 overflow-hidden border-b-2 border-dashed border-current/40">
+      <div aria-hidden="true" className={`relative h-14 overflow-hidden border-b-2 border-dashed border-current/40 ${back ? "-scale-x-100" : ""}`}>
         {/* Full-width layers, so x percentages mean "of the road" */}
         <motion.div
           className={`absolute inset-x-0 bottom-0 ${driving ? "invisible" : ""}`}
@@ -56,7 +56,7 @@ export default function HoodRoad({ href }: { href: string }) {
           </svg>
         </motion.div>
       </div>
-      <p className="mt-1 text-center font-chalk text-lg text-amber-700 group-hover:underline dark:text-amber-200">Under the hood →</p>
+      <p className="mt-1 text-center font-chalk text-lg text-amber-700 group-hover:underline dark:text-amber-200">{back ? `← ${back}` : "Under the hood →"}</p>
     </Link>
   );
 }

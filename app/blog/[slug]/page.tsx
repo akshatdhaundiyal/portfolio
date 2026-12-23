@@ -54,11 +54,6 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  // An opening "In one line" box becomes the subtitle. Done here so stored database copies get it too.
-  const oneLine = blog.content.match(/^> \*\*In one line:\*\* (.+)\r?\n?(>\r?\n)?/);
-  const subtitle = oneLine ? oneLine[1][0].toUpperCase() + oneLine[1].slice(1) : blog.subtitle;
-  const content = oneLine ? blog.content.slice(oneLine[0].length) : blog.content;
-
   return (
     <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-16 space-y-12">
       {/* Top Back Navigation & Medium Link */}
@@ -102,9 +97,9 @@ export default async function BlogPostPage({ params }: Props) {
           {blog.title}
         </h1>
 
-        {subtitle && (
+        {blog.subtitle && (
           <p className="text-lg sm:text-xl text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed border-l-2 border-[#d94e34] pl-4 py-1 font-serif italic">
-            {subtitle}
+            {blog.subtitle}
           </p>
         )}
 
@@ -131,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Main Rich Content */}
       <div className="border-t border-black/10 dark:border-white/[0.08] pt-8">
-        <BlogContentRenderer content={content} />
+        <BlogContentRenderer content={blog.content} />
       </div>
 
       {/* Next-Step Action Strip & Author Card */}

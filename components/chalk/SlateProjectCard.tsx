@@ -35,7 +35,7 @@ export default function SlateProjectCard({
     (project.slug === "media-chronicle"
       ? "/work/media-chronicle"
       : project.slug === "nowsentinel"
-      ? "/blog/nowsentinel-prd"
+      ? "/work/nowsentinel"
       : project.slug === "frequency-severity-pricing-model"
       ? "/blog/audit-recommender-glms-case-study"
       : project.slug === "claims-text-analytics-vertex-ai"

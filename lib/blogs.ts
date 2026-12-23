@@ -11,7 +11,9 @@ export interface BlogPost extends InitialBlog {
 }
 
 // Folded into a project page; a stored database copy must not show up in lists
-const RETIRED_SLUGS = ["media-chronicle-prd"];
+const RETIRED_SLUGS = ["media-chronicle-prd", "nowsentinel-prd"];
+// Shown as project subpages, so public lists skip them; the studio still needs them to edit
+const SUBPAGE_SLUGS = ["media-chronicle-under-the-hood", "nowsentinel-under-the-hood"];
 
 let isBlogDbAvailable: boolean | null = null;
 
@@ -19,10 +21,13 @@ export async function getAllBlogs(options?: {
   status?: string;
   category?: string;
   search?: string;
+  includeSubpages?: boolean;
 }): Promise<BlogPost[]> {
+  const hidden = options?.includeSubpages ? RETIRED_SLUGS : [...RETIRED_SLUGS, ...SUBPAGE_SLUGS];
+
   if (isBlogDbAvailable !== false) {
     try {
-      const where: any = { slug: { notIn: RETIRED_SLUGS } };
+      const where: any = { slug: { notIn: hidden } };
       if (options?.status) {
         where.status = options.status;
       }
@@ -54,6 +59,7 @@ export async function getAllBlogs(options?: {
 
   // Fallback to static seed array
   return initialBlogs.filter((b) => {
+    if (hidden.includes(b.slug)) return false;
     if (options?.status && b.status !== options.status) return false;
     if (options?.category && options.category !== "All Articles" && options.category !== "All") {
       if (b.category !== options.category) return false;
