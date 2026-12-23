@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FlowDiagram } from "@/components/chalk/flow/Flow";
+import { FlowDiagram, type FlowSpec } from "@/components/chalk/flow/Flow";
 import { filingFlow, searchFlow } from "@/lib/data/mediaChronicle";
 
 const CHARTS = [
@@ -10,13 +10,13 @@ const CHARTS = [
 ];
 
 /** The two flow charts, one at a time. */
-export default function HowItWorks() {
+export default function HowItWorks({ charts = CHARTS }: { charts?: { name: string; spec: FlowSpec }[] }) {
   const [index, setIndex] = useState(0);
 
   return (
     <div>
       <div className="mb-4 flex justify-center gap-2">
-        {CHARTS.map((chart, i) => (
+        {charts.map((chart, i) => (
           <button
             key={chart.name}
             type="button"
@@ -31,7 +31,7 @@ export default function HowItWorks() {
         ))}
       </div>
       {/* Keyed so the chart draws itself again on each switch */}
-      <FlowDiagram key={index} spec={CHARTS[index].spec} />
+      <FlowDiagram key={index} spec={charts[index].spec} />
     </div>
   );
 }

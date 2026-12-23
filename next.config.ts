@@ -8,8 +8,12 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   async redirects() {
-    // The one-page PRD post was folded into the project page
-    return [{ source: "/blog/media-chronicle-prd", destination: "/work/media-chronicle", permanent: true }];
+    // The one-page PRD posts were folded into their project pages
+    // The technical posts are now subpages of their projects
+    return ["media-chronicle", "nowsentinel"].flatMap((name) => [
+      { source: `/blog/${name}-prd`, destination: `/work/${name}`, permanent: true },
+      { source: `/blog/${name}-under-the-hood`, destination: `/work/${name}/under-the-hood`, permanent: true },
+    ]);
   },
   images: {
     remotePatterns: [

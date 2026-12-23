@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
     // If user is super admin, allow viewing drafts
     const targetStatus = authed && searchParams.get("all") === "true" ? undefined : status;
 
-    const blogs = await getAllBlogs({ category, search, status: targetStatus });
+    const blogs = await getAllBlogs({ category, search, status: targetStatus, includeSubpages: authed });
     return NextResponse.json(blogs);
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Failed to fetch blogs" }, { status: 500 });

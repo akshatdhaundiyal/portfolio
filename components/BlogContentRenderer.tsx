@@ -8,6 +8,10 @@ import { Check, Copy, Play, Terminal } from "lucide-react";
 import ChalkAnnotation, { ChalkAnnotationType } from "@/components/chalk/ChalkAnnotation";
 import ChalkSvgDiagram from "@/components/chalk/ChalkSvgDiagram";
 import { FlowDiagram, type FlowSpec } from "@/components/chalk/flow/Flow";
+import DecisionCards from "@/components/chalk/DecisionCards";
+import NumberCharts from "@/components/chalk/NumberCharts";
+import FlipCards from "@/components/chalk/FlipCards";
+import { headingId } from "@/lib/headingId";
 import Seesaw, { type SeesawItem } from "@/components/chalk/Seesaw";
 
 interface Props {
@@ -97,6 +101,16 @@ function VideoEmbed({ url }: { url: string }) {
     </a>
   );
 }
+
+// Plain text of a parsed markdown node, and of each row in a parsed table
+const textOf = (node: any): string => (node.type === "text" ? node.value : (node.children ?? []).map(textOf).join(""));
+const rowsOf = (node: any): string[][] =>
+  node.tagName === "tr"
+    ? [node.children.filter((c: any) => c.type === "element").map(textOf)]
+    : (node.children ?? []).flatMap(rowsOf);
+
+// Header rows of the question-and-answer tables that are shown as flip cards
+const FLIP_TABLES = ["What went wrong|What I did", "Choice|Why", "Question|Answer", "Question|Best tool|Why"];
 
 export default function BlogContentRenderer({ content }: Props) {
   return (
@@ -217,7 +231,15 @@ export default function BlogContentRenderer({ content }: Props) {
               </a>
             );
           },
-          table({ children }) {
+          h2({ node, children }) {
+            return <h2 id={headingId(textOf(node))}>{children}</h2>;
+          },
+          table({ node, children }) {
+            // Known table shapes are drawn instead of listed, so stored copies of a post get them too
+            const [head, ...rows] = rowsOf(node);
+            if (head.join("|") === "Decision|Options I weighed|I chose|The cost") return <DecisionCards rows={rows} />;
+            if (head.join("|") === "Setting|Value|Status") return <NumberCharts rows={rows} />;
+            if (FLIP_TABLES.includes(head.join("|"))) return <FlipCards rows={rows} />;
             return (
               <div className="reveal my-6 overflow-x-auto rounded-xl border border-black/10 dark:border-white/[0.08]">
                 <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse">
