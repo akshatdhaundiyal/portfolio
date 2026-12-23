@@ -1,7 +1,7 @@
 import React from "react";
 
 const BUILT = ["Index photos where they are", "Find and group faces", "Search by words and people", "Spot blur, blinks and bursts", "Lightroom-friendly files"];
-const PLANNED = ["Search by date and place", "Licence and free trial", "Export your catalog", "One-click installer", "macOS, later"];
+const PLANNED = ["Search by date and place", "Export your catalog", "One-click installer", "macOS, later"];
 
 /** A chalk path: solid for what's built, dashed for what's still planned. */
 export default function Roadmap() {

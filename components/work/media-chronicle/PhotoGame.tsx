@@ -48,10 +48,11 @@ export default function PhotoGame() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="rounded-2xl border-4 border-[#8d6e52] bg-[#1d2421] p-3 sm:p-5 text-[#f4ede2]">
-        <p aria-live="polite" className="min-h-[3.5rem] text-center font-chalk text-xl sm:text-2xl">{HEADLINES[step]}</p>
+      {/* On wider screens the width follows the window height, so the whole game fits on load */}
+      <div className="rounded-2xl border-4 border-[#8d6e52] bg-[#1d2421] p-3 text-[#f4ede2] sm:mx-auto sm:max-w-[max(420px,calc(200dvh-728px))]">
+        <p aria-live="polite" className="min-h-[3.5rem] sm:min-h-[2rem] text-center font-chalk text-xl sm:text-2xl">{HEADLINES[step]}</p>
 
-        <div ref={board} className="relative h-[300px] sm:h-[360px] overflow-hidden">
+        <div ref={board} className="relative h-[300px] overflow-hidden sm:h-auto sm:aspect-[2/1]">
           {PHOTOS.map((photo, i) => {
             const { x, y, opacity, rotate, scale } = pose(photo, step);
             const transition = { type: "spring", stiffness: 90, damping: 13 } as const;
@@ -79,7 +80,7 @@ export default function PhotoGame() {
           {step === 3 && <WifiOff aria-hidden="true" className="absolute right-3 top-2 h-12 w-12 text-[#ff9db1]" />}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-end justify-center gap-2">
+        <div className="mt-1 flex flex-wrap items-end justify-center gap-2">
           <WalkerMascot className="h-12 w-8 !text-[#f4ede2]" />
           {STEPS.map((label, i) => (
             <button
@@ -93,11 +94,13 @@ export default function PhotoGame() {
               {label}
             </button>
           ))}
-          <button type="button" onClick={() => setStep(0)} className="cursor-pointer px-3 py-1 font-chalk text-base underline">
+        </div>
+        <p className="text-center font-handwritten text-base text-white/60">
+          A demo with drawn photos. Drag the pile around.{" "}
+          <button type="button" onClick={() => setStep(0)} className="cursor-pointer font-chalk text-base text-[#f4ede2] underline">
             Mess it up again
           </button>
-        </div>
-        <p className="mt-2 text-center font-handwritten text-base text-white/60">A demo with drawn photos. Drag the pile around.</p>
+        </p>
       </div>
     </MotionConfig>
   );

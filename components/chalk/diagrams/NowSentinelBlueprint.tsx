@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { FlowStage, FlowNode, FlowEdge, FlowLabel } from "../flow/Flow";
 
 export default function NowSentinelBlueprint() {
@@ -14,12 +13,6 @@ export default function NowSentinelBlueprint() {
       footer={
         <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs">
           <span className="text-neutral-400">Prototype · being rebuilt as an approval-gated workflow</span>
-          <Link
-            href="/blog/nowsentinel-prd"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 transition-all font-medium text-[11px]"
-          >
-            <span>Read the full write-up →</span>
-          </Link>
         </div>
       }
     >
