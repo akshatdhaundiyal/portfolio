@@ -15,10 +15,37 @@
   }
 
   body {
+    /* Every font role resolves to one of the two chalk voices */
+    --font-sans: var(--font-play);
+    --font-mono: var(--font-play);
+    --font-handwritten: var(--font-play);
+    --font-serif: var(--font-chalk);
+
     background-color: var(--bg-desk);
     color: #f3f4f6;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-code), monospace;
+  }
+
+  /* Diagram labels follow the site font, not their built-in sans/mono */
+  svg text {
+    font-family: var(--font-sans), cursive;
+  }
+
+  /* The resume stays plain so it prints cleanly */
+  .resume-plain {
+    --font-sans: var(--font-plain);
+    --font-mono: var(--font-plain);
+    --font-handwritten: var(--font-plain);
+    --font-serif: var(--font-plain);
+    --font-chalk: var(--font-plain);
+    font-family: var(--font-plain), sans-serif;
   }
 }
 
