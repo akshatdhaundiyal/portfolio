@@ -1,365 +1,379 @@
 {
-  "version": 1,
   "skills": {
     "ce-babysit-pr": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "a1aee1fcd93b677a493b3f6b619045eb515a53188232949dfe6b58cb1672232d",
       "skillPath": "skills/ce-babysit-pr/SKILL.md",
-      "computedHash": "e1dfbaaa419cb313bb81c53ec09c7852de9f998fde2c0475200325ba3d94406b"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-bakeoff": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "2d63baf231196778f56d78a45c89f16ef5ff44271a343acd3771d1607566cea6",
       "skillPath": "skills/ce-bakeoff/SKILL.md",
-      "computedHash": "bba99d76c4fad00cdcb7f5f3f305711681a58a7019b1b107ffb06bd8c1efb663"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-brainstorm": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "65b812197891bcfbc1fa5cdb000f0a70150162ba2dc2a90d9915adb6df4bc8a8",
       "skillPath": "skills/ce-brainstorm/SKILL.md",
-      "computedHash": "f658cc8de891feedefc735df8fac7d469bb5b17ee40d8626a9dd45050087d8e4"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-code-review": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "5ae08cb96b757d146d4362b5113fb6707691034f7224eacef1df65d37ca58212",
       "skillPath": "skills/ce-code-review/SKILL.md",
-      "computedHash": "46433e1db48c2e55e6889fe1156cb4672d9c8ca1127c6af764dd5d6bdd8a4981"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-commit": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "641064ccfab23b49ca5cab3ba3ea8ff77b5f333eb512bdf90ee929db6ff46ade",
       "skillPath": "skills/ce-commit/SKILL.md",
-      "computedHash": "321b820e1bc21325e239a91f49c8c7c31ab626bc1d2ecf57457bb1fb52ab34c7"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-commit-push-pr": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "57e18d4abb72ad212ce35caf89e5785db035ff38bd83485b9b042072f070c7a9",
       "skillPath": "skills/ce-commit-push-pr/SKILL.md",
-      "computedHash": "c7b20db68729b0de0ac3ecd2b5666c86524434ca7f253e85df172e9a25bd8063"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-compound": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "b7365f87f106364db1a0bb009262282679bed5a23adf660f05d8d4ba51842a7f",
       "skillPath": "skills/ce-compound/SKILL.md",
-      "computedHash": "8015f7750a66996817ebded5ee721a34381a36e397c2e0734a30f5a2fd99a5e0"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-compound-refresh": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "0462ee1308cc2217418d2aaabb1ec8b2293941fc5f00077a421a389e4fea7531",
       "skillPath": "skills/ce-compound-refresh/SKILL.md",
-      "computedHash": "7a137975cbc4f8286bc12315b058750b4b16d3ddc77e0a417784542ac3a50751"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-debug": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "d507f2db52556d427de881aba5d785deb854a9b57e71848898d7415fd5f32f36",
       "skillPath": "skills/ce-debug/SKILL.md",
-      "computedHash": "c56a4368471e72703610452cf97c597c97a54973c2949c3d1e2251f82341a4ca"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-doc-review": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "335913f0b44945be9588b1007e98bac6cd0c1770abe05a96424121fb7405cd05",
       "skillPath": "skills/ce-doc-review/SKILL.md",
-      "computedHash": "d11a526362118a79e157ac7a35ec2260475dc70e5aa841b0a8fc21ba985cfb82"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-dogfood": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "6ed65e74525c2655bb04a97da0f309eb96a218c2bada7ff7ba5ffa7205b31273",
       "skillPath": "skills/ce-dogfood/SKILL.md",
-      "computedHash": "b9febf030dccb5f5d13d03549dee8e91c397f26d7ea4f5a8af0f7ee2fb70e33b"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-explain": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "ef4abbdf67596e1b96fbc9df8b3042280d49b2efc0f7d3a00e020dc0105ebeb6",
       "skillPath": "skills/ce-explain/SKILL.md",
-      "computedHash": "c5168d8c1c24724512ca8848508307280ff18904b2e9edc27d0dfb395d14e4d8"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-handoff": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "1b9091431553b93e1e9039b03b5f1a81fc2279804e962b434f438e44f54e6d83",
       "skillPath": "skills/ce-handoff/SKILL.md",
-      "computedHash": "e05d36bbfa2fc4a91a7a1c4c4aa34526357a0819ee389f8e1f8a47177eb4fb3c"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-help": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "e88f76e126e5246c61a13458397b160fe29aa1192f97e7c4dfe88446886d101b",
       "skillPath": "skills/ce-help/SKILL.md",
-      "computedHash": "36d83a8fd6244fdc09d159b1dde1dcabfb87d3668ec271206a9880320824ff73"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-ideate": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "6da838cd61548d10a5608c0b7df634e4c768e3f9c3f3967d954e8f4042f1c3ff",
       "skillPath": "skills/ce-ideate/SKILL.md",
-      "computedHash": "bb36dc7f16ea08ae2f82f91037b53da2b097bf1c95922ca8725b213e868de569"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-noslop": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "2d45ac0dfe5b784ef2497efeebead7d61784083d39270c35b216a6cce8d3a025",
       "skillPath": "skills/ce-noslop/SKILL.md",
-      "computedHash": "684b8ad29f7f63e167f09cdd636fb212948b5c5dc0ac641df4325d242933724b"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-optimize": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "140906df5c54158bf2c34918fe891907cbc157871ac4e2d60990156970fca084",
       "skillPath": "skills/ce-optimize/SKILL.md",
-      "computedHash": "b0607029f33c551d6fa4a94f2b8af92fd4fe4a1841278c0d3b29306b295407f8"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-plan": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "76819cd3d4b3f0bafeaf7cae97ab9b500f3c33edc64e2d40aedf615e26025317",
       "skillPath": "skills/ce-plan/SKILL.md",
-      "computedHash": "023e94d84c487b0ef6b621d702a5d491583484744273349d17c973c12a7df7e9"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-polish": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "82d179fd05018ce829fd28fcd93720044a2b1d14a32329823df685c30cdfa7a1",
       "skillPath": "skills/ce-polish/SKILL.md",
-      "computedHash": "b913a47ac38d6764bc02cc2f85cdc684e753b7cd4af7f818551774436bd4130a"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-pov": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "e345d2e1904c5f9f1d8e94b1d358200aff64ca3cfc724baacaa4050a9a49c4f9",
       "skillPath": "skills/ce-pov/SKILL.md",
-      "computedHash": "59e4a96769c2740ef8a75557d3911c19ce63d3dd5110b485bd60d4f4d3f0f617"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-product-pulse": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "c8b03b950343f2a832e2e3d0536e555b0269bc80b76d4cd00e8c177363ba0d6b",
       "skillPath": "skills/ce-product-pulse/SKILL.md",
-      "computedHash": "60ee308fdfc78f55877317bb52e27896f22cfe9d9c9c2ab75c6043ed2abfed4b"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-promote": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "f08af8ea94e0984bc303b44b1b807da45b0cba968140c379ae126402415b8580",
       "skillPath": "skills/ce-promote/SKILL.md",
-      "computedHash": "c62e47a0dd0a11ec7d556e0a6dff9640a05e183a5c21e568c68da5af786c0557"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-proof": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "bd3879f71874abcd64ffa267f531afc0a0c0051e481f63d5cd3136b9db40ad26",
       "skillPath": "skills/ce-proof/SKILL.md",
-      "computedHash": "3277d2c7061bd08cb6f520ebb868f0ac1e6fcae8cf9dae4780bd02173dd7ec8c"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-prototype": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "c61351ffa48721976a98deec3eaf9f4588dea12788b2425e0a6dde74bf68e869",
       "skillPath": "skills/ce-prototype/SKILL.md",
-      "computedHash": "5a1c63edc90ac3c1cedfbbd61d255aeb2684c6174acbc5a5cad640541cc0a039"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-resolve-pr-feedback": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "cf2fe963a709394e1f69090463d8ff48f3460f80734f9e6eede1efc68fc1e63b",
       "skillPath": "skills/ce-resolve-pr-feedback/SKILL.md",
-      "computedHash": "b101e1430de3689aa0cf20d9a8d4a7ecce03b33a7802e10a481d66aede90601f"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-retune": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "283d0f67370b748b3ab66147b054bd06bc3670ee99fcf4c8d8e0c5f6f82e64bb",
       "skillPath": "skills/ce-retune/SKILL.md",
-      "computedHash": "a3694806d229a2cf273ee6aa7e7810c9ef53eef44311611793d938126f78c0ad"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-riffrec-feedback-analysis": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "e7846bb361dea77eeebc287ec73b65a2fef02734ee08d6752c3d4f87f2beae67",
       "skillPath": "skills/ce-riffrec-feedback-analysis/SKILL.md",
-      "computedHash": "bcfd96e5be1cf36c7d582b3f97968b6963efc0b854905dd7030c3112a96f0bab"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-setup": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "7674317394468aa708dcd4622531d96b8d9f8b30b7f2571e21ee3f00acc1ff6f",
       "skillPath": "skills/ce-setup/SKILL.md",
-      "computedHash": "e57244d863b7334aa0277c0bb093e66de37838dc913df3e000aebc6dbcbc95d5"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-simplify-code": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "f5add4d2528b7ce24b06d5055f317556cc18f9c8c327c5d745048e1ceb371257",
       "skillPath": "skills/ce-simplify-code/SKILL.md",
-      "computedHash": "ab9835925b0b617af9b557516e960d4a5f4f4d650e58ed6b3a27414235d273d6"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-skill-work": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "746dcb3443b03cc66697956020e3cfc478f3afdffcb50ddd017e736e9a6b904f",
       "skillPath": ".agents/skills/ce-skill-work/SKILL.md",
-      "computedHash": "3075d3aa0edd6878293e5a06b1d3a7425f82c38c7a51dfbee59418b2a0782430"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-strategy": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "d04bdc774e1757a263fb960a8510c070e337ac0656ca154bf37c29b9a62406b2",
       "skillPath": "skills/ce-strategy/SKILL.md",
-      "computedHash": "82907d98e6f0fed718a73bb38199f857a6bd961a122b8689139a6de269d7cd59"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-sweep": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "c5d69eea45d89fea8c4ce11648735931c31e7be5ce4ef638fe2548e1dc3b7166",
       "skillPath": "skills/ce-sweep/SKILL.md",
-      "computedHash": "7a6705751ace52cb703120c7dc442cd7564dc57970bd05193a9c8c09f9694e97"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-test-browser": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "42f82b8098ce626e3f2d55bc3a68fd9feddd59f0cdba70fd0367c1c54ec90c2c",
       "skillPath": "skills/ce-test-browser/SKILL.md",
-      "computedHash": "32c478b6b10bee0812a8491a93ad61eabbeba2d8b6f39d9b46fb7d58e89984ae"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-test-xcode": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "25d927f22630e97e4b00708600e664e449358ac1515c3cf1eab90a4cc44da410",
       "skillPath": "skills/ce-test-xcode/SKILL.md",
-      "computedHash": "98ca52a6dee0f0f0164c1ad27dcfd3f3d210aade187ed87f82d5193f3deee59b"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-work": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "2061b20c0b233d1a0e39df9d965b3e4a4a7f6a6eda686dd0791e3670aec87dd2",
       "skillPath": "skills/ce-work/SKILL.md",
-      "computedHash": "18daa36a5e8fe89ba2d3c742c40b0a76ae9d064402d3ec2aba4ecfa821a45b25"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     },
     "ce-worktree": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "ad45cfa07316a15503a2ed868cb48a6cb8af52be6d986cc4fd484a03eb60f05f",
       "skillPath": "skills/ce-worktree/SKILL.md",
-      "computedHash": "fee19cd365392f2d138f5452a9f62ce06ba63b03f41cbd4a760935ded5233f60"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
     },
     "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "106acf230014cbb43ca34e6410371321b56ca742f9ee0442e8ec05bf02eb0384"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "gsap-core": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
       "skillPath": "skills/gsap-core/SKILL.md",
-      "computedHash": "b891c9ed42d9319685250231085ebe21538f2c844613b277b9dd2b3ff529a542"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-frameworks": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6",
       "skillPath": "skills/gsap-frameworks/SKILL.md",
-      "computedHash": "08b3917649997d53f94a9831b5db21afafafc89ee3a9a020d2471c69c336bdd6"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-performance": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f",
       "skillPath": "skills/gsap-performance/SKILL.md",
-      "computedHash": "da73dbf11663abb1a880e1796367f84b19877db4a16186b36d1dce96fe0ce983"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-plugins": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8",
       "skillPath": "skills/gsap-plugins/SKILL.md",
-      "computedHash": "50a320904c3053a1a7d01ea95235944814d18c0b5958f17e38046504aa6078a8"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-react": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389",
       "skillPath": "skills/gsap-react/SKILL.md",
-      "computedHash": "255206fb6a4a079ad73b4a12e7c63197dc451a8549c7ac4e852b50ff74ef3bd6"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-scrolltrigger": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
       "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
-      "computedHash": "358dd3381c74fc4be8db5a94e0cd008bf0fa7c1ccd45999671b0d61b9d9ffd9b"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-timeline": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
       "skillPath": "skills/gsap-timeline/SKILL.md",
-      "computedHash": "e7c07909bb427f74e1bda1ff716bd97ae166269382f7abbd649c0d1ba8f6e0ec"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-utils": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d",
       "skillPath": "skills/gsap-utils/SKILL.md",
-      "computedHash": "72af4a036d417d6eaef7478eca2f28e760631fb78db822ba34a9c706797aab62"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "lfg": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "a670bf8168102b7c4f35e995bbe73da6cbaceb3bc8acede48bf63de2ae23d1bb",
       "skillPath": "skills/lfg/SKILL.md",
-      "computedHash": "74edb331aa3eba30fc3586377957cb8fccd90037446eb2af2646a5c48df41dc0"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
+    },
+    "taste-copywriting": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "a28154560b68fb4e0c659df38eee0569394133d0bb15ab16b6d527a295ed11b0",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
     },
     "threejs-animation": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-animation/SKILL.md",
-      "computedHash": "cb27ed7b9ef4eb1f1f45a616b776f1f3390edd9ea17f9ddbde26b4f621f2d2ae"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-asset-pipeline": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-asset-pipeline/SKILL.md",
-      "computedHash": "81997c5dcf3dea3116629de44cc6948207f708a8ca242098f8102e43a8516156"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-fundamentals": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-fundamentals/SKILL.md",
-      "computedHash": "01b18e381a820a257d2a2ecdaedac3ec36e8f2cac87810e8cc1b42800e3d2bb3"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-geometry": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-geometry/SKILL.md",
-      "computedHash": "67e6fa98e6c951e164f2e17df73cd5cfc53fc655693b4cef006d67a1f5edffe6"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-interaction": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-interaction/SKILL.md",
-      "computedHash": "da4cdf4bf4789eced05ec0692ba83436c4391232c7241b3842b9477081aa39b1"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-lighting": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-lighting/SKILL.md",
-      "computedHash": "566dd1ef94b4881141153f6a7e9ce1a46c643819f2975b520f0a4ad4d8cdf0ba"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-loaders": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-loaders/SKILL.md",
-      "computedHash": "8d1e2656be0eda0e4e39ea42dc240e076c5ad6b91fd1b32973d3a4087a7133ce"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-materials": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-materials/SKILL.md",
-      "computedHash": "7ec26e865fc849bb5e454b80b19296ba34d8e915539fb100971570da31270c96"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-performance": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-performance/SKILL.md",
-      "computedHash": "4567a9aad8f1da1510d0aad74c250498f580fe8b477dba4a6c8617adc8a05e6f"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-postprocessing": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-postprocessing/SKILL.md",
-      "computedHash": "80f26b45e551a792e80ebcd03446d74ecabb1ba9519d3a34f4e8d5459bfc4c6b"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-react-three-fiber": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-react-three-fiber/SKILL.md",
-      "computedHash": "1eb7de8f600b96e2bbefe0d2a9fdce45b60e5811b165e384d853ad9b6a0c5f70"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-shaders": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-shaders/SKILL.md",
-      "computedHash": "9f25737c01e28e91192e57aa294c9535e313566225b9eaad9aacee9b4211666b"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-textures": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/threejs-textures/SKILL.md",
-      "computedHash": "8518acd24e48d91e28b4d7855fccf81157b1472831ff1fd376771cff91c83b84"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "wtf": {
-      "source": "everyinc/compound-engineering-plugin",
-      "sourceType": "github",
+      "computedHash": "4bfd50bdf24736eb9230bcf036a343b0db396e104e2cffe67948d0097ea78d11",
       "skillPath": "skills/wtf/SKILL.md",
-      "computedHash": "30bb758537fcdda97c8f360b8704886792f48ab7cbafe4180db3f2c2f8923341"
+      "source": "everyinc/compound-engineering-plugin",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
