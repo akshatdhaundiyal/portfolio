@@ -31,7 +31,7 @@ export default async function ResumePage() {
   const settings = await getWorkspaceSettings();
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12 space-y-10 print:py-0 print:px-0 print:max-w-none text-neutral-900 dark:text-[#ece5d8]">
+    <div className="resume-plain max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12 space-y-10 print:py-0 print:px-0 print:max-w-none text-neutral-900 dark:text-[#ece5d8]">
       
       {/* Top Action Toolbar (Hidden in Print) */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-6 print:hidden">

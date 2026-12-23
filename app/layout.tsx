@@ -1,38 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader, Caveat, Patrick_Hand } from "next/font/google";
+import { Inter, JetBrains_Mono, Patrick_Hand, Shantell_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChalkGritFilter from "@/components/chalk/ChalkGritFilter";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-handwritten",
-  weight: ["400", "700"],
-});
-
-const patrickHand = Patrick_Hand({
-  subsets: ["latin"],
-  variable: "--font-chalk",
-  weight: "400",
-});
+// Two voices: Patrick Hand for headings, Shantell Sans for reading. globals.css maps the roles to them.
+const patrickHand = Patrick_Hand({ subsets: ["latin"], variable: "--font-chalk", weight: "400" });
+const shantellSans = Shantell_Sans({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-play" });
+// Inter is only for the printable resume, JetBrains Mono only for real code
+const inter = Inter({ subsets: ["latin"], variable: "--font-plain" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 
 export const metadata: Metadata = {
   title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
@@ -56,7 +35,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable} ${caveat.variable} ${patrickHand.variable}`}
+      className={`${patrickHand.variable} ${shantellSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script
