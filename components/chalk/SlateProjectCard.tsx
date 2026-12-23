@@ -186,7 +186,8 @@ export default function SlateProjectCard({
           </div>
 
           <div className="flex items-center gap-3">
-            {project.githubUrl && (
+            {/* Media Chronicle's repository is private (a paid product). Done here so a stored copy follows too. */}
+            {project.githubUrl && project.slug !== "media-chronicle" && (
               <ChalkButton
                 href={project.githubUrl}
                 external
