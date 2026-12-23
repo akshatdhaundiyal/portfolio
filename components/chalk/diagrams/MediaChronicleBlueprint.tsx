@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { FlowStage, FlowGroup, FlowNode, FlowEdge, FlowLabel } from "../flow/Flow";
 
 export default function MediaChronicleBlueprint() {
@@ -14,12 +13,6 @@ export default function MediaChronicleBlueprint() {
       footer={
         <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-xs">
           <span className="text-neutral-400">Work in progress · Windows</span>
-          <Link
-            href="/blog/media-chronicle-prd"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition-all font-medium text-[11px]"
-          >
-            <span>Read the full write-up →</span>
-          </Link>
         </div>
       }
     >

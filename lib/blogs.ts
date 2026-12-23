@@ -10,6 +10,9 @@ export interface BlogPost extends InitialBlog {
   updatedAt?: Date | string;
 }
 
+// Folded into a project page; a stored database copy must not show up in lists
+const RETIRED_SLUGS = ["media-chronicle-prd"];
+
 let isBlogDbAvailable: boolean | null = null;
 
 export async function getAllBlogs(options?: {
@@ -19,7 +22,7 @@ export async function getAllBlogs(options?: {
 }): Promise<BlogPost[]> {
   if (isBlogDbAvailable !== false) {
     try {
-      const where: any = {};
+      const where: any = { slug: { notIn: RETIRED_SLUGS } };
       if (options?.status) {
         where.status = options.status;
       }

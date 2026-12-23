@@ -29,7 +29,7 @@ export default function ProductsPage() {
 
         <p className="font-sans text-sm text-neutral-700 dark:text-neutral-300 max-w-2xl rounded-xl border border-dashed border-[#d94e34]/40 bg-[#d94e34]/[0.05] px-4 py-3">
           <strong>Early access.</strong> Media Chronicle is still being built. Buying now locks in the one-time price, and the installer arrives when v1 is ready.{" "}
-          <Link href="/blog/media-chronicle-prd" className="underline decoration-[#d94e34] underline-offset-2">See what is built and what is next</Link>.
+          <Link href="/work/media-chronicle#road-ahead" className="underline decoration-[#d94e34] underline-offset-2">See what is built and what is next</Link>.
         </p>
       </div>
 
