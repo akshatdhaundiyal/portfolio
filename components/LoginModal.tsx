@@ -21,7 +21,9 @@ interface RolePreset {
   pillColor: string;
 }
 
-const ROLE_PRESETS: RolePreset[] = [
+// Development convenience only: in a production build this list is empty, so no default password ships to browsers
+const isDev = process.env.NODE_ENV !== "production";
+const ROLE_PRESETS: RolePreset[] = process.env.NODE_ENV === "production" ? [] : [
   {
     role: "superadmin",
     label: "Super Admin",
@@ -71,8 +73,8 @@ const ROLE_PRESETS: RolePreset[] = [
 
 export default function LoginModal({ isOpen, onClose, onSuccess, initialTab = "login" }: LoginModalProps) {
   const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
-  const [username, setUsername] = useState("superadmin");
-  const [password, setPassword] = useState("super123");
+  const [username, setUsername] = useState(isDev ? "superadmin" : "");
+  const [password, setPassword] = useState(ROLE_PRESETS[0]?.pass ?? "");
   const [selectedRole, setSelectedRole] = useState<UserRole>("superadmin");
 
   // Sign up state
@@ -305,7 +307,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess, initialTab = "l
                   Sign into Studio Portal
                 </h2>
                 <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400 font-sans">
-                  Choose a quick-fill role below or enter your personal master passcode to access the workbench.
+                  {isDev ? "Choose a quick-fill role below or enter your passcode." : "Enter your username and passcode."}
                 </p>
               </div>
 
@@ -328,7 +330,8 @@ export default function LoginModal({ isOpen, onClose, onSuccess, initialTab = "l
                 </button>
               </div>
 
-              {/* Quick-Fill Role Chips */}
+              {/* Quick-fill role chips: development only */}
+              {isDev && (
               <div className="mb-5">
                 <label className="block font-mono text-[11px] uppercase tracking-wider text-[#8a8780] dark:text-[#9c968f] mb-2">
                   1-Click Role Quick-Fills
@@ -370,6 +373,7 @@ export default function LoginModal({ isOpen, onClose, onSuccess, initialTab = "l
                   </div>
                 )}
               </div>
+              )}
 
               {/* Login Form */}
               <form onSubmit={handleLoginSubmit} className="space-y-4">
