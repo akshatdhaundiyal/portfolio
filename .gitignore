@@ -6,6 +6,7 @@ node_modules/
 
 # Next.js Build Output
 .next/
+.next-preview/
 out/
 build/
 dist/

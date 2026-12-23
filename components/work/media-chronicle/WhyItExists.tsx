@@ -4,7 +4,6 @@ import React from "react";
 import ChalkAnnotation from "@/components/chalk/ChalkAnnotation";
 
 const ROWS = [
-  { cloud: "Pay every year", mine: "Pay once (planned)" },
   { cloud: "Upload your photos", mine: "They stay on your drive" },
   { cloud: "Upload old drives first", mine: "Scanned where they sit" },
   { cloud: "Stops without internet", mine: "Works offline" },
