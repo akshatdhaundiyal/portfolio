@@ -28,7 +28,7 @@ export default function MediaChroniclePage() {
         Ask your photos. Nothing leaves your PC. Still being built.
       </p>
       <PhotoGame />
-      <HoodRoad href="/blog/media-chronicle-under-the-hood" />
+      <HoodRoad href="/work/media-chronicle/under-the-hood" />
       {[
         { title: "Why it exists", body: <WhyItExists /> },
         { title: "Goals and non-goals", body: <GoalsBoard /> },
@@ -47,7 +47,7 @@ export default function MediaChroniclePage() {
       ))}
 
       <p className="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-2 font-chalk text-lg">
-        <Link href="/blog/media-chronicle-under-the-hood" className="underline">Under the hood</Link>
+        <Link href="/work/media-chronicle/under-the-hood" className="underline">Under the hood</Link>
       </p>
     </div>
   );
