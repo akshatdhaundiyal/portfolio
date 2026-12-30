@@ -71,28 +71,6 @@
 }
 
 /* Downward Popdown & Doodle Float Animations (Jackie Zhang Fluid Hover) */
-@keyframes doodleBounceIn {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.85);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1.06);
-  }
-  85% {
-    transform: translateY(2px) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-doodle-bounce {
-  animation: doodleBounceIn 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
 @keyframes doodleFloatUp {
   0% {
     opacity: 0;

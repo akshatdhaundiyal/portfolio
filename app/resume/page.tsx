@@ -158,7 +158,7 @@ export default async function ResumePage() {
             <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-[#1a1b20] border border-black/5 dark:border-white/5 space-y-2">
               <div className="flex items-center justify-between font-mono text-xs text-neutral-500">
                 <span>MBA CANDIDATE</span>
-                <span>2024 — 2026</span>
+                <span>2026 — Present</span>
               </div>
               <h4 className="text-base font-semibold text-neutral-900 dark:text-white">
                 Master of Business Administration (MBA)

@@ -9,7 +9,6 @@ import MusicRow from "@/components/about/MusicRow";
 import StravaRow from "@/components/about/StravaRow";
 import { SAMPLE_RUN_ACTIVITY, SAMPLE_RUN_ROUTE } from "@/lib/data/runSample";
 import DowntimeRoom from "@/components/about/downtime/DowntimeRoom";
-import PolaroidRoll from "@/components/about/PolaroidRoll";
 import { getWorkspaceSettings } from "@/lib/settings";
 import WalkerStage from "@/components/about/walker/WalkerStage";
 import "@/components/about/about-motion.css";
@@ -130,13 +129,7 @@ export default async function AboutPage() {
         <DowntimeRoom />
       </section>
 
-      {/* 5. Tactile Polaroid Photo Roll */}
-      <PolaroidRoll
-        polaroids={settings.aboutPolaroids}
-        instagramUrl="https://instagram.com"
-      />
-
-      {/* 6. Friendly Footer Strip */}
+      {/* 5. Friendly Footer Strip */}
       <section className="pt-8 border-t-2 border-dashed border-black/15 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="font-chalk text-xl font-bold text-neutral-900 dark:text-white block">
