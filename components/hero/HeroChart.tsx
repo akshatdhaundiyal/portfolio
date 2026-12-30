@@ -6,13 +6,13 @@ import { animate, useReducedMotion } from "framer-motion";
 type Point = [number, number];
 
 // An invented scatter for the drawing, in the 240x120 viewBox. PICKED is the ball he circled and ticked.
-const HOME: Point[] = [[28, 97], [60, 66], [91, 75], [125, 42], [156, 51], [187, 20], [222, 18]];
-const PICKED = 2;
+export const HOME: Point[] = [[28, 97], [60, 66], [91, 75], [125, 42], [156, 51], [187, 20], [222, 18]];
+export const PICKED = 2;
 const FAR = 30; // this far off the line through the other balls counts as an outlier
 const KNOCKED: Point = [208, 106]; // where "knock one away" sends the last ball
 
 /** Least-squares line through the balls. */
-function fitLine(points: Point[]) {
+export function fitLine(points: Point[]) {
   const mx = points.reduce((sum, p) => sum + p[0], 0) / points.length;
   const my = points.reduce((sum, p) => sum + p[1], 0) / points.length;
   const slope = points.reduce((sum, p) => sum + (p[0] - mx) * (p[1] - my), 0) / points.reduce((sum, p) => sum + (p[0] - mx) ** 2, 0);
@@ -77,7 +77,7 @@ export default function HeroChart({ locked, onAlarm, onOutlier }: HeroChartProps
 
   return (
     <div className="ml-auto mt-4 w-60 sm:mx-auto sm:w-72 xl:mx-0 xl:mt-0 xl:shrink-0">
-      <svg ref={svg} viewBox="0 0 240 120" aria-hidden="true" className="w-full select-none" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <svg ref={svg} data-intro-chart viewBox="0 0 240 120" aria-hidden="true" className="w-full select-none" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <clipPath id="hero-chart-area"><rect x="9" y="4" width="230" height="111" /></clipPath>
         <path d="M 8,6 V 116 H 236" stroke="#f4ede2" />
         <path d={`M 18,${line(18)} L 230,${line(230)}`} stroke="#10b981" strokeWidth="2.8" clipPath="url(#hero-chart-area)" />

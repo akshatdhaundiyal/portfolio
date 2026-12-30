@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ChalkAnnotation from "@/components/chalk/ChalkAnnotation";
+import FightIntro from "@/components/hero/FightIntro";
 import HeroChart from "@/components/hero/HeroChart";
 import { WalkerMascot } from "@/components/about/Mascot";
 
@@ -14,18 +15,18 @@ const LETTER_MS = 130; // writing pace; rubbing out takes under half as long
 const ADMIRE_MS = 2600;
 
 /**
- * The hero: a chalkboard with the headline, where the stickman writes the word after "messy" by hand, looks at it,
+ * The hero: it opens on a fight (FightIntro) that ends on a chalkboard with the headline, where the stickman writes the word after "messy" by hand, looks at it,
  * rubs it out walking back and writes the next. Underneath, a chart to play with: he flies in to kick outliers
  * home. Then one plain line of credibility for anyone who just wants the facts.
  */
 export default function HeroSection() {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<"write" | "admire" | "rub">("write");
+  const [phase, setPhase] = useState<"wait" | "write" | "admire" | "rub">("wait"); // waits for the intro to end
   // Set while the chart has his attention; the writing waits for him
   const [rescue, setRescue] = useState<"alarm" | "jump" | "kick" | null>(null);
   const walker = useRef<HTMLSpanElement>(null);
-  const ink = useRef<HTMLSpanElement>(null);
+  const board = useRef<HTMLDivElement>(null);
   const { contextSafe } = useGSAP();
 
   const word = WORDS[index];
@@ -36,11 +37,6 @@ export default function HeroSection() {
     const timer = setTimeout(() => setPhase("rub"), ADMIRE_MS);
     return () => clearTimeout(timer);
   }, [phase, rescue]);
-
-  // On a slow load the first word is written before React is listening for the end of its animation
-  useEffect(() => {
-    if (ink.current!.getAnimations()[0]?.playState === "finished") setPhase("admire");
-  }, []);
 
   // The word's own animation drives the loop, so with reduced motion (no animation) it simply stays put
   const onWordDone = () => {
@@ -75,10 +71,10 @@ export default function HeroSection() {
     <section className="relative mx-auto max-w-4xl xl:max-w-[76rem] px-4 pb-8 pt-2 sm:px-6 sm:pt-4 lg:px-8">
       <div className="mx-auto max-w-3xl xl:max-w-none">
         {/* The board. On wide screens the chart sits beside the headline, with room for the longest word on one line */}
-        <div className="rounded-2xl border-[6px] border-[#8d6e53] bg-[#1a2220] px-6 py-8 text-[#f4ede2] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)] sm:px-12 sm:py-12 xl:flex xl:items-center xl:gap-8">
+        <div ref={board} className="rounded-2xl border-[6px] border-[#8d6e53] bg-[#1a2220] px-6 py-8 text-[#f4ede2] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)] sm:px-12 sm:py-12 xl:flex xl:items-center xl:gap-8">
           <h1 className="xl:flex-1 font-chalk text-4xl font-bold leading-[1.15] sm:text-6xl">
             <span className="sr-only">Hi, I&apos;m Akshat. I turn messy data into decisions people believe.</span>
-            <span aria-hidden="true">
+            <span aria-hidden="true" data-intro-text>
               <span className="block">
                 Hi, I&apos;m{" "}
                 <ChalkAnnotation type="underline" color="#d94e34" trigger="inView" strokeWidth={3.2} duration={0.65} padding={6}>
@@ -90,19 +86,20 @@ export default function HeroSection() {
                 {/* The written word, with the stickman writing it */}
                 <span className="relative block min-h-[2.4em] pr-12 sm:min-h-0 sm:pr-16">
                   I turn messy{" "}
-                  <span className="relative inline-block whitespace-nowrap" style={{ "--ms": `${ms}ms`, "--run": rescue ? "paused" : "running" } as React.CSSProperties}>
-                    <span ref={ink} onAnimationEnd={onWordDone} className={`inline-block font-handwritten text-[#f59e0b] ${phase === "admire" ? "" : `chalk-${phase}`}`}>
+                  <span data-intro-skip className="relative inline-block whitespace-nowrap" style={{ "--ms": `${ms}ms`, "--run": rescue ? "paused" : "running" } as React.CSSProperties}>
+                    <span onAnimationEnd={onWordDone} className={`inline-block font-handwritten text-[#f59e0b] ${phase === "admire" ? "" : `chalk-${phase}`}`}>
                       {word}
                     </span>
                     {/* As wide as the word, and slides with the chalk so his hand stays on the last letter */}
                     <span className={`pointer-events-none absolute inset-0 ${phase === "admire" ? "" : `chalk-hand-${phase}`}`}>
                       <span
                         ref={walker}
-                        className={`walker absolute bottom-[-0.2em] left-full -ml-1 block ${phase !== "admire" && !rescue ? "walking" : ""}`}
-                        data-pose={rescue === "alarm" ? "jump" : rescue ?? (phase === "admire" ? "stand" : "write")}
+                        data-intro-walker
+                        className={`walker absolute bottom-[-0.2em] left-full -ml-1 block ${(phase === "write" || phase === "rub") && !rescue ? "walking" : ""}`}
+                        data-pose={rescue === "alarm" ? "jump" : rescue ?? (phase === "write" || phase === "rub" ? "write" : "stand")}
                         data-facing={rescue ? "right" : "left"}
                       >
-                        <WalkerMascot className="h-10 w-7 sm:h-14 sm:w-10" />
+                        <WalkerMascot className="h-10 w-7 !text-[#f4ede2] sm:h-14 sm:w-10" />
                         {rescue === "alarm" && <span className="absolute -top-3 left-full text-2xl text-[#d94e34]">!</span>}
                       </span>
                     </span>
@@ -130,6 +127,8 @@ export default function HeroSection() {
           <span className="animate-bounce text-[#d94e34]">↓</span>
         </div>
       </div>
+      {/* After the board, which it measures as soon as it mounts */}
+      <FightIntro board={board} onDone={() => setPhase("write")} />
     </section>
   );
 }

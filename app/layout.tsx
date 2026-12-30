@@ -48,6 +48,8 @@ export default function RootLayout({
                 } else {
                   document.documentElement.classList.remove('dark');
                 }
+                // The home page's fight intro plays once per visit
+                if (sessionStorage.getItem('introSeen')) document.documentElement.dataset.introSeen = '';
               } catch (_) {}
             `,
           }}
