@@ -1,9 +1,8 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import Hero3DBackground from "@/components/background/Hero3DBackground";
+import DustField from "@/components/background/DustField";
 import SlateProjectCard from "@/components/chalk/SlateProjectCard";
 import OtherWorkList from "@/components/OtherWorkList";
 import BlogCard from "@/components/BlogCard";
@@ -22,12 +21,6 @@ import ThreeBodies from "@/components/home/now/ThreeBodies";
 import { BOOKS, SHOWS, activeStatus } from "@/lib/data/interests";
 import { PLAYLISTS } from "@/lib/data/music";
 import "@/components/about/about-motion.css"; // the hero stickman and its sketch
-
-export const metadata: Metadata = {
-  title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
-  description:
-    "Executive portfolio of Akshat Dhaundiyal: Lead Data Scientist & MBA Candidate. Bridging commercial strategy, unit economics, and deep machine learning architectures.",
-};
 
 export const revalidate = 60; // Enable ISR caching with 60s revalidation
 
@@ -54,15 +47,15 @@ export default async function HomePage() {
 
   // Three ways in: whoever you are, one of these is yours
   const paths: { icon: DoodleName; title: string; line: string; href: string; accent: string }[] = [
-    { icon: "briefcase", title: "Hire me", line: "The CV, and the road that got me here", href: "/resume", accent: "#d94e34" },
+    { icon: "briefcase", title: "Hire me", line: "Where I've worked, and how to get my resume", href: "/resume", accent: "#d94e34" },
     { icon: "chip", title: "Work with me", line: "Have a messy data problem? Say hi", href: `mailto:${email}`, accent: "#10b981" },
-    { icon: "book", title: "Read my thinking", line: "Papers and dispatches on shipping ML", href: "/blog", accent: "#06b6d4" },
+    { icon: "book", title: "Read my thinking", line: "Posts about building ML that gets used", href: "/blog", accent: "#06b6d4" },
   ];
 
   return (
     <div className="relative space-y-20 sm:space-y-28 pb-24">
-      {/* 3D Neural-Terrain & Chalk Dust Background */}
-      <Hero3DBackground />
+      {/* Faint chalk specks behind the hero */}
+      <DustField />
 
       {/* 1. Punchy Hero Section */}
       {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here.
@@ -84,14 +77,12 @@ export default async function HomePage() {
         ))}
       </section>
 
-      {/* 3. Featured Systems: one flagship across the full width, the other two side by side */}
+      {/* 3. Things I've built: one project across the full width, the other two side by side */}
       <section className="reveal max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkSectionHeading
-          title="Featured Systems"
-          symbol="▶"
-          symbolColor="#d94e34"
-          note="things I have built"
-          actionLink={{ href: "/work", label: "All Works" }}
+          title="Things I've built"
+          note="go on, play with them"
+          actionLink={{ href: "/work", label: "See all" }}
         />
 
         {flagshipProjects[0] && <SlateProjectCard project={flagshipProjects[0]} variant="featured" />}
@@ -109,14 +100,12 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 5. Selected Technical Papers & System Dispatches */}
+      {/* 5. Latest posts */}
       <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <ChalkSectionHeading
-          title="Writing & Papers"
-          symbol="✎"
-          symbolColor="#06b6d4"
+          title="Things I've written"
           note="short, practical write-ups"
-          actionLink={{ href: "/blog", label: "Read All" }}
+          actionLink={{ href: "/blog", label: "Read them all" }}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -128,7 +117,7 @@ export default async function HomePage() {
 
       {/* 6. Right now */}
       <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ChalkSectionHeading title="Right now" symbol="✦" symbolColor="#f59e0b" note="what's on my screen, shelf and headphones" actionLink={{ href: "/about", label: "The full story" }} />
+        <ChalkSectionHeading title="Right now" note="what's on my screen, shelf and headphones" actionLink={{ href: "/about", label: "The full story" }} />
         {/* The heartbeat and the three suns are made for one show and one book; anything else gets a plain card */}
         <div className="grid gap-5 md:grid-cols-3">
           {watching &&
@@ -152,7 +141,7 @@ export default async function HomePage() {
         <ClosingPortrait email={email} />
         <div className="mt-6 flex justify-center">
           <ChalkButton href="/about" variant="secondary" icon={<Compass className="w-3.5 h-3.5" />}>
-            Full Story &amp; Toolchain
+            More about me
           </ChalkButton>
         </div>
       </section>

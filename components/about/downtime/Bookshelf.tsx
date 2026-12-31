@@ -163,7 +163,7 @@ function OpenBook({ book, origin, onClose }: { book: Book; origin: { dx: number;
                 {opened && <WriteIn text={book.blurb} delay={0.3} />}
                 {book.note && (
                   <button type="button" onClick={() => setTurned(true)} className="mt-auto self-end font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
-                    my take →
+                    my take
                   </button>
                 )}
               </div>
@@ -172,7 +172,7 @@ function OpenBook({ book, origin, onClose }: { book: Book; origin: { dx: number;
                 <Sketch vw={60} vh={20} shapes={[{ line: [2, 10, 58, 10] }]} stroke="#d94e34" seed={s.seed} className="h-4 w-24" />
                 <Sketch vw={80} vh={80} shapes={[{ path: "M 14,66 L 20,48 L 58,10 L 70,22 L 32,60 Z M 20,48 L 32,60 M 14,66 L 22,64" }, { path: "M 44,72 C 52,66 58,76 66,70 C 70,67 72,70 74,72" }]} stroke="#d94e34" seed={s.seed} className="sway pointer-events-none my-auto h-20 w-20 self-center sm:h-24 sm:w-24" />
                 <button type="button" onClick={() => setTurned(false)} className="self-start font-handwritten text-sm font-bold text-[#d94e34] hover:underline dark:text-[#ff7860]">
-                  ← back
+                  back
                 </button>
               </div>
             </div>

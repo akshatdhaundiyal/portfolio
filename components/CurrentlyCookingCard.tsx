@@ -57,13 +57,13 @@ export default function CurrentlyCookingCard({ project }: CurrentlyCookingCardPr
 
             {/* Latency / SLA Box */}
             <div className="sm:text-right bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.08] p-3 rounded-lg flex sm:flex-col items-center sm:items-end justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase text-neutral-500 dark:text-neutral-400 tracking-wider">
+              <span className="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400 tracking-wider">
                 Indexing speed
               </span>
               <span className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">
                 {project.metricValue}
               </span>
-              <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
                 {project.metricLabel}
               </span>
             </div>

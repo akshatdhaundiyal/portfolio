@@ -148,7 +148,7 @@ Fourteen is small. Any accuracy number from it has wide error bars, and the repo
 | Version 1 keeps incidents and the queue in memory | A restart loses them |
 | The parser knows five systems | Others fall back to a generic match |
 | If the look-up fails, the copilot continues with no tickets | Safe, because confidence drops, but quietly |
-| Version 2's propose and execute steps are still placeholders | The agent and the MCP server are next |
+| Version 2 only works on sample data | Its Jira and ServiceNow changes are simulated |
 `,
   },
   {
@@ -270,13 +270,13 @@ A person is an **exact fact**. A scene is a **fuzzy idea**. They need different 
   },
   {
     slug: "audit-recommender-glms-case-study",
-    title: "Engineering a $12M Impact Audit Recommender with GLMs",
-    subtitle: "A technical breakdown of using Poisson and Gamma GLMs to triage enterprise policyholders.",
+    title: "How We Chose Which Insurance Audits to Do First",
+    subtitle: "Two small statistical models: one for how likely, one for how much.",
     category: "Enterprise AI",
     readTime: "8 min read",
     accentColor: "#6366f1",
     tags: ["Actuarial GLMs", "Poisson & Gamma", "Optimization", "Python"],
-    summary: "How we formulated commercial insurance audit selection as a multi-stage statistical optimization problem, yielding an estimated $12M increase in recovered audit premium.",
+    summary: "Picking audits by the chance a bill is wrong and the money at stake. It was projected to bring in $12M more in premium.",
     featured: true,
     status: "published",
     content: `Commercial insurance policies are often issued on an estimated payroll or revenue basis. At the close of the policy year, an audit is performed to reconcile actual exposures against initial estimates.
@@ -319,28 +319,27 @@ By multiplying $P(Y > 0) \\times E[D \\mid Y > 0]$, we obtain the **Expected Aud
 
 | Priority Tier | EAV Range | Recommended Action | Resource Allocation |
 | :--- | :--- | :--- | :--- |
-| **Tier 1 (High Impact)** | $> \\$15,000$ | Comprehensive Physical Field Audit | Senior Field Auditor |
-| **Tier 2 (Moderate)** | $\\$3,000 - \\$15,000$ | Telephone / Remote Verified Audit | In-House Desk Auditor |
-| **Tier 3 (Low Variance)** | $< \\$3,000$ | Automated Self-Service Digital Portal | Automated Email Dispatch |
+| **Tier 1 (High Impact)** | Highest | Comprehensive Physical Field Audit | Senior Field Auditor |
+| **Tier 2 (Moderate)** | Middle | Telephone / Remote Verified Audit | In-House Desk Auditor |
+| **Tier 3 (Low Variance)** | Lowest | Automated Self-Service Digital Portal | Automated Email Dispatch |
 
 ---
 
 ## 3. Results & Operational Impact
 
-- **Estimated $12 Million** annual increase in recovered premium.
-- **$50,000+** direct reduction in unnecessary on-site audit expenses.
-- Audit turnaround cycle shortened from 45 days to 14 days on low-variance policies.
+- **$12 million** in extra premium, projected.
+- Fewer visits to accounts that were fine all along.
 `,
   },
   {
     slug: "form-follows-function-applied-ml",
-    title: "Form Follows Function: Applied ML Lessons from Industrial Design",
-    subtitle: "Why eliminating vanity complexity leads to high-leverage predictive systems in production.",
+    title: "Form Follows Function: What Product Design Taught Me About ML",
+    subtitle: "Why the simplest model that does the job usually wins.",
     category: "Applied ML",
     readTime: "6 min read",
     accentColor: "#06b6d4",
     tags: ["Machine Learning", "System Design", "MLOps", "Functional Design"],
-    summary: "The founding principle of functional design is 'Form follows function.' In enterprise ML, complex models are frequently forced onto problems that needed clean data engineering and robust baseline statistics.",
+    summary: "Good objects have no parts they don't need. Models should be the same: many problems need clean data and simple statistics, not a bigger model.",
     featured: true,
     status: "published",
     content: `In modern engineering, the foundational truth is simple: **systems should be stripped of superfluous ornamentation, with every component deriving directly from its core purpose.**
@@ -379,13 +378,13 @@ Every inference endpoint must log its inputs, predicted distribution, and downst
   },
   {
     slug: "vertex-ai-nlp-production-pipeline",
-    title: "From Text to Triage: Productionizing BERT on Google Vertex AI",
-    subtitle: "Architecting scalable inference for unstructured insurance adjuster notes.",
+    title: "Teaching a Model to Read Insurance Notes",
+    subtitle: "Getting BERT to run quickly on Google Vertex AI.",
     category: "NLP & Cloud",
     readTime: "7 min read",
     accentColor: "#f43f5e",
     tags: ["NLP", "BERT", "Google Vertex AI", "Hugging Face", "FastAPI"],
-    summary: "Step-by-step walkthrough of building a low-latency text classification and summarization pipeline on Google Vertex AI using spaCy, Hugging Face, and FastAPI.",
+    summary: "Step by step: a fast text sorter and summariser on Google Vertex AI, with spaCy, Hugging Face and FastAPI.",
     featured: false,
     status: "draft",
     content: `Claims adjusters produce hundreds of thousands of unstructured text notes daily. Within these raw paragraphs lie vital indicators:
@@ -410,26 +409,26 @@ Every inference endpoint must log its inputs, predicted distribution, and downst
 [Fine-Tuned BERT Classifier]     --> (Predicts risk flags: Litigation / Subrogation)
         │
         ▼
-[FastAPI Response JSON]          --> (< 85ms inference p95)
+[FastAPI Response JSON]          --> (scores for each risk flag)
 \`\`\`
 
 ---
 
 ## Lessons Learned in Production
 
-1. **Quantization is essential**: Using ONNX runtime or int8 quantization reduced model memory footprint by 60% with negligible loss in F1 score.
+1. **Quantization is essential**: Using ONNX runtime or int8 quantization made the model much smaller with negligible loss in F1 score.
 2. **Handle Cold Starts Gracefully**: Configuring min-instances = 1 on Vertex AI prevented 10-second cold start spikes on morning batch runs.
 `,
   },
   {
     slug: "neo-brutalist-design-for-developers",
-    title: "Why High-Contrast & Tactile Design Make Developer Portfolios Unforgettable",
-    subtitle: "Breaking out of generic template formulas with bold typography, high contrast, and tactile physical feedback.",
+    title: "Why Bold, Tactile Portfolios Stick in Your Head",
+    subtitle: "Big type, high contrast and things that feel good to press.",
     category: "Design Systems",
     readTime: "5 min read",
     accentColor: "#10b981",
     tags: ["Design Systems", "CSS", "Tactile UI", "Next.js"],
-    summary: "The modern web has suffered from aesthetic homogenization. Discover how high-contrast principles—hard shadows, thick borders, geometric type, and primary accents—create high-converting developer showcases.",
+    summary: "Most sites look the same. Hard shadows, thick borders and bright colours are one way out.",
     featured: false,
     status: "published",
     content: `Look at twenty developer portfolio websites made this year. Chances are, eighteen of them have:

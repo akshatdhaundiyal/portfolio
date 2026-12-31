@@ -23,20 +23,20 @@ export default function ProductsClient() {
 
   const faqs = [
     {
-      q: "How is my purchase delivered immediately after payment?",
+      q: "When do I get it?",
       a: "Your licence key shows on screen and is emailed to you right after payment. This is early access: the app is still being built, so the installer follows when v1 is ready."
     },
     {
-      q: "What payment methods are supported via Razorpay?",
-      a: "Razorpay securely processes Indian UPI (Google Pay, PhonePe, Paytm, BHIM), all major Credit & Debit cards (Visa, MasterCard, RuPay, Amex), and Netbanking across 50+ banks, as well as international cards."
+      q: "How can I pay?",
+      a: "Through Razorpay: UPI (Google Pay, PhonePe, Paytm, BHIM), credit and debit cards (Visa, MasterCard, RuPay, Amex), netbanking with 50+ banks, and international cards."
     },
     {
-      q: "Can Media Chronicle run on air-gapped machines without internet?",
-      a: "Yes. Media Chronicle is built specifically for strict privacy and air-gapped operation. The core computer vision and multi-modal vector search models run 100% locally on your machine with zero telemetry and zero external server calls."
+      q: "Does it work without internet?",
+      a: "Yes. Finding faces and searching your photos all happens on your PC. Nothing is tracked, and nothing is sent to a server."
     },
     {
-      q: "What is your refund guarantee?",
-      a: "Every Media Chronicle lifetime license is backed by an unconditional 30-day money-back guarantee. If the engine does not meet your archival workflow requirements, email us for a prompt 100% refund."
+      q: "What if I don't like it?",
+      a: "There is an unconditional 30-day money-back guarantee. Email me and you get a full refund."
     }
   ];
 
@@ -46,11 +46,11 @@ export default function ProductsClient() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-xl bg-neutral-900/60 dark:bg-neutral-900/40 border border-neutral-700/60 dark:border-white/[0.08]">
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
-          <span>OFFICIAL MERCHANT CHECKOUT // ENCRYPTED RAZORPAY GATEWAY</span>
+          <span>Secure checkout with Razorpay</span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-neutral-400">Currency:</span>
+          <span className="text-xs font-mono text-neutral-400">Pay in</span>
           <div className="inline-flex rounded-lg p-1 bg-neutral-800/80 border border-neutral-700 text-xs font-mono">
             <button
               onClick={() => setCurrency("INR")}
@@ -100,7 +100,7 @@ export default function ProductsClient() {
                 {/* Badge & Deliverable */}
                 <div className="flex items-center justify-between">
                   <span
-                    className="text-[10px] font-mono tracking-wider font-bold px-2 py-0.5 rounded border uppercase"
+                    className="text-xs font-bold px-2 py-0.5 rounded border"
                     style={{
                       color: product.accentColor,
                       borderColor: `${product.accentColor}40`,
@@ -111,7 +111,7 @@ export default function ProductsClient() {
                   </span>
 
                   <span className="text-xs font-mono text-neutral-400 flex items-center gap-1">
-                    <Download className="w-3.5 h-3.5 text-rose-400" /> Windows x64
+                    <Download className="w-3.5 h-3.5 text-rose-400" /> Windows, 64-bit
                   </span>
                 </div>
 
@@ -128,8 +128,8 @@ export default function ProductsClient() {
                 {/* Price Display */}
                 <div className="py-4 px-5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex items-baseline justify-between">
                   <div>
-                    <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider block">
-                      One-Time Investment
+                    <span className="text-sm text-neutral-400 block">
+                      Pay once, it&apos;s yours
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-0.5">
                       <span className="text-3xl sm:text-4xl font-bold font-mono text-white">
@@ -139,15 +139,15 @@ export default function ProductsClient() {
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded">
-                    30-Day Money-Back Guarantee
+                  <span className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded">
+                    30-day money-back guarantee
                   </span>
                 </div>
 
                 {/* Feature Highlights */}
                 <div className="space-y-3 pt-2">
-                  <div className="text-xs font-mono text-neutral-400 uppercase tracking-wider">
-                    Included Capabilities:
+                  <div className="text-sm text-neutral-400">
+                    What you get
                   </div>
                   <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-300">
                     {product.highlights.map((highlight, idx) => (
@@ -173,10 +173,10 @@ export default function ProductsClient() {
                   }}
                 >
                   <Zap className="w-4 h-4" />
-                  <span>Get early access →</span>
+                  <span>Get early access</span>
                 </button>
-                <p className="text-center text-[11px] font-mono text-neutral-500 mt-2.5">
-                  Instant checkout via Razorpay • 256-Bit SSL Encryption
+                <p className="text-center text-xs font-mono text-neutral-500 mt-2.5">
+                  You pay securely through Razorpay
                 </p>
               </div>
             </div>
@@ -187,11 +187,8 @@ export default function ProductsClient() {
       {/* FAQ Accordion Section */}
       <div className="space-y-6 pt-10 border-t border-neutral-700/60 dark:border-white/[0.08]">
         <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-mono text-[#d94e34] uppercase tracking-wider font-bold">
-            COMMERCIAL QUESTIONS // TRANSPARENCY
-          </span>
           <h3 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-white">
-            Frequently Asked Questions
+            Before you buy
           </h3>
         </div>
 

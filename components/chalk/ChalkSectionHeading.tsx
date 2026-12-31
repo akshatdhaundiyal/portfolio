@@ -3,12 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { chalkConfig } from "./chalkConfig";
 
 export interface ChalkSectionHeadingProps {
   title: string;
-  symbol?: string;
-  symbolColor?: string;
   note?: string;
   actionLink?: {
     href: string;
@@ -19,22 +16,17 @@ export interface ChalkSectionHeadingProps {
 
 export default function ChalkSectionHeading({
   title,
-  symbol = "▶",
-  symbolColor,
   note,
   actionLink,
   className = "",
 }: ChalkSectionHeadingProps) {
-  const effectiveSymbolColor = symbolColor || chalkConfig.colors.vermilion;
-
   return (
     <div
       className={`flex items-center justify-between border-b border-black/10 dark:border-white/[0.08] pb-4 mb-8 ${className}`}
     >
       <div className="flex items-center gap-3 flex-wrap">
         <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-          <span>{title} </span>
-          <span style={{ color: effectiveSymbolColor }}>{symbol}</span>
+          {title}
         </h2>
 
         {note && (

@@ -24,6 +24,8 @@ const isOutlier = (points: Point[], i: number) => Math.abs(fitLine(points.filter
 interface HeroChartProps {
   /** True while the stickman is dealing with an outlier: no other ball can be picked up until he is back. */
   locked: boolean;
+  /** A gust is blowing: the balls wobble. */
+  windy: boolean;
   /** A dragged ball has just become an outlier, or stopped being one. */
   onAlarm: (alarmed: boolean) => void;
   /** An outlier was let go. `kick` sends it home. */
@@ -31,7 +33,7 @@ interface HeroChartProps {
 }
 
 /** The chart on the hero board. Drag a ball and the line re-fits; leave one far off and it gets kicked back. */
-export default function HeroChart({ locked, onAlarm, onOutlier }: HeroChartProps) {
+export default function HeroChart({ locked, windy, onAlarm, onOutlier }: HeroChartProps) {
   const reduceMotion = useReducedMotion();
   const [points, setPoints] = useState(HOME);
   const svg = useRef<SVGSVGElement>(null);
@@ -86,7 +88,7 @@ export default function HeroChart({ locked, onAlarm, onOutlier }: HeroChartProps
           <path d="M 11,-4 L 14,0 L 21,-12" stroke="#10b981" />
         </g>
         {points.map(([x, y], i) => (
-          <g key={i}>
+          <g key={i} className={windy ? "ball-windy" : undefined} style={{ animationDelay: `${i * 0.06}s` }}>
             <circle ref={(el) => { balls.current[i] = el; }} cx={x} cy={y} r="4.6" fill="#f59e0b" />
             {/* A bigger, invisible target for fingers */}
             <circle

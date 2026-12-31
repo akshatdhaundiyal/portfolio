@@ -15,8 +15,8 @@ import "@/components/about/about-motion.css";
 import { FileText, Layers } from "lucide-react";
 
 export const metadata = {
-  title: "About & Dossier | Akshat Dhaundiyal",
-  description: "Personal origin story, life trajectory from nomad roots and MIT Manipal to Masters' Union, music, sports, and life outside the terminal.",
+  title: "About | Akshat Dhaundiyal",
+  description: "An army kid's route from four states and MIT Manipal to Masters' Union, plus the music, the runs and the bookshelf.",
 };
 
 export const revalidate = 60; // cached for a minute instead of rendered on every visit
@@ -133,10 +133,10 @@ export default async function AboutPage() {
       <section className="pt-8 border-t-2 border-dashed border-black/15 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="font-chalk text-xl font-bold text-neutral-900 dark:text-white block">
-            Looking for formal engineering architectures &amp; impact metrics?
+            Want the serious version?
           </span>
           <span className="font-handwritten text-base text-neutral-500 dark:text-neutral-400">
-            Check out systems in Work or the official executive CV.
+            It&apos;s over in Work, or on one short page.
           </span>
         </div>
 
@@ -145,14 +145,14 @@ export default async function AboutPage() {
             href="/work"
             className="relative px-4 py-1.5 text-neutral-800 dark:text-neutral-200 font-bold hover:scale-105 transition-transform"
           >
-            <span>View Systems ↗</span>
+            <span>See my work</span>
             <HandDrawnOvalSvg variant="word" />
           </Link>
           <Link
             href="/resume"
             className="relative px-4 py-1.5 text-[#d94e34] font-bold hover:scale-105 transition-transform"
           >
-            <span>Official CV ↗</span>
+            <span>Where I&apos;ve worked</span>
             <HandDrawnOvalSvg variant="word" />
           </Link>
         </div>

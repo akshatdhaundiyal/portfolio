@@ -67,8 +67,6 @@ export default function DesignSystemPage() {
           <section className="space-y-6">
             <ChalkSectionHeading
               title="1. ChalkCard Containers"
-              symbol="■"
-              symbolColor={chalkConfig.colors.vermilion}
               note="strict variant API with corner ticks"
             />
 
@@ -135,8 +133,6 @@ export default function DesignSystemPage() {
           <section className="space-y-6">
             <ChalkSectionHeading
               title="2. ChalkSectionHeading"
-              symbol="▶"
-              symbolColor={chalkConfig.colors.amber}
               note="editorial headers with margin notes"
               actionLink={{ href: "#", label: "Example Link" }}
             />
@@ -149,22 +145,20 @@ export default function DesignSystemPage() {
           <section className="space-y-6">
             <ChalkSectionHeading
               title="3. ChalkMetricBadge & Text Annotations"
-              symbol="✎"
-              symbolColor={chalkConfig.colors.emerald}
               note="sketched statistical highlights"
             />
 
             <div className="flex flex-wrap items-center gap-6">
               <ChalkMetricBadge
-                value="+$12M"
-                label="Commercial Audit Recovery"
+                value="$12M"
+                label="Extra premium, projected"
                 accentColor={chalkConfig.colors.emerald}
                 shape="circle"
               />
 
               <ChalkMetricBadge
-                value="<85ms"
-                label="Inference Latency SLA"
+                value="0.6s"
+                label="To index a photo"
                 accentColor={chalkConfig.colors.cyan}
                 shape="box"
               />
@@ -195,8 +189,6 @@ export default function DesignSystemPage() {
           <section className="space-y-6">
             <ChalkSectionHeading
               title="4. ChalkButton CTAs"
-              symbol="⁕"
-              symbolColor={chalkConfig.colors.indigo}
               note="hand-drawn interactive triggers"
             />
 

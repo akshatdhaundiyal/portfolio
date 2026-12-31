@@ -21,21 +21,10 @@ export default function BlogCard({ blog }: Props) {
       className="flex flex-col justify-between"
     >
       <div className="p-6 sm:p-7 space-y-4">
-        {/* Top Metadata */}
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-          <span
-            className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider"
-            style={{
-              backgroundColor: `${blog.accentColor || "#6366f1"}18`,
-              color: blog.accentColor || "#6366f1",
-            }}
-          >
-            {blog.category}
-          </span>
-          <div className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400">
-            <Clock className="w-3.5 h-3.5" />
-            <span>{blog.readTime}</span>
-          </div>
+        {/* Reading time */}
+        <div className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+          <Clock className="w-3.5 h-3.5" />
+          <span>{blog.readTime}</span>
         </div>
 
         {/* Title */}
@@ -52,11 +41,11 @@ export default function BlogCard({ blog }: Props) {
 
         {/* Footer: Tags & Read Link */}
         <div className="pt-4 border-t border-black/10 dark:border-white/[0.06] flex items-center justify-between gap-3 text-xs">
-          <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+          <div className="flex flex-wrap gap-1.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
             {blog.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.06] text-[10px]"
+                className="px-2 py-0.5 rounded bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.06] text-xs"
               >
                 #{tag}
               </span>
@@ -68,7 +57,7 @@ export default function BlogCard({ blog }: Props) {
             variant="ghost"
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           >
-            Read Paper
+            Read it
           </ChalkButton>
         </div>
       </div>

@@ -19,6 +19,9 @@ public/uploads/*
 backend_legacy/
 frontend_legacy/
 
+# Copies made by prisma/update-content.mts
+prisma/backups/
+
 # Environment variables
 .env
 .env.*
