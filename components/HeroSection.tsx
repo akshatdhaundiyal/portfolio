@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ChalkAnnotation from "@/components/chalk/ChalkAnnotation";
+import ChalkDust, { type DustHandle } from "@/components/hero/dust/ChalkDust";
 import FightIntro from "@/components/hero/FightIntro";
 import HeroChart from "@/components/hero/HeroChart";
 import { WalkerMascot } from "@/components/about/Mascot";
@@ -17,7 +18,7 @@ const ADMIRE_MS = 2600;
 /**
  * The hero: it opens on a fight (FightIntro) that ends on a chalkboard with the headline, where the stickman writes the word after "messy" by hand, looks at it,
  * rubs it out walking back and writes the next. Underneath, a chart to play with: he flies in to kick outliers
- * home. Then one plain line of credibility for anyone who just wants the facts.
+ * home. Chalk dust comes off all of it and settles on the tray, until the wind takes it. Then one plain line of credibility for anyone who just wants the facts.
  */
 export default function HeroSection() {
   const reduceMotion = useReducedMotion();
@@ -25,18 +26,20 @@ export default function HeroSection() {
   const [phase, setPhase] = useState<"wait" | "write" | "admire" | "rub">("wait"); // waits for the intro to end
   // Set while the chart has his attention; the writing waits for him
   const [rescue, setRescue] = useState<"alarm" | "jump" | "kick" | null>(null);
+  const [wind, setWind] = useState<-1 | 0 | 1>(0); // a gust over the board: 1 blows right, -1 left
   const walker = useRef<HTMLSpanElement>(null);
   const board = useRef<HTMLDivElement>(null);
+  const dust = useRef<DustHandle>(null);
   const { contextSafe } = useGSAP();
 
   const word = WORDS[index];
   const ms = phase === "rub" ? Math.max(350, word.length * LETTER_MS * 0.45) : Math.max(600, word.length * LETTER_MS);
 
   useEffect(() => {
-    if (phase !== "admire" || rescue) return;
+    if (phase !== "admire" || rescue || wind) return;
     const timer = setTimeout(() => setPhase("rub"), ADMIRE_MS);
     return () => clearTimeout(timer);
-  }, [phase, rescue]);
+  }, [phase, rescue, wind]);
 
   // The word's own animation drives the loop, so with reduced motion (no animation) it simply stays put
   const onWordDone = () => {
@@ -57,19 +60,31 @@ export default function HeroSection() {
     setRescue("alarm");
     gsap
       .timeline({ onComplete: () => setRescue(null) })
-      .call(() => setRescue("jump"), [], 0.25)
+      .call(() => {
+        setRescue("jump");
+        dust.current!.land();
+      }, [], 0.25)
       .to(walker.current, { x, duration: 0.45, ease: "none" }, 0.25)
       .to(walker.current, { y, duration: 0.45, ease: "back.in(2)" }, 0.25)
       .call(() => setRescue("kick"), [], 0.55)
-      .call(kick, [], 0.7)
+      .call(() => {
+        dust.current!.burst(ball, 90, 46, -46);
+        kick();
+      }, [], 0.7)
       .call(() => setRescue("jump"), [], 0.9)
+      .call(() => dust.current!.burst(ball, 22), [], 1.02) // the ball is home again
       .to(walker.current, { x: 0, duration: 0.5, ease: "none" }, 0.9)
-      .to(walker.current, { y: 0, duration: 0.5, ease: "back.out(2)" }, 0.9);
+      .to(walker.current, { y: 0, duration: 0.5, ease: "back.out(2)" }, 0.9)
+      .call(() => dust.current!.land(), [], 1.4);
   });
+
+  const chalk = !rescue && (phase === "write" || phase === "rub") ? phase : null;
+  const calm = phase === "admire" && !rescue;
 
   return (
     <section className="relative mx-auto max-w-4xl xl:max-w-[76rem] px-4 pb-8 pt-2 sm:px-6 sm:pt-4 lg:px-8">
-      <div className="mx-auto max-w-3xl xl:max-w-none">
+      {/* touch-pan-y: a sideways swipe over the tray is for blowing the dust away */}
+      <div className="relative mx-auto max-w-3xl touch-pan-y xl:max-w-none">
         {/* The board. On wide screens the chart sits beside the headline, with room for the longest word on one line */}
         <div ref={board} className="rounded-2xl border-[6px] border-[#8d6e53] bg-[#1a2220] px-6 py-8 text-[#f4ede2] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)] sm:px-12 sm:py-12 xl:flex xl:items-center xl:gap-8">
           <h1 className="xl:flex-1 font-chalk text-4xl font-bold leading-[1.15] sm:text-6xl">
@@ -95,9 +110,9 @@ export default function HeroSection() {
                       <span
                         ref={walker}
                         data-intro-walker
-                        className={`walker absolute bottom-[-0.2em] left-full -ml-1 block ${(phase === "write" || phase === "rub") && !rescue ? "walking" : ""}`}
-                        data-pose={rescue === "alarm" ? "jump" : rescue ?? (phase === "write" || phase === "rub" ? "write" : "stand")}
-                        data-facing={rescue ? "right" : "left"}
+                        className={`walker absolute bottom-[-0.2em] left-full -ml-1 block ${chalk ? "walking" : ""}`}
+                        data-pose={rescue === "alarm" ? "jump" : rescue ?? (chalk ? "write" : wind && calm ? "brace" : "stand")}
+                        data-facing={rescue || (wind < 0 && calm) ? "right" : "left"}
                       >
                         <WalkerMascot className="h-10 w-7 !text-[#f4ede2] sm:h-14 sm:w-10" />
                         {rescue === "alarm" && <span className="absolute -top-3 left-full text-2xl text-[#d94e34]">!</span>}
@@ -110,10 +125,11 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <HeroChart locked={rescue !== null} onAlarm={(alarmed) => setRescue(alarmed ? "alarm" : null)} onOutlier={flyAndKick} />
+          <HeroChart locked={rescue !== null} windy={wind !== 0} onAlarm={(alarmed) => setRescue(alarmed ? "alarm" : null)} onOutlier={flyAndKick} />
         </div>
         {/* Chalk tray */}
         <div aria-hidden="true" className="mx-6 h-2.5 rounded-b bg-[#8d6e53]" />
+        <ChalkDust ref={dust} board={board} walker={walker} chalk={chalk} calm={calm} onGust={setWind} />
       </div>
 
       {/* The plain version, for anyone who just wants the facts */}

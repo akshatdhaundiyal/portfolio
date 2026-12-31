@@ -49,8 +49,8 @@ The Showcase domain embodies **The Craft of Engineering & Thought Leadership**. 
 2. **Rough.js Vector Sketching**:
    - Used for organic box borders, circular badges, navigation underlines, and dynamic arrows.
    - Stroke roughness: `0.8` to `1.5` with hand-drawn wobble.
-3. **Desk / Topographic 3D Canvas**:
-   - Three.js wireframe landscape mounted selectively on hero sections to visualize computational depth.
+3. **Chalk Dust Canvas**:
+   - Faint chalk specks behind the hero, and dust off the board itself, both on a plain 2D canvas (no three.js).
 4. **Ticket Stubs & Perforated Edges**:
    - Perforated circular notches and receipt-style typography for footers and case study cards.
 

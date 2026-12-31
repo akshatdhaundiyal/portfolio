@@ -400,6 +400,16 @@
 .walker[data-pose="kick"] .leg-l { transform: rotate(-30deg); }
 .walker[data-pose="kick"] .arm-l { transform: rotate(60deg); }
 .walker[data-pose="kick"] .arm-r { transform: rotate(-100deg); }
+/* A gust over the board: he leans into it with a hand on his head, and the chart's balls wobble */
+@keyframes walkBrace { from { transform: scaleX(var(--flip)) rotate(9deg); } to { transform: scaleX(var(--flip)) rotate(16deg); } }
+.walker[data-pose="brace"] { --flip: 1; }
+.walker[data-pose="brace"][data-facing="left"] { --flip: -1; }
+.walker[data-pose="brace"][data-facing] svg { transform-origin: 50% 90%; animation: walkBrace 0.16s ease-in-out infinite alternate; }
+.walker[data-pose="brace"] .arm-r { transform: rotate(-150deg); }
+.walker[data-pose="brace"] .arm-l { transform: rotate(35deg); }
+.walker[data-pose="brace"] .leg-l { transform: rotate(18deg); }
+@keyframes ballWobble { 0%, 100% { transform: none; } 25% { transform: translate(3px, -1px); } 60% { transform: translate(-2px, 1px); } }
+.ball-windy { animation: ballWobble 0.4s ease-in-out infinite; }
 
 /* The fight intro covers the page from the first paint, before its script is ready. If that takes over 4 seconds the
    cover gives up and the page shows without it. */

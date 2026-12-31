@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import Hero3DBackground from "@/components/background/Hero3DBackground";
+import DustField from "@/components/background/DustField";
 import SlateProjectCard from "@/components/chalk/SlateProjectCard";
 import OtherWorkList from "@/components/OtherWorkList";
 import BlogCard from "@/components/BlogCard";
@@ -61,8 +61,8 @@ export default async function HomePage() {
 
   return (
     <div className="relative space-y-20 sm:space-y-28 pb-24">
-      {/* 3D Neural-Terrain & Chalk Dust Background */}
-      <Hero3DBackground />
+      {/* Faint chalk specks behind the hero */}
+      <DustField />
 
       {/* 1. Punchy Hero Section */}
       {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here.
