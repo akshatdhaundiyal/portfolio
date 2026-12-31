@@ -20,10 +20,8 @@ export default function OtherWorkList({ projects, limit }: OtherWorkListProps) {
     <section className="relative w-full max-w-4xl mx-auto my-14">
       {/* Section Header */}
       <ChalkSectionHeading
-        title="Other Work"
-        symbol="⁕"
-        symbolColor="#d94e34"
-        note="exploratory prototypes & IoT appliances"
+        title="Smaller things"
+        note="experiments, gadgets and team projects"
       />
 
       {/* Clean Editorial List */}
@@ -41,7 +39,7 @@ export default function OtherWorkList({ projects, limit }: OtherWorkListProps) {
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-neutral-900 dark:text-white group-hover:text-[#d94e34] transition-colors">
                       {item.title}
                     </h3>
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-black/5 dark:bg-white/[0.05] text-neutral-600 dark:text-neutral-400 border border-black/10 dark:border-white/[0.06]">
+                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-black/5 dark:bg-white/[0.05] text-neutral-600 dark:text-neutral-400 border border-black/10 dark:border-white/[0.06]">
                       {item.category}
                     </span>
                   </div>
@@ -55,7 +53,7 @@ export default function OtherWorkList({ projects, limit }: OtherWorkListProps) {
                     {item.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/[0.03] text-neutral-700 dark:text-neutral-400 font-mono text-[10px] border border-black/10 dark:border-white/[0.06]"
+                        className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/[0.03] text-neutral-700 dark:text-neutral-400 font-mono text-xs border border-black/10 dark:border-white/[0.06]"
                       >
                         {tech}
                       </span>
@@ -71,7 +69,7 @@ export default function OtherWorkList({ projects, limit }: OtherWorkListProps) {
                         {item.metricValue}
                       </span>
                       {item.metricLabel && (
-                        <span className="text-[10px] font-mono text-neutral-500 dark:text-neutral-400 block">
+                        <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400 block">
                           {item.metricLabel}
                         </span>
                       )}

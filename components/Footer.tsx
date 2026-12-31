@@ -2,150 +2,91 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, ArrowUpRight, BookOpen, Terminal, Sparkles } from "lucide-react";
+import { WalkerMascot } from "@/components/about/Mascot";
+import "@/components/about/about-motion.css"; // the stickman's poses
 
+const EMAIL = "akshatdhaundiyal@gmail.com";
+const PLATFORM = process.env.NEXT_PUBLIC_PLATFORM_URL || "https://platform.akshatdhaundiyal.com";
+
+// The same names as the menu at the top
+const PAGES = [
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Work", "/work"],
+  ["Products", "/products"],
+  ["Writing", "/blog"],
+  ["Experience", "/resume"],
+];
+
+const ELSEWHERE = [
+  ["GitHub", "https://github.com/akshatdhaundiyal"],
+  ["LinkedIn", "https://linkedin.com/in/akshatdhaundiyal"],
+  ["Start a project", `${PLATFORM}/inquiry`],
+  ["Client login", `${PLATFORM}/portal`],
+];
+
+const link = "underline-offset-4 hover:text-[#d94e34] hover:underline";
+
+/** The bottom of every page: a chalk ledge with the stickman sitting on it. Poke him and he cheers. */
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const email = "akshatdhaundiyal@gmail.com";
+  const [cheering, setCheering] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(email);
+  const cheer = () => {
+    setCheering(true);
+    setTimeout(() => setCheering(false), 1500);
+  };
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(EMAIL);
     setCopied(true);
+    cheer();
     setTimeout(() => setCopied(false), 2500);
   };
 
+  // content-visibility: the browser skips the footer, swinging legs included, until it is near the screen
   return (
-    <footer className="w-full border-t border-black/10 dark:border-white/[0.08] bg-[#eeebe3] dark:bg-[#0c0d0f] mt-24 transition-colors">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-        
-        {/* Top: Tactile Ticket Stub Footer */}
-        <div className="bg-[#f4ede2] text-[#18181b] rounded-xl p-6 sm:p-8 shadow-xl border border-black/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-          
-          <div className="space-y-2">
-            <div className="rubber-stamp text-[#d94e34] border-[#d94e34] text-[10px]">
-              <span>COMMERCIAL INQUIRIES & ADVISORY</span>
-            </div>
-            <h3 className="font-serif text-2xl sm:text-3xl text-neutral-900 tracking-tight font-semibold">
-              Let&apos;s build high-ROI machine learning systems.
-            </h3>
-            <p className="text-xs sm:text-sm text-neutral-700 max-w-xl font-sans leading-relaxed">
-              Open to AI Product Management (Technical / AI PM) roles, Senior Applied AI / ML Engineering, and strategic advisory.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
-            <button
-              onClick={handleCopy}
-              className="px-4 py-2.5 rounded-lg bg-white border border-black/20 text-neutral-900 font-mono text-xs flex items-center justify-between gap-3 shadow-sm hover:bg-neutral-50 transition-all"
-            >
-              <span className="truncate">{email}</span>
-              {copied ? (
-                <span className="text-emerald-700 font-bold flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" /> Copied!
-                </span>
-              ) : (
-                <Copy className="w-3.5 h-3.5 text-neutral-500" />
-              )}
-            </button>
-
-            <a
-              href={`mailto:${email}`}
-              className="px-5 py-2.5 rounded-lg bg-[#d94e34] hover:bg-[#c43f27] text-white font-mono text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all"
-            >
-              <span>Email</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* Middle: Reading List & Personal Touch */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs font-mono text-neutral-600 dark:text-neutral-400 border-b border-black/10 dark:border-white/[0.08] pb-8">
-          <div className="md:col-span-6 space-y-2">
-            <div className="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-              <BookOpen className="w-3.5 h-3.5 text-[#d94e34]" />
-              <span className="uppercase tracking-wider font-bold">Active Technical & Strategy Reads</span>
-            </div>
-            <p className="leading-relaxed font-sans text-neutral-600 dark:text-neutral-400">
-              <span className="italic text-neutral-800 dark:text-neutral-200">Designing Data-Intensive Applications</span> (Kleppmann), <span className="italic text-neutral-800 dark:text-neutral-200">Chip Huyen&apos;s AI Engineering</span>, and <span className="italic text-neutral-800 dark:text-neutral-200">Working Backwards</span> (Amazon PR/FAQ).
-            </p>
-          </div>
-
-          <div className="md:col-span-6 space-y-2">
-            <div className="flex items-center gap-2 text-neutral-800 dark:text-neutral-200">
-              <Terminal className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-              <span className="uppercase tracking-wider font-bold">Systems & Stack Footprint</span>
-            </div>
-            <p className="leading-relaxed font-mono text-neutral-600 dark:text-neutral-400">
-              Next.js 15 App Router · React 19 · Prisma ORM · PostgreSQL · Docker · Google Cloud Run · Tailwind CSS.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom: Sitemap, Socials & Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-600 dark:text-neutral-500">
-          <div className="flex items-center gap-5 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-2">
-            <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-              Overview
-            </Link>
-            <Link href="/work" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-              Case Studies
-            </Link>
-            <Link href="/about" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-              Journey & Strategy
-            </Link>
-            <Link href="/resume" className="text-[#d94e34] dark:text-[#f87171] font-semibold hover:underline transition-colors">
-              Resume (CV)
-            </Link>
-            <Link href="/blog" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-              Technical Papers
-            </Link>
-            <a
-              href={process.env.NEXT_PUBLIC_PLATFORM_URL ? `${process.env.NEXT_PUBLIC_PLATFORM_URL}/portal` : "https://platform.akshatdhaundiyal.com/portal"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline transition-colors"
-            >
-              Client Portal ↗
-            </a>
-            <a
-              href={process.env.NEXT_PUBLIC_PLATFORM_URL ? `${process.env.NEXT_PUBLIC_PLATFORM_URL}/inquiry` : "https://platform.akshatdhaundiyal.com/inquiry"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              Commission Project ↗
-            </a>
-            <Link href="/admin/blogs" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-              Studio
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/akshatdhaundiyal"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors inline-flex items-center gap-1"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-            <a
-              href="https://linkedin.com/in/akshatdhaundiyal"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 dark:hover:text-white transition-colors inline-flex items-center gap-1"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
-            <span>•</span>
-            <span>© {new Date().getFullYear()} Akshat Dhaundiyal</span>
-          </div>
-        </div>
-
+    <footer className="mx-auto mt-16 w-full max-w-5xl px-4 pb-10 pt-8 [contain-intrinsic-size:auto_18rem] [content-visibility:auto] font-chalk text-neutral-800 dark:text-[#f4ede2] sm:px-6 lg:px-8">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={cheer}
+          aria-label="Poke the stickman"
+          className={`walker absolute left-8 cursor-pointer sm:left-16 ${cheering ? "bottom-0" : "-bottom-6"}`}
+          data-pose={cheering ? "cheer" : "sit"}
+        >
+          <WalkerMascot className="h-16 w-10" />
+        </button>
+        <p className="pb-3 pl-24 text-2xl leading-tight sm:pl-36 sm:text-3xl">That&apos;s the whole board.</p>
+        <svg aria-hidden="true" viewBox="0 0 100 6" preserveAspectRatio="none" className="block h-1.5 w-full overflow-visible" fill="none" stroke="#8d6e53" strokeWidth="3" strokeLinecap="round">
+          <path vectorEffect="non-scaling-stroke" d="M 0,3 C 18,1.5 34,4.5 52,2.6 S 84,4 100,2.4 M 1,4.6 C 30,3.6 62,5.4 99,4" />
+        </svg>
       </div>
+
+      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <a href={`mailto:${EMAIL}`} className={`text-xl ${link}`}>{EMAIL}</a>
+          <button type="button" onClick={copy} aria-live="polite" className="block cursor-pointer font-handwritten text-base text-[#d94e34] underline decoration-dashed underline-offset-4">
+            {copied ? "copied!" : "copy it"}
+          </button>
+        </div>
+        <div className="space-y-2 text-lg sm:text-right">
+          <nav aria-label="Pages" className="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end">
+            {PAGES.map(([name, href]) => (
+              <Link key={href} href={href} className={link}>{name}</Link>
+            ))}
+          </nav>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-base text-neutral-600 dark:text-neutral-400 sm:justify-end">
+            {ELSEWHERE.map(([name, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={link}>{name}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-8 font-handwritten text-sm text-neutral-500 dark:text-neutral-400">
+        © {new Date().getFullYear()} Akshat Dhaundiyal. Drawn by hand, more or less.
+      </p>
     </footer>
   );
 }
-

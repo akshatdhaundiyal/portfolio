@@ -56,7 +56,7 @@ export default function StravaRow({ activity, route }: { activity: PinnedStravaA
               rel="noopener noreferrer"
               className="relative px-3.5 py-1 font-chalk text-sm font-bold text-orange-600 transition-transform hover:scale-105 dark:text-orange-400"
             >
-              <span>Strava ↗</span>
+              <span>See it on Strava</span>
               <HandDrawnOvalSvg variant="word" />
             </a>
           )}

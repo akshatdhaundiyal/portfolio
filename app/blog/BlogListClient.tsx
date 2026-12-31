@@ -9,16 +9,22 @@ interface Props {
   initialBlogs: BlogPost[];
 }
 
-const categories = ["All Articles", "Enterprise AI", "Applied ML", "Design Systems"];
+// Label, and the category it stands for ("" is every post)
+const FILTERS = [
+  ["All posts", ""],
+  ["At work", "Enterprise AI"],
+  ["Machine learning", "Applied ML"],
+  ["Design", "Design Systems"],
+];
 
 export default function BlogListClient({ initialBlogs }: Props) {
-  const [activeCategory, setActiveCategory] = useState("All Articles");
+  const [activeCategory, setActiveCategory] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredBlogs = useMemo(() => {
     return initialBlogs.filter((post) => {
       const matchesCategory =
-        activeCategory === "All Articles" || post.category === activeCategory;
+        !activeCategory || post.category === activeCategory;
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         q === "" ||
@@ -37,7 +43,7 @@ export default function BlogListClient({ initialBlogs }: Props) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {categories.map((cat) => (
+          {FILTERS.map(([label, cat]) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
@@ -47,7 +53,7 @@ export default function BlogListClient({ initialBlogs }: Props) {
                   : "bg-black/[0.04] dark:bg-white/[0.02] text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-black/[0.08] dark:hover:bg-white/[0.05] border border-black/10 dark:border-white/[0.06]"
               }`}
             >
-              {cat}
+              {label}
             </button>
           ))}
         </div>
@@ -58,7 +64,7 @@ export default function BlogListClient({ initialBlogs }: Props) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search papers, tech, or tags..."
+            placeholder="Search posts..."
             className="w-full pl-9 pr-8 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/[0.1] text-xs font-mono text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all"
           />
           <Search className="w-4 h-4 text-neutral-500 absolute left-3 top-2.5" />
@@ -82,11 +88,11 @@ export default function BlogListClient({ initialBlogs }: Props) {
         </div>
       ) : (
         <div className="text-center py-16 artifact-card rounded-2xl space-y-3 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-          <p>No papers matching query &ldquo;{searchQuery}&rdquo;</p>
+          <p>No posts here{searchQuery && <> for &ldquo;{searchQuery}&rdquo;</>}.</p>
           <button
             onClick={() => {
               setSearchQuery("");
-              setActiveCategory("All Articles");
+              setActiveCategory("");
             }}
             className="text-cyan-700 dark:text-cyan-400 underline"
           >

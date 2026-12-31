@@ -9,17 +9,17 @@ export const PRODUCT_CATALOG: Record<string, ProductConfig> = {
   "media-chronicle": {
     slug: "media-chronicle",
     title: "Media Chronicle",
-    subtitle: "Air-Gapped Vault & Offline Multi-Modal Photo Indexer",
+    subtitle: "A private photo library for Windows",
     tagline: "Find your photos by who, where and what. Everything stays on your PC, and nothing is uploaded.",
-    badge: "EARLY ACCESS // WINDOWS",
+    badge: "Early access",
     priceInr: 6499, // ₹6,499 INR
     priceUsd: 79,   // $79 USD
     deliverableType: "license_key",
     highlights: [
-      "Perpetual offline license for up to 3 Windows PCs",
-      "Local multi-modal vision engine with 0 bytes transmitted",
-      "Instant query indexing across disconnected external USB drives",
-      "Free minor version updates & 30-day money-back guarantee"
+      "Yours for good, on up to 3 Windows PCs",
+      "Runs entirely on your PC. No photo is ever uploaded",
+      "Finds photos on external drives, even while they are unplugged",
+      "Free minor updates, and a 30-day money-back guarantee"
     ],
     accentColor: "#f43f5e",
     active: true,

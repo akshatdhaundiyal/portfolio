@@ -62,7 +62,7 @@ export default function SlateProjectCard({
       default:
         return (
           <div className="p-8 text-center text-neutral-500 dark:text-neutral-400 font-mono text-xs border border-dashed border-black/15 dark:border-white/10 rounded-xl bg-black/[0.02] dark:bg-black/20">
-            [Schematic diagram compilation in progress]
+            Sketch coming soon.
           </div>
         );
     }
@@ -76,25 +76,12 @@ export default function SlateProjectCard({
       className={compact ? "h-full" : "my-8"}
     >
       <div className="p-6 sm:p-8 space-y-6">
-        {/* Card Header: Category, Role, and Metric Callout */}
+        {/* Card header: where it was made, title and the number */}
         <div className={`flex flex-col gap-4 ${compact ? "" : "sm:flex-row sm:items-start justify-between"}`}>
           <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2.5 font-mono text-xs">
-              <span
-                className="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider"
-                style={{
-                  backgroundColor: `${project.accentColor}18`,
-                  color: project.accentColor || "#f43f5e",
-                }}
-              >
-                {project.category}
-              </span>
-              <span className="text-neutral-400 dark:text-neutral-500">•</span>
-              <span className="text-neutral-600 dark:text-neutral-400">
-                {project.organization ? `${project.organization} // ` : ""}
-                {project.period}
-              </span>
-            </div>
+            <p className="text-sm" style={{ color: project.accentColor }}>
+              {project.organization ? `Made at ${project.organization}` : "My own project"}, {project.period}
+            </p>
 
             <h3 className={`font-serif font-bold text-neutral-900 dark:text-white tracking-tight mt-1 ${variant === "featured" ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>
               {project.title}
@@ -112,7 +99,7 @@ export default function SlateProjectCard({
             <div className="shrink-0">
               <ChalkMetricBadge
                 value={project.metricValue}
-                label={project.metricLabel || "Metric Impact"}
+                label={project.metricLabel || "The number"}
                 accentColor={project.accentColor}
                 shape="circle"
               />
@@ -120,7 +107,7 @@ export default function SlateProjectCard({
           )}
         </div>
 
-        {/* View Switcher: Chalk Blueprint vs Executive Impact */}
+        {/* Try it, or read the story */}
         {!compact && (
         <div className="flex items-center gap-2 border-b border-black/10 dark:border-white/[0.08] pb-3">
           <button
@@ -133,7 +120,7 @@ export default function SlateProjectCard({
             }`}
           >
             <Activity className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" />
-            <span>{toy ? "Try It" : "System Blueprint"}</span>
+            <span>{toy ? "Try it" : "How it works"}</span>
           </button>
 
           <button
@@ -146,7 +133,7 @@ export default function SlateProjectCard({
             }`}
           >
             <Terminal className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
-            <span>Executive Narrative &amp; Tradeoffs</span>
+            <span>The story</span>
           </button>
         </div>
         )}
@@ -163,7 +150,7 @@ export default function SlateProjectCard({
             <p>{project.summary}</p>
             {project.context && (
               <p className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm italic">
-                Context: {project.context}
+                Why: {project.context}
               </p>
             )}
 
@@ -181,7 +168,7 @@ export default function SlateProjectCard({
             {project.techStack.slice(0, compact ? 4 : undefined).map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.08] text-neutral-700 dark:text-neutral-300"
+                className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.04] border border-black/10 dark:border-white/[0.08] text-neutral-700 dark:text-neutral-300"
               >
                 {tech}
               </span>
@@ -197,7 +184,7 @@ export default function SlateProjectCard({
                 variant="ghost"
                 icon={<Github className="w-3.5 h-3.5" />}
               >
-                Source Code
+                Code
               </ChalkButton>
             )}
 
@@ -207,7 +194,7 @@ export default function SlateProjectCard({
                 variant="primary"
                 icon={<ArrowRight className="w-3.5 h-3.5" />}
               >
-                Read Case Study
+                Read more
               </ChalkButton>
             ) : project.liveUrl ? (
               <ChalkButton
@@ -216,7 +203,7 @@ export default function SlateProjectCard({
                 variant="primary"
                 icon={<ExternalLink className="w-3.5 h-3.5" />}
               >
-                Launch Demo
+                Try the demo
               </ChalkButton>
             ) : null}
           </div>

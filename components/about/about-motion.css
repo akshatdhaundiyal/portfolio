@@ -457,6 +457,11 @@
 }
 
 .walker[data-pose="run"].walking .swing-a, .walker[data-pose="run"].walking .swing-b { animation-duration: 0.3s; }
+/* Leaning into something heavy (the 404 page) */
+.walker[data-pose="push"] .walker-limb.arm-l { transform: rotate(-95deg); }
+.walker[data-pose="push"] .walker-limb.arm-r { transform: rotate(-60deg); }
+.walker[data-pose="push"] .leg-l { transform: rotate(22deg); }
+.walker[data-pose="push"][data-facing] svg { transform: scaleX(-1) rotate(12deg); transform-origin: 50% 90%; }
 .walker[data-pose="cheer"] .arm-l { animation: walkCheerL 0.5s ease-in-out infinite alternate; }
 .walker[data-pose="cheer"] .arm-r { animation: walkCheerR 0.5s ease-in-out 0.25s infinite alternate; }
 .walker[data-pose="cheer"] .walker-hop { animation: walkBang 0.5s ease-in-out infinite; }

@@ -26,7 +26,7 @@ export default function ChalkMetricBadge({
       className={`inline-flex flex-col items-start sm:items-end bg-black/[0.03] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 p-3 rounded-xl ${className}`}
     >
       {label && (
-        <span className="font-mono text-[10px] uppercase text-neutral-500 dark:text-neutral-400 tracking-wider mb-1">
+        <span className="text-xs text-neutral-500 dark:text-neutral-400 mb-1">
           {label}
         </span>
       )}

@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
           className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Papers</span>
+          <span>All posts</span>
         </Link>
 
         {blog.mediumUrl && (
@@ -82,15 +82,11 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Article Header */}
       <header className="space-y-6">
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-          <span className="px-3 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-semibold">
-            {blog.category}
-          </span>
           <span className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400">
             <Clock className="w-3.5 h-3.5" />
             <span>{blog.readTime}</span>
           </span>
-          <span className="text-neutral-400 dark:text-neutral-600">•</span>
-          <span className="text-neutral-600 dark:text-neutral-400">By Akshat Dhaundiyal</span>
+          <span className="text-neutral-600 dark:text-neutral-400">by Akshat Dhaundiyal</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight text-neutral-900 dark:text-white leading-tight">
@@ -140,28 +136,28 @@ export default async function BlogPostPage({ params }: Props) {
                   Akshat Dhaundiyal
                 </h4>
                 <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                  Data Scientist · MBA Candidate · AI PM &amp; Systems Architect
+                  Data scientist, moving into AI product management
                 </p>
               </div>
             </div>
 
-            <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-              ● Open to Strategic AI Roles
-            </span>
+            <a href="mailto:akshatdhaundiyal@gmail.com" className="font-chalk text-lg text-emerald-600 dark:text-emerald-400 hover:underline">
+              Hiring for AI? Say hi
+            </a>
           </div>
 
           <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-            Notes on shipping ML and AI products.
+            Thanks for reading.
           </p>
 
           {/* Deep-Dive Action CTAs */}
           <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <ChalkButton href="/work" variant="secondary" icon={<Layers className="w-3.5 h-3.5" />}>
-                Explore Systems &amp; Blueprints
+                See what I&apos;ve built
               </ChalkButton>
               <ChalkButton href="/resume" variant="primary" icon={<FileText className="w-3.5 h-3.5" />}>
-                Official CV
+                Where I&apos;ve worked
               </ChalkButton>
             </div>
 
@@ -171,7 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
               variant="ghost"
               icon={<Github className="w-3.5 h-3.5" />}
             >
-              GitHub Code
+              GitHub
             </ChalkButton>
           </div>
         </div>

@@ -35,11 +35,11 @@ function CodeBlock({ children, className }: { children: any; className?: string 
       <div className="px-4 py-2 bg-white/[0.03] border-b border-white/[0.08] flex items-center justify-between font-mono text-xs text-neutral-400">
         <div className="flex items-center gap-2">
           <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-          <span className="text-[11px] uppercase tracking-wider text-neutral-300 font-semibold">{language}</span>
+          <span className="text-xs uppercase tracking-wider text-neutral-300 font-semibold">{language}</span>
         </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/[0.05] hover:bg-white/[0.1] text-neutral-300 transition-colors text-[11px]"
+          className="flex items-center gap-1.5 px-2 py-1 rounded bg-white/[0.05] hover:bg-white/[0.1] text-neutral-300 transition-colors text-xs"
         >
           {copied ? (
             <>
