@@ -38,7 +38,7 @@ export default async function UnderTheHoodPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-5xl px-4 pb-16 pt-2 sm:px-6 lg:px-8">
-      <Link href={home} className="font-chalk text-lg underline">← {PROJECTS[project]}</Link>
+      <Link href={home} className="font-chalk text-lg underline">Back to {PROJECTS[project]}</Link>
       <h1 className="mt-3 font-chalk text-4xl font-bold sm:text-5xl">Under the hood</h1>
       {intro && <p className="mt-2 max-w-2xl font-handwritten text-lg text-neutral-600 dark:text-neutral-400">{intro}</p>}
 

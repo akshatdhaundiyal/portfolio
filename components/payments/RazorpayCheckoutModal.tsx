@@ -130,7 +130,7 @@ export default function RazorpayCheckoutModal({
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "Akshat Dhaundiyal // Systems",
+        name: "Akshat Dhaundiyal",
         description: product.title,
         order_id: orderData.orderId,
         prefill: {
@@ -232,8 +232,8 @@ export default function RazorpayCheckoutModal({
                 </svg>
               </div>
               <div>
-                <span className="text-[10px] font-mono tracking-wider text-emerald-400 uppercase">
-                  PAYMENT VERIFIED // COMPLETED
+                <span className="text-xs text-emerald-400">
+                  Payment received
                 </span>
                 <h3 className="text-xl font-bold font-chalk text-white">Order Confirmed</h3>
               </div>
@@ -247,8 +247,8 @@ export default function RazorpayCheckoutModal({
                   <div className="text-xs font-mono text-neutral-400">Receipt: {fulfillment.receiptNumber}</div>
                 </div>
                 {/* Traditional Seal Aesthetic */}
-                <div className="px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-400 font-mono text-[10px] uppercase tracking-wider bg-emerald-950/30">
-                  OFFICIAL PAID
+                <div className="px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-400 text-xs bg-emerald-950/30">
+                  Paid
                 </div>
               </div>
 
@@ -293,7 +293,7 @@ export default function RazorpayCheckoutModal({
             {/* Header with Product Info */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono tracking-wider text-[#d94e34] uppercase font-bold">
+                <span className="text-xs text-[#d94e34] font-bold">
                   {product.badge}
                 </span>
 
@@ -327,7 +327,7 @@ export default function RazorpayCheckoutModal({
             {/* Price Banner */}
             <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-neutral-700/60 flex items-center justify-between">
               <div>
-                <span className="text-xs text-neutral-400 block">Total One-Time Amount</span>
+                <span className="text-xs text-neutral-400 block">Total, paid once</span>
                 <span className="text-2xl font-bold text-white font-mono">
                   {currencySymbol}
                   {currentPrice.toLocaleString()}

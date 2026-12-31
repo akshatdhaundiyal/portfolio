@@ -54,8 +54,8 @@ export default function ClaimsNlpBlueprint() {
         accent="#10b981"
         step={4}
         lines={[
-          { text: "<85ms", color: "#86efac", size: 14, bold: true },
-          { text: "p95 Latency", color: "#9ca3af", size: 9 },
+          { text: "Fast", color: "#86efac", size: 14, bold: true },
+          { text: "to answer", color: "#9ca3af", size: 9 },
         ]}
       />
 

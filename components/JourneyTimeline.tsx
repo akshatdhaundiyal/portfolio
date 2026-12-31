@@ -58,8 +58,6 @@ export default function JourneyTimeline() {
     <section className="space-y-8">
       <ChalkSectionHeading
         title="The Journey & Trajectory"
-        symbol="▶"
-        symbolColor="#6366f1"
         note="deliberate progression from DSP to commercial strategy"
       />
 

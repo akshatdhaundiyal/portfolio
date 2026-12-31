@@ -62,18 +62,9 @@ export default function ChalkCard({
       {/* Tactile chalk corner tick marks */}
       {cornerTicks && (
         <>
-          <span className="absolute top-2 left-2 text-[10px] font-mono text-neutral-400 dark:text-neutral-500 select-none pointer-events-none">
-            ┌
-          </span>
-          <span className="absolute top-2 right-2 text-[10px] font-mono text-neutral-400 dark:text-neutral-500 select-none pointer-events-none">
-            ┐
-          </span>
-          <span className="absolute bottom-2 left-2 text-[10px] font-mono text-neutral-400 dark:text-neutral-500 select-none pointer-events-none">
-            └
-          </span>
-          <span className="absolute bottom-2 right-2 text-[10px] font-mono text-neutral-400 dark:text-neutral-500 select-none pointer-events-none">
-            ┘
-          </span>
+          {["left-2 top-2 border-l border-t", "right-2 top-2 border-r border-t", "bottom-2 left-2 border-b border-l", "bottom-2 right-2 border-b border-r"].map((corner) => (
+            <span key={corner} className={`pointer-events-none absolute h-1.5 w-1.5 border-neutral-400 dark:border-neutral-500 ${corner}`} />
+          ))}
         </>
       )}
 

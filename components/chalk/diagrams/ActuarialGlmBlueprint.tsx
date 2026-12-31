@@ -19,7 +19,7 @@ export default function ActuarialGlmBlueprint() {
         accent="#9ca3af"
         lines={[
           { text: "Policy Influx", size: 11, bold: true },
-          { text: "$100M+ Volume", color: "#9ca3af", sans: true },
+          { text: "Policy data", color: "#9ca3af", sans: true },
           { text: "Commercial Lines", color: "#6366f1", size: 9 },
         ]}
       />

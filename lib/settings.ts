@@ -35,10 +35,10 @@ export interface WorkspaceSettings {
 
 let memorySettings: WorkspaceSettings = {
   displayName: "Akshat Dhaundiyal",
-  headline: "AI Product Strategy & Applied ML Systems",
-  bio: "Lead Analytics Architect and MBA Candidate bridging mathematical soundness with commercial enterprise outcomes. Architect of +$12M impact systems.",
-  locationPill: "India (GMT +5:30) • MBA Candidate",
-  educationBadge: "MBA Candidate @ High-Leverage AI Systems",
+  headline: "Data scientist, moving into AI product management",
+  bio: "Data scientist with 5+ years in insurance and FMCG analytics, moving into AI product management.",
+  locationPill: "Gurugram, India",
+  educationBadge: "PGP at Masters' Union",
   contactEmail: "akshatdhaundiyal@gmail.com",
   githubUsername: "akshatdhaundiyal",
   linkedinUrl: "https://linkedin.com/in/akshatdhaundiyal",

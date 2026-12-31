@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, type RefObject } from "react";
+import React, { useEffect, useRef, useState, type RefObject } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SLATE, stickman } from "./intro/drawing";
@@ -187,6 +187,11 @@ export default function FightIntro({ board, onDone }: { board: RefObject<HTMLEle
     }
     return () => listening.abort();
   });
+
+  // For whatever was waiting behind it (see DustField)
+  useEffect(() => {
+    if (!playing) dispatchEvent(new Event("intro:done"));
+  }, [playing]);
 
   if (!playing) return null;
   return (

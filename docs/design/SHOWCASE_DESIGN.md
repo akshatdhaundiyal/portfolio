@@ -49,8 +49,8 @@ The Showcase domain embodies **The Craft of Engineering & Thought Leadership**. 
 2. **Rough.js Vector Sketching**:
    - Used for organic box borders, circular badges, navigation underlines, and dynamic arrows.
    - Stroke roughness: `0.8` to `1.5` with hand-drawn wobble.
-3. **Desk / Topographic 3D Canvas**:
-   - Three.js wireframe landscape mounted selectively on hero sections to visualize computational depth.
+3. **Chalk Dust Canvas**:
+   - Faint chalk specks behind the hero, and dust off the board itself, both on a plain 2D canvas (no three.js).
 4. **Ticket Stubs & Perforated Edges**:
    - Perforated circular notches and receipt-style typography for footers and case study cards.
 
@@ -75,11 +75,11 @@ The Showcase domain embodies **The Craft of Engineering & Thought Leadership**. 
 - **Hover Micro-interactions**: Animated hand-sketched chalk underlines using Framer Motion.
 - **Interactive Flyouts**:
   - [WritingFlyout.tsx](file:///d:/lab/projects/portfolio_platform/components/nav/WritingFlyout.tsx): Category filters, recent essay cards.
-  - [ResumeFlyout.tsx](file:///d:/lab/projects/portfolio_platform/components/nav/ResumeFlyout.tsx): Quick role summaries, executive snapshot, PDF trigger.
+  - [ResumeFlyout.tsx](file:///d:/lab/projects/portfolio_platform/components/nav/ResumeFlyout.tsx): The drawing under "experience" in the menu.
 
-### 5.2 Single-Page Executive Resume ([app/(showcase)/resume/page.tsx](file:///d:/lab/projects/portfolio_platform/app/(showcase)/resume/page.tsx))
-- **Layout**: Clean printable executive CV.
-- **Print Optimization**: Strict `@media print` rules removing navigation chrome, textures, and dark canvas; renders clean black-and-white vector text for physical/PDF export.
+### 5.2 Experience (`app/resume/page.tsx`)
+- **Layout**: One chalkboard with each stop as company, role, dates and a plain line. No figures.
+- **Full resume**: Not on the site. "Ask me for it" opens an email.
 
 ### 5.3 Editorial Blog Reading Experience ([app/(showcase)/blog/[slug]/page.tsx](file:///d:/lab/projects/portfolio_platform/app/(showcase)/blog/[slug]/page.tsx))
 - **Typography Layout**: Max width `prose-neutral max-w-3xl`.

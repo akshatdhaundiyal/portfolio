@@ -163,7 +163,7 @@ export const initialProjects: ProjectItem[] = [
       "Logs in, similar past tickets found, a fix drafted",
       "A confidence score decides: go ahead, or ask a human",
       "Every step traced, costed and scrubbed of secrets",
-      "Next: an approval-gated workflow you can drive over MCP",
+      "An MCP server investigates failures on sample data, and asks before it acts",
     ],
     techStack: ["FastAPI", "Qdrant", "Gemini", "Langfuse", "Grafana", "Nuxt"],
     tradeoffs: [
@@ -180,7 +180,7 @@ export const initialProjects: ProjectItem[] = [
       "Trust is the product. The approval step matters more than the model.",
     artifactSkin: "spiral-notebook",
     artifactMetadata: {
-      wipNote: "Prototype built. Rebuilding it as an approval-gated workflow.",
+      wipNote: "Prototype. The approval-gated workflow runs on sample data.",
     },
     section: "currently-cooking",
     status: "In Progress",
@@ -191,30 +191,30 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-actuarial-glm",
     slug: "frequency-severity-pricing-model",
-    title: "Actuarial Pricing & GLM Triage Engine",
-    subtitle: "Decomposing Enterprise Policy Risk into a Two-Stage Statistical Triage Matrix",
+    title: "Which Insurance Bills to Check First",
+    subtitle: "Two small models: how likely is a bill wrong, and how much money is at stake?",
     category: "Enterprise AI & Systems",
-    role: "Lead Analytics Architect (Data Scientist)",
+    role: "Data Scientist, Lead Assistant Manager",
     organization: "EXL Service",
-    period: "2023 — 2026",
+    period: "2021 — 2026",
     accentColor: "#6366f1",
-    metricValue: "+$12M",
-    metricLabel: "Annual Audit Premium Recovery",
+    metricValue: "$12M",
+    metricLabel: "Extra insurance premium, projected",
     summary:
-      "Decomposed commercial insurance policy audits into a two-stage statistical triage matrix (Binomial GLM frequency × Gamma GLM severity), prioritizing field dispatches and automating zero-variance accounts.",
+      "Co-built a system that ranks insurance audits by the chance a bill is wrong times the money at stake. Auditors visit the ones that matter, and the rest are handled automatically.",
     context:
-      "Commercial insurance accounts operate on estimated exposures with year-end reconciliation audits. Sending field auditors out blindly on millions in policy volume burned operational budget on zero-variance accounts, while massive under-reported liabilities slipped past blunt heuristic rules.",
+      "Insurers bill companies on an estimate, then check it at year end. Checking blindly wasted visits on bills that were fine, while the big misses slipped through.",
     architecture: [
       "Decomposed classification problem into two distinct statistical targets: a Binomial GLM (logit link) predicting adjustment probability, and a Gamma GLM (log link) estimating recoverable dollar severity.",
       "Engineered an automated Expected Audit Value (EAV = P(Adjustment) × E[Severity]) prioritization matrix.",
-      "Built schema contracts and idempotent feature validation pipelines in Python to guarantee production reproducibility across multi-million row quarterly policy dumps.",
+      "Built schema contracts and idempotent feature validation pipelines in Python to guarantee production reproducibility from one quarter to the next.",
     ],
     techStack: ["Python", "Statsmodels", "Actuarial GLMs", "XGBoost", "PostgreSQL", "SQL"],
     tradeoffs: [
       {
         tension: "Black-Box Gradient Boosting vs. Interpretable Actuarial GLMs",
         resolution:
-          "Underwriters refused black-box deep learning scores for regulatory compliance. By calibrating robust Poisson/Gamma GLMs, we maintained mathematical transparency while matching 98% of the boosted tree's ranking power.",
+          "Underwriters refused black-box deep learning scores for regulatory compliance. By calibrating robust Poisson/Gamma GLMs, we maintained mathematical transparency while keeping nearly all of the boosted tree's ranking power.",
       },
       {
         tension: "Field Audit Dispatch Cost vs. False Positive Rates",
@@ -223,13 +223,13 @@ export const initialProjects: ProjectItem[] = [
       },
     ],
     learntThat:
-      "In enterprise AI, stakeholder adoption is governed by explainability and unit economics, not raw test-set F1. Giving underwriting executives verifiable mathematical coefficients enabled them to trust model recommendations across $100M+ risk portfolios.",
+      "People use a model they can question. Showing underwriters the reasons mattered more than a better score.",
     artifactSkin: "boarding-pass",
     artifactMetadata: {
       barcode: "GLM-4921-99210-EXL",
       seatOrGate: "GATE 04 • ZONE A",
       flightNo: "AUDIT-2024",
-      stampText: "EXECUTIVE AUDIT // VERIFIED +$12M",
+      stampText: "$12M PROJECTED",
       stampColor: "#d94e34",
     },
     section: "recently-made",
@@ -241,17 +241,15 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-claims-vertex",
     slug: "claims-text-analytics-vertex-ai",
-    title: "Claims NLP Triage on Google Vertex AI",
-    subtitle: "Team-Built Text Analytics Pipeline Flagging Subrogation & Litigation Signals in Unstructured Notes",
+    title: "Reading Claims Notes with a Model",
+    subtitle: "Flags claims heading for court, or where someone else should pay",
     category: "NLP & Cloud Architecture",
     role: "Contributor",
     organization: "EXL Service",
-    period: "2023 — 2026",
+    period: "2021 — 2026",
     accentColor: "#06b6d4",
-    metricValue: "70%",
-    metricLabel: "Team Result: Reduction in Triage Latency",
     summary:
-      "A team-built text ingestion and transformer inference pipeline on Google Vertex AI that extracts subrogation and litigation signals from unstructured insurance adjuster notes. I contributed to it as part of the team.",
+      "Reads the notes insurance adjusters write and flags claims that may end up in court, or where someone else should pay. Built by a team at EXL; I was one of them.",
     context:
       "Insurance adjusters generate tens of thousands of freeform clinical and accident notes every day. Hidden inside these unstructured text blocks were critical indicators: impending attorney involvement and third-party recovery opportunities that expired if not acted upon rapidly.",
     architecture: [
@@ -264,7 +262,7 @@ export const initialProjects: ProjectItem[] = [
       {
         tension: "Transformer Model Size vs. Production SLA Latency",
         resolution:
-          "The team applied post-training int8 quantization and torchscript compilation, cutting container memory footprint by 60% and dropping p95 inference latency below 85ms.",
+          "The team applied post-training int8 quantization and torchscript compilation, which made the model smaller and faster.",
       },
       {
         tension: "Cold Start Latency vs. Cloud Compute Idle Cost",
@@ -277,7 +275,7 @@ export const initialProjects: ProjectItem[] = [
     artifactSkin: "baggage-tag",
     artifactMetadata: {
       tagNumber: "VTX-77402-NLP",
-      stampText: "SLA VERIFIED (<85MS)",
+      stampText: "A TEAM EFFORT",
       stampColor: "#10b981",
       eyeletColor: "#cbd5e1",
     },
@@ -290,14 +288,14 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-washqueue",
     slug: "washqueue",
-    title: "WashQueue Smart Appliance",
-    subtitle: "Hostel Laundry Telemetry with Tuya Smart Plugs, 2-Min Soak Debounce, and Native WebSockets",
+    title: "WashQueue: Is the Laundry Free?",
+    subtitle: "Smart plugs that tell your phone what the hostel washing machines are doing",
     category: "IoT Hardware | 2024",
     accentColor: "#10b981",
     metricValue: "<1s",
-    metricLabel: "Live WebSocket State Broadcast",
+    metricLabel: "For a change to reach your phone",
     summary:
-      "Hostel laundry telemetry appliance using local Tuya smart plugs, a 2-min soak debounce algorithm, and native WebSockets broadcasting real-time cycle status.",
+      "Smart plugs on the hostel washing machines show on your phone which ones are running, live. It waits out the soak, so a pause isn't mistaken for the end.",
     architecture: [
       "Sub-second power draw monitoring via TinyTuya local protocol",
       "State-machine debounce isolating machine pauses from full wash completion",
@@ -318,20 +316,18 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-rooftop-analysis",
     slug: "rooftop-analysis",
-    title: "Rooftop Solar & Hazard CV",
-    subtitle: "Deep Learning Semantic Segmentation Isolating Degradation & Usable Solar Area",
-    category: "Computer Vision | 2024",
+    title: "Roofs Seen from Space",
+    subtitle: "Finds damage and room for solar panels in satellite photos",
+    category: "Computer Vision | 2026",
     accentColor: "#f59e0b",
-    metricValue: "~85%",
-    metricLabel: "Risk Segmentation Precision",
     summary:
-      "Deep learning semantic segmentation isolating rooftop degradation, structural risk markers, and usable solar area from high-resolution satellite imagery.",
+      "My own roof checker: it outlines roofs in satellite photos, labels damage with Gemini, and works out how much room there is for solar panels.",
     architecture: [
-      "U-Net / Mask R-CNN multi-class segmentation pipeline",
-      "Automated orthomosaic preprocessing and tile normalization",
-      "GeoJSON polygon hazard export for underwriting risk scoring",
+      "U-Net and YOLOv8 models that outline each roof",
+      "Large satellite images cut into tiles, plus made-up scenes for training",
+      "Roof outlines exported as GeoJSON, with Gemini labelling defects",
     ],
-    techStack: ["PyTorch", "OpenCV", "FastAPI", "Satellite Imagery"],
+    techStack: ["PyTorch", "YOLOv8", "Gemini", "Nuxt"],
     artifactSkin: "garment-tag",
     artifactMetadata: {
       careIcons: ["clean", "safe", "verified", "solar"],
@@ -346,14 +342,14 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-marketplace",
     slug: "dropshipping-marketplace",
-    title: "Decentralized Marketplace Broker",
-    subtitle: "Multi-Vendor Inventory Synchronization & Automated Order Routing Engine",
+    title: "One Shop, Many Suppliers",
+    subtitle: "Keeps stock in step and sends each order to the right supplier",
     category: "Systems | 2023",
     accentColor: "#8b5cf6",
     metricValue: "100%",
-    metricLabel: "Multi-Supplier Stock Synchronization",
+    metricLabel: "Of supplier stock kept in step",
     summary:
-      "Multi-vendor inventory synchronization and automated order fulfillment routing engine handling split-order supplier dispatch and automated webhook retries.",
+      "Keeps stock in step across several suppliers, splits an order between them, and tries again when a message gets lost.",
     architecture: [
       "Idempotent webhook intake queues with exponential backoff",
       "Real-time atomic stock decrement across split supplier warehouses",
@@ -374,14 +370,14 @@ export const initialProjects: ProjectItem[] = [
   {
     id: "proj-portfolio-platform",
     slug: "portfolio-platform-fullstack",
-    title: "Next.js Full-Stack Portfolio Platform",
-    subtitle: "Containerized Developer Showcase with Physical Artifacts & Medium Syndication",
+    title: "This Website",
+    subtitle: "A chalkboard with a small writing studio behind it",
     category: "Systems | 2026",
     accentColor: "#d94e34",
     metricValue: "150MB",
-    metricLabel: "Standalone Google Cloud Run Container",
+    metricLabel: "The whole site in one container",
     summary:
-      "Clean Next.js 15 App Router portfolio engine with authentic physical artifact aesthetic, dynamic Super Admin blog studio, and 1-click Medium cross-posting.",
+      "The site you are on: a chalkboard to play with, a small studio for writing posts, and one-click posting to Medium.",
     architecture: [
       "Next.js 15 standalone output packaged into multi-stage Docker container",
       "Dual database/in-memory fallback ensuring zero downtime if PostgreSQL is unreachable",

@@ -185,7 +185,7 @@ export default function Navbar() {
       </div>
 
       {/* Hand-Drawn Navigation Cluster (Desktop >= lg) */}
-      <nav className={`hidden lg:flex items-center gap-6 xl:gap-10 font-chalk text-2xl xl:text-3xl text-neutral-800 dark:text-[#ece5d8] transition duration-200 motion-reduce:transition-none ${compact ? "scale-90" : ""}`}>
+      <nav className={`hidden lg:flex items-center gap-4 xl:gap-7 font-chalk text-2xl xl:text-3xl text-neutral-800 dark:text-[#ece5d8] transition duration-200 motion-reduce:transition-none ${compact ? "scale-90" : ""}`}>
         
         {/* ITEM 0: :) (Smiley with Red Sunburst Rays) */}
         <div
@@ -298,7 +298,7 @@ export default function Navbar() {
           {activeItem === "writing" && <WritingFlyout />}
         </div>
 
-        {/* ITEM 4: Resume (with Horizontal Right Flyout: Certificate & PDF Badge) */}
+        {/* ITEM 4: Experience (its address is still /resume, so old links work) */}
         <div
           className="relative flex items-center"
           onMouseEnter={() => handleMouseEnter("resume")}
@@ -311,7 +311,7 @@ export default function Navbar() {
             onBlur={handleMouseLeave}
             className="relative px-4 py-1 font-normal lowercase tracking-wide transition-colors"
           >
-            <span>resume</span>
+            <span>experience</span>
             {activeItem === "resume" && <HandDrawnOvalSvg />}
           </Link>
 
@@ -511,7 +511,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="relative px-6 py-2 lowercase tracking-wide transition-transform active:scale-95 text-center"
             >
-              <span>resume</span>
+              <span>experience</span>
               {pathname.startsWith("/resume") && <HandDrawnOvalSvg />}
             </Link>
 
