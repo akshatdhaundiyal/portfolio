@@ -16,7 +16,9 @@ import LoginFlyout from "@/components/nav/LoginFlyout";
 import ChalkStrikeThrough from "@/components/nav/ChalkStrikeThrough";
 
 export default function Navbar() {
-  const pathname = usePathname();
+  // Vercel calls the home page "/index" when it regenerates it. Left alone, the server's menu would not match the browser's
+  const path = usePathname();
+  const pathname = path === "/index" ? "/" : path;
   const { theme, toggleTheme } = useTheme();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [hoveredAuthWord, setHoveredAuthWord] = useState<"login" | "signup" | null>(null);

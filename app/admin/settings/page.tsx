@@ -19,6 +19,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import type { WorkspaceSettings, PinnedStravaActivity } from "@/lib/settings";
+import { RUN_ACTIVITY } from "@/lib/data/run";
 import { Camera, Activity as ActivityIcon } from "lucide-react";
 import type { AuthUser } from "@/lib/auth";
 
@@ -98,15 +99,7 @@ export default function AdminSettingsPage() {
 
   const handleStravaChange = (field: keyof PinnedStravaActivity, val: string) => {
     if (!settings) return;
-    const current = settings.pinnedStrava || {
-      title: "Morning 5K Tempo Reset",
-      sportType: "Run",
-      distance: "5.24 km",
-      pace: "5:12 /km",
-      duration: "27m 18s",
-      date: "Recent Outdoor Session",
-      stravaUrl: "https://strava.com",
-    };
+    const current = settings.pinnedStrava ?? RUN_ACTIVITY;
     setSettings({
       ...settings,
       pinnedStrava: { ...current, [field]: val },
