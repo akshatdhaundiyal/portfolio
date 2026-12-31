@@ -20,8 +20,8 @@ export const initialExperiences: ExperienceItem[] = [
     company: "EXL Service · Insurance & Actuarial AI Practice",
     role: "Lead Data Scientist & Analytics Architect",
     location: "India · Open to Global / Relocation",
-    period: "2023 — Present",
-    current: true,
+    period: "2023 — 2026",
+    current: false,
     description: "Insurance & Actuarial AI Practice Lead",
     highlights: [
       "Architected and deployed enterprise compound Generalized Linear Models (Poisson frequency × Gamma severity) for commercial property casualty underwriting, unlocking +$12M in annual premium adjustments.",

@@ -14,7 +14,11 @@ import { getAllBlogs } from "@/lib/blogs";
 import { getWorkspaceSettings } from "@/lib/settings";
 import Doodle, { type DoodleName } from "@/components/about/Doodle";
 import { Sketch } from "@/components/about/downtime/Bookshelf";
-import Mascot from "@/components/about/Mascot";
+import ClosingPortrait from "@/components/home/ClosingPortrait";
+import Headphones from "@/components/home/now/Headphones";
+import HeartbeatTv from "@/components/home/now/HeartbeatTv";
+import NowCard from "@/components/home/now/NowCard";
+import ThreeBodies from "@/components/home/now/ThreeBodies";
 import { BOOKS, SHOWS, activeStatus } from "@/lib/data/interests";
 import { PLAYLISTS } from "@/lib/data/music";
 import "@/components/about/about-motion.css"; // the hero stickman and its sketch
@@ -46,16 +50,12 @@ export default async function HomePage() {
   // Right now: read from the same data files as the About page, so there is nothing extra to keep up to date
   const watching = SHOWS.find((s) => activeStatus(s.status));
   const reading = BOOKS.find((b) => activeStatus(b.status));
-  const now: { icon: DoodleName; verb: string; title: string; note: string }[] = [
-    ...(watching ? [{ icon: "tv" as const, verb: "watching", title: watching.title, note: watching.note }] : []),
-    ...(reading ? [{ icon: "book" as const, verb: "reading", title: reading.title, note: `by ${reading.author}` }] : []),
-    { icon: "headphones", verb: "listening to", title: PLAYLISTS.rock.headline, note: "heavy rock & bass, loud" },
-  ];
+  const email = settings.contactEmail || "akshatdhaundiyal@gmail.com";
 
   // Three ways in: whoever you are, one of these is yours
   const paths: { icon: DoodleName; title: string; line: string; href: string; accent: string }[] = [
     { icon: "briefcase", title: "Hire me", line: "The CV, and the road that got me here", href: "/resume", accent: "#d94e34" },
-    { icon: "chip", title: "Work with me", line: "Have a messy data problem? Say hi", href: `mailto:${settings.contactEmail || "akshatdhaundiyal@gmail.com"}`, accent: "#10b981" },
+    { icon: "chip", title: "Work with me", line: "Have a messy data problem? Say hi", href: `mailto:${email}`, accent: "#10b981" },
     { icon: "book", title: "Read my thinking", line: "Papers and dispatches on shipping ML", href: "/blog", accent: "#06b6d4" },
   ];
 
@@ -65,8 +65,9 @@ export default async function HomePage() {
       <Hero3DBackground />
 
       {/* 1. Punchy Hero Section */}
-      {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here */}
-      <div className="relative z-10 !mt-0">
+      {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here.
+          While the fight intro is playing the hero sits above the navbar, so it can cover the whole screen */}
+      <div className="relative z-10 has-[.fight-intro]:z-[60] !mt-0">
         <HeroSection />
       </div>
 
@@ -128,24 +129,27 @@ export default async function HomePage() {
       {/* 6. Right now */}
       <section className="reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ChalkSectionHeading title="Right now" symbol="✦" symbolColor="#f59e0b" note="what's on my screen, shelf and headphones" actionLink={{ href: "/about", label: "The full story" }} />
-        <div className="grid gap-5 sm:grid-cols-3">
-          {now.map((item, i) => (
-            <div key={item.verb} className="relative p-5" style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}>
-              <Sketch vw={100} vh={100} shapes={[{ rect: [2, 2, 96, 96] }]} stroke="#f59e0b" seed={i * 7 + 3} stretch className="pointer-events-none absolute inset-0 h-full w-full" />
-              <Doodle name={item.icon} className="h-7 w-7" />
-              <span className="mt-2 block font-handwritten text-sm font-bold text-[#d94e34]">{item.verb}</span>
-              <span className="block font-chalk text-lg font-bold leading-tight text-neutral-900 dark:text-[#f4ede2]">{item.title}</span>
-              <span className="mt-1 line-clamp-2 block font-sans text-xs text-neutral-600 dark:text-neutral-400">{item.note}</span>
-            </div>
-          ))}
+        {/* The heartbeat and the three suns are made for one show and one book; anything else gets a plain card */}
+        <div className="grid gap-5 md:grid-cols-3">
+          {watching &&
+            (watching.motif === "pulse" ? (
+              <HeartbeatTv title={watching.title} />
+            ) : (
+              <NowCard verb="watching" title={watching.title} note={watching.note} drawing={<Doodle name="tv" className="mx-auto h-24 w-24" />} />
+            ))}
+          {reading &&
+            (reading.title === "The Three-Body Problem" ? (
+              <ThreeBodies title={reading.title} />
+            ) : (
+              <NowCard verb="reading" title={reading.title} note={`by ${reading.author}`} drawing={<Doodle name="book" className="mx-auto h-24 w-24" />} />
+            ))}
+          <Headphones title={PLAYLISTS.rock.headline} />
         </div>
       </section>
 
       {/* 7. Closing */}
       <section className="reveal max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <Mascot className="mx-auto h-28 w-28 sm:h-36 sm:w-36" />
-        <h2 className="mt-4 font-chalk text-3xl font-bold text-neutral-900 dark:text-[#f4ede2] sm:text-5xl">Got a messy data problem?</h2>
-        <p className="mt-2 font-handwritten text-xl text-[#d94e34]">say hi, the footer has my email &darr;</p>
+        <ClosingPortrait email={email} />
         <div className="mt-6 flex justify-center">
           <ChalkButton href="/about" variant="secondary" icon={<Compass className="w-3.5 h-3.5" />}>
             Full Story &amp; Toolchain
