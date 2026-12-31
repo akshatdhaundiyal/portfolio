@@ -10,7 +10,13 @@ import ChalkButton from "@/components/chalk/ChalkButton";
 import MediaChronicleBlueprint from "@/components/chalk/diagrams/MediaChronicleBlueprint";
 import BillsToy from "@/components/work/pricing/BillsToy";
 import ClaimsNlpBlueprint from "@/components/chalk/diagrams/ClaimsNlpBlueprint";
-import NowSentinelBlueprint from "@/components/chalk/diagrams/NowSentinelBlueprint";
+import WakeToy from "@/components/work/nowsentinel/WakeToy";
+
+// Something to play with, by project. It takes the diagram's place, and shows on the compact card too
+const TOYS: Record<string, React.ComponentType | undefined> = {
+  "frequency-severity-pricing-model": BillsToy,
+  nowsentinel: WakeToy,
+};
 
 interface SlateProjectCardProps {
   project: ProjectItem;
@@ -27,8 +33,8 @@ export default function SlateProjectCard({
   variant = "full",
 }: SlateProjectCardProps) {
   const compact = variant === "compact";
-  // Something to play with takes the diagram's place, and shows on the compact card too
-  const toy = project.slug === "frequency-severity-pricing-model" ? <BillsToy /> : null;
+  const Toy = TOYS[project.slug];
+  const toy = Toy && <Toy />;
   const [activeTab, setActiveTab] = useState<"blueprint" | "impact">("blueprint");
 
   // Determine the primary deep-dive destination
@@ -54,8 +60,6 @@ export default function SlateProjectCard({
         return <MediaChronicleBlueprint />;
       case "claims-text-analytics-vertex-ai":
         return <ClaimsNlpBlueprint />;
-      case "nowsentinel":
-        return <NowSentinelBlueprint />;
       default:
         return (
           <div className="p-8 text-center text-neutral-500 dark:text-neutral-400 font-mono text-xs border border-dashed border-black/15 dark:border-white/10 rounded-xl bg-black/[0.02] dark:bg-black/20">
