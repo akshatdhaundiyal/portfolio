@@ -379,22 +379,34 @@
 .mt-spin { transform-box: fill-box; transform-origin: center; animation: poSpin 7s linear infinite; }
 .mt-bob { animation: mtBob 0.6s ease-in-out infinite alternate; }
 
-/* Home hero: the stickman writes a word on the board; a messy-to-decision sketch draws itself on a loop */
-@keyframes chalkWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes chalkWipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+/* Home hero: the stickman writes a word on the board and rubs it out again. The word is revealed at the same
+   pace as he moves; HeroSection sets --ms (how long) and --run (paused while he is off kicking an outlier). */
+@keyframes chalkWrite { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
+@keyframes chalkRub { from { clip-path: inset(-20% 0 -20% 0); } to { clip-path: inset(-20% 100% -20% 0); } }
+@keyframes chalkHand { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes chalkHandBack { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes walkWrite {
   0%, 100% { transform: rotate(-112deg); }
   50% { transform: rotate(-88deg); }
 }
-@keyframes sketchLoop {
-  0% { stroke-dashoffset: 1; }
-  14%, 88% { stroke-dashoffset: 0; }
-  96%, 100% { stroke-dashoffset: 1; }
-}
-.chalk-write { display: inline-block; animation: chalkWrite 1s steps(16) both; }
-.chalk-wipe { display: inline-block; animation: chalkWipe 0.45s ease-in both; }
+.chalk-wait { clip-path: inset(-20% 100% -20% 0); }
+.chalk-hand-wait { transform: translateX(-100%); opacity: 0; }
+.chalk-write { animation: chalkWrite var(--ms) linear var(--run) both; }
+.chalk-rub { animation: chalkRub var(--ms) linear var(--run) both; }
+.chalk-hand-write { animation: chalkHand var(--ms) linear var(--run) both; }
+.chalk-hand-rub { animation: chalkHandBack var(--ms) linear var(--run) both; }
 .walker[data-pose="write"] .arm-r { animation: walkWrite 0.28s ease-in-out infinite; }
-.sk { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sketchLoop 9s ease-in-out infinite both; animation-delay: var(--d); }
+.walker[data-pose="kick"] .leg-r { transform: rotate(-70deg); }
+.walker[data-pose="kick"] .leg-l { transform: rotate(-30deg); }
+.walker[data-pose="kick"] .arm-l { transform: rotate(60deg); }
+.walker[data-pose="kick"] .arm-r { transform: rotate(-100deg); }
+
+/* The fight intro covers the page from the first paint, before its script is ready. If that takes over 4 seconds the
+   cover gives up and the page shows without it. */
+@keyframes introGiveUp { to { visibility: hidden; } }
+.fight-intro { background: #1a2220; animation: introGiveUp 0s 4s forwards; }
+[data-intro-seen] .fight-intro { display: none; }
+.fight-intro[data-live] { background: none; animation: none; }
 
 /* Strava row: the route draws in once the scene is on screen, kilometre markers pop along it */
 @keyframes scRouteDraw { to { stroke-dashoffset: 0; } }
@@ -517,9 +529,11 @@
 
 /* Reduced motion: every looping or scroll-driven animation above shows its finished still instead */
 @media (prefers-reduced-motion: reduce) {
-  .chalk-write, .chalk-wipe, .sk, .walker[data-pose="write"] .arm-r, .banner-drop, .banner-sway, .mt-spin, .mt-bob, .walker[data-pose="sing"] .walker-hop, .walker[data-pose="sway"] .walker-hop, .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
+  .chalk-write, .chalk-rub, .chalk-hand-write, .chalk-hand-rub, .walker[data-pose="write"] .arm-r, .banner-drop, .banner-sway, .mt-spin, .mt-bob, .walker[data-pose="sing"] .walker-hop, .walker[data-pose="sway"] .walker-hop, .lcd-marquee, .book-pull, .book-out, .write-in, .clock-min, .clock-hr, .boil-a, .boil-b, .sway, .spine:hover { animation: none; }
+  .fight-intro { display: none; }
+  .chalk-wait { clip-path: none; }
+  .chalk-hand-wait { transform: none; opacity: 1; }
   .boil-b { opacity: 0; }
-  .sk { stroke-dashoffset: 0; }
   .lcd-marquee > span + span { display: none; }
   .poster [class^="po-"], .tv-progress { animation: none !important; }
   .walker[data-pose="watch"] .walker-hop { animation: none; }

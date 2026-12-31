@@ -65,8 +65,9 @@ export default async function HomePage() {
       <Hero3DBackground />
 
       {/* 1. Punchy Hero Section */}
-      {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here */}
-      <div className="relative z-10 !mt-0">
+      {/* !mt-0: space-y counts the absolutely positioned dust layer above as a sibling and would add 5rem here.
+          While the fight intro is playing the hero sits above the navbar, so it can cover the whole screen */}
+      <div className="relative z-10 has-[.fight-intro]:z-[60] !mt-0">
         <HeroSection />
       </div>
 
