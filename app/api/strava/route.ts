@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getWorkspaceSettings } from "@/lib/settings";
+import { RUN_ACTIVITY } from "@/lib/data/run";
 
 export const dynamic = "force-dynamic";
 
@@ -10,15 +11,7 @@ export async function GET() {
 
   // Retrieve current pinned activity from workspace settings as primary truth
   const settings = await getWorkspaceSettings();
-  const fallbackActivity = settings.pinnedStrava || {
-    title: "Morning 5K Tempo Reset",
-    sportType: "Run",
-    distance: "5.24 km",
-    pace: "5:12 /km",
-    duration: "27m 18s",
-    date: "Recent Outdoor Session",
-    stravaUrl: "https://strava.com",
-  };
+  const fallbackActivity = settings.pinnedStrava ?? RUN_ACTIVITY;
 
   if (!clientId || !clientSecret || !refreshToken) {
     return NextResponse.json({

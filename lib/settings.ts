@@ -52,15 +52,6 @@ let memorySettings: WorkspaceSettings = {
     adminPasscode: "admin123",
     devPasscode: "dev123",
   },
-  pinnedStrava: {
-    title: "Morning 5K Tempo Reset",
-    sportType: "Run",
-    distance: "5.24 km",
-    pace: "5:12 /km",
-    duration: "27m 18s",
-    date: "Recent Outdoor Session",
-    stravaUrl: "https://strava.com",
-  },
   lastUpdated: "2026-09-10",
 };
 
