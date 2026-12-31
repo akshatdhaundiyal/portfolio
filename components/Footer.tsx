@@ -83,7 +83,7 @@ export default function Footer() {
 
         {/* Bottom: Sitemap, Socials & Copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-600 dark:text-neutral-500">
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5 max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-2">
             <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
               Overview
             </Link>

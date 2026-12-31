@@ -5,8 +5,6 @@ const STROKES: { d: string; delay: number; color?: string }[] = [
   { d: "M 38,52 C 36,78 46,92 60,92 C 74,92 84,78 82,52", delay: 0 },
   { d: "M 37,60 C 31,60 31,70 37,70", delay: 1 },
   { d: "M 83,60 C 89,60 89,70 83,70", delay: 1 },
-  // Smile
-  { d: "M 53,76 Q 60,82 67,76", delay: 1.4 },
   // Neck, shoulders, collar, placket
   { d: "M 52,92 L 52,100", delay: 1.6 },
   { d: "M 68,92 L 68,100", delay: 1.6 },
@@ -24,8 +22,24 @@ const STROKES: { d: string; delay: number; color?: string }[] = [
 const HAIR =
   "M 37,54 C 31,44 34,35 44,31 C 46,25 54,24.5 58,28 C 60,22 70,21.6 73,26.6 C 78,23.4 86,28 84,34 C 90,38 88,46.8 83,54 C 80,48 74,45 66,43.9 C 60,47 52,44.6 46,45 C 42,48 39,51 37,54 Z";
 
+export type Mood = "smile" | "surprised" | "wink" | "grin";
+const MOUTHS: Record<Mood, string> = {
+  smile: "M 53,76 Q 60,82 67,76",
+  surprised: "M 56,79 A 4,4 0 1 0 64,79 A 4,4 0 1 0 56,79",
+  wink: "M 51,75 Q 60,85 69,75",
+  grin: "M 51,75 Q 60,85 69,75",
+};
+
+interface MascotProps {
+  className?: string;
+  mood?: Mood;
+  /** How far his eyes are turned, in drawing units. About 2.5 is as far as they go. */
+  look?: [x: number, y: number];
+  waving?: boolean;
+}
+
 // Head-and-shoulders mascot. Draws itself stroke by stroke, then blinks, bobs and waves on loop.
-export default function Mascot({ className = "" }: { className?: string }) {
+export default function Mascot({ className = "", mood = "smile", look = [0, 0], waving = true }: MascotProps) {
   return (
     <svg
       viewBox="-4 -6 128 140"
@@ -49,6 +63,9 @@ export default function Mascot({ className = "" }: { className?: string }) {
             style={{ "--d": `${s.delay}s` } as React.CSSProperties}
           />
         ))}
+        {/* One path for every mood, so changing it does not draw it from scratch again */}
+        <path d={MOUTHS[mood]} pathLength={1} className="mascot-draw" style={{ "--d": "1.4s" } as React.CSSProperties} />
+        {mood === "surprised" && <path d="M 45,53 q 5,-4 10,0 M 65,53 q 5,-4 10,0" strokeWidth="2" />}
 
         {/* Hair: swept-up outline, faint fill and chalk hatching */}
         <path d={HAIR} fill="currentColor" fillOpacity={0.2} stroke="none" className="mascot-hair" />
@@ -61,13 +78,14 @@ export default function Mascot({ className = "" }: { className?: string }) {
         />
 
         {/* Eyes: pop in, then blink every few seconds */}
-        <g fill="currentColor" stroke="none">
+        <g fill="currentColor" stroke="none" transform={`translate(${look[0]} ${look[1]})`}>
           <circle cx="50" cy="62" r="2.6" className="mascot-eye" style={{ "--d": "1.3s" } as React.CSSProperties} />
-          <circle cx="70" cy="62" r="2.6" className="mascot-eye" style={{ "--d": "1.3s" } as React.CSSProperties} />
+          <circle cx="70" cy="62" r="2.6" className="mascot-eye" style={{ "--d": "1.3s" } as React.CSSProperties} visibility={mood === "wink" ? "hidden" : undefined} />
         </g>
+        {mood === "wink" && <path d="M 66,62 q 4,-3 8,0" />}
 
         {/* Waving arm with rolled cuff and watch */}
-        <g className="mascot-wave">
+        <g className="mascot-wave" visibility={waving ? undefined : "hidden"}>
           <path d="M 98,112 C 104,106 107,100 109,92" pathLength={1} className="mascot-draw" style={{ "--d": "2.7s" } as React.CSSProperties} />
           <path d="M 104,97 L 113,94" pathLength={1} className="mascot-draw" style={{ "--d": "3s" } as React.CSSProperties} />
           {/* Open hand: small palm, four fanned fingers, thumb */}
