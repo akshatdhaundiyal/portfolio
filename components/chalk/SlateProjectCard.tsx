@@ -7,7 +7,7 @@ import type { ProjectItem } from "@/lib/data/projects";
 import ChalkCard from "@/components/chalk/ChalkCard";
 import ChalkMetricBadge from "@/components/chalk/ChalkMetricBadge";
 import ChalkButton from "@/components/chalk/ChalkButton";
-import MediaChronicleBlueprint from "@/components/chalk/diagrams/MediaChronicleBlueprint";
+import PhotoSearch from "@/components/work/media-chronicle/PhotoSearch";
 import BillsToy from "@/components/work/pricing/BillsToy";
 import ClaimsNlpBlueprint from "@/components/chalk/diagrams/ClaimsNlpBlueprint";
 import WakeToy from "@/components/work/nowsentinel/WakeToy";
@@ -16,6 +16,7 @@ import WakeToy from "@/components/work/nowsentinel/WakeToy";
 const TOYS: Record<string, React.ComponentType | undefined> = {
   "frequency-severity-pricing-model": BillsToy,
   nowsentinel: WakeToy,
+  "media-chronicle": PhotoSearch,
 };
 
 interface SlateProjectCardProps {
@@ -56,8 +57,6 @@ export default function SlateProjectCard({
     }
 
     switch (project.slug) {
-      case "media-chronicle":
-        return <MediaChronicleBlueprint />;
       case "claims-text-analytics-vertex-ai":
         return <ClaimsNlpBlueprint />;
       default:
