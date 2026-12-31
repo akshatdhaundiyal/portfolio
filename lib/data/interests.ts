@@ -1,6 +1,6 @@
 // What you watch, play and read, shown on the downtime TV and bookshelf of /about.
-// To add something, add an entry to SHOWS or BOOKS: that is all. Categories and shelves appear on their own.
-// Entries marked `sample: true` are placeholders to replace with your own favourites.
+// To add something, add an entry to ALL_SHOWS or ALL_BOOKS: that is all. Categories and shelves appear on their own.
+// Entries marked `sample: true` are placeholders and stay hidden. Write your own line and remove the mark to show one.
 
 export type StatusState = "watching" | "rewatching" | "playing" | "reading" | "queued";
 
@@ -47,6 +47,7 @@ export interface Book {
 export const CATEGORIES: { name: string; accent: string }[] = [
   { name: "Medical Mystery", accent: "#a855f7" },
   { name: "Anime", accent: "#f97316" },
+  { name: "Comedy", accent: "#eab308" },
   { name: "Movies", accent: "#06b6d4" },
   { name: "Games", accent: "#10b981" },
   { name: "YouTube", accent: "#ef4444" },
@@ -54,7 +55,7 @@ export const CATEGORIES: { name: string; accent: string }[] = [
 
 export const STATUS_TTL_DAYS = 60;
 
-export const SHOWS: Show[] = [
+const ALL_SHOWS: Show[] = [
   {
     title: "House M.D.",
     category: "Medical Mystery",
@@ -68,21 +69,23 @@ export const SHOWS: Show[] = [
   { title: "Cowboy Bebop", category: "Anime", note: "Yoko Kanno's jazz score and cool bounty hunter philosophy.", motif: "ship" },
   { title: "Fullmetal Alchemist: Brotherhood", category: "Anime", note: "Probably the most flawless magic system & story in all of anime.", motif: "circle", featured: true },
   { title: "Hunter x Hunter", category: "Anime", note: "Complex strategic battles and the psychological depth of Chimera Ant.", motif: "cards" },
+  { title: "Rick and Morty", category: "Comedy", note: "A reckless genius, his nervous grandson, and infinite dimensions to wreck.", motif: "planet", featured: true },
+  { title: "Silicon Valley", category: "Comedy", note: "A shy coder's compression startup against big tech, its investors and itself." },
+  { title: "The Big Short", category: "Movies", note: "A few outsiders read the data, see the 2008 crash coming, and bet on it.", motif: "film", featured: true },
   { title: "Interstellar", category: "Movies", note: "Sample: replace with a favourite movie.", motif: "planet", sample: true },
   { title: "Inception", category: "Movies", note: "Sample: replace with a favourite movie.", motif: "film", sample: true },
   { title: "Hades", category: "Games", note: "Sample: replace with a favourite game.", motif: "controller", platform: "steam", sample: true },
   { title: "Stardew Valley", category: "Games", note: "Sample: replace with a favourite game.", motif: "controller", platform: "steam", sample: true },
-  { title: "Veritasium", category: "YouTube", note: "Sample: replace with a favourite channel.", motif: "play", sample: true },
+  { title: "Veritasium", category: "YouTube", note: "Science and engineering questions, answered by going and testing them.", motif: "play" },
   { title: "Kurzgesagt", category: "YouTube", note: "Sample: replace with a favourite channel.", motif: "play", sample: true },
 ];
 
-export const BOOKS: Book[] = [
+const ALL_BOOKS: Book[] = [
   {
     title: "The Three-Body Problem",
     author: "Cixin Liu",
     shelf: "Sci-Fi",
     blurb: "Interstellar dread, cosmic sociology, and what happens when humanity sends a message into the dark forest of space.",
-    note: "Sample note: write your own take here. What stuck with you, and who should read it?",
     rating: 5,
     status: { state: "reading", asOf: "2026-12-31" },
   },
@@ -96,18 +99,24 @@ export const BOOKS: Book[] = [
   {
     title: "Tribulations of Myriad Realms",
     author: "Eagle Eats The Chick",
-    shelf: "Web Novels",
+    shelf: "Manga & Web Novels",
     blurb: "Binge-worthy translated Chinese web novel: scheming scholars, multi-realm battlefields, and endless progression.",
     rating: 5,
   },
   { title: "Dune", author: "Frank Herbert", shelf: "Sci-Fi", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
   { title: "Neuromancer", author: "William Gibson", shelf: "Sci-Fi", blurb: "Sample: replace with a favourite book.", rating: 4, sample: true },
   { title: "Project Hail Mary", author: "Andy Weir", shelf: "Sci-Fi", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
-  { title: "The Da Vinci Code", author: "Dan Brown", shelf: "Thrillers", blurb: "Sample: replace with a favourite book.", rating: 4, sample: true },
+  { title: "The Da Vinci Code", author: "Dan Brown", shelf: "Thrillers", blurb: "A murder in the Louvre, clues hidden in Leonardo's work, and a chase across Europe to solve them." },
+  { title: "Nano", author: "Robin Cook", shelf: "Thrillers", blurb: "A medical student joins a nanotech company in Colorado, and starts asking what it is hiding." },
+  { title: "One Piece", author: "Eiichiro Oda", shelf: "Manga & Web Novels", blurb: "Luffy and his crew sail after a legendary treasure, so he can become King of the Pirates." },
+  { title: "Bleach", author: "Tite Kubo", shelf: "Manga & Web Novels", blurb: "A teenager who can see ghosts gains the powers of a Soul Reaper, and the job that comes with them." },
   { title: "Gone Girl", author: "Gillian Flynn", shelf: "Thrillers", blurb: "Sample: replace with a favourite book.", rating: 4, sample: true },
-  { title: "Reverend Insanity", author: "Gu Zhen Ren", shelf: "Web Novels", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
-  { title: "Lord of the Mysteries", author: "Cuttlefish That Loves Diving", shelf: "Web Novels", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
+  { title: "Reverend Insanity", author: "Gu Zhen Ren", shelf: "Manga & Web Novels", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
+  { title: "Lord of the Mysteries", author: "Cuttlefish That Loves Diving", shelf: "Manga & Web Novels", blurb: "Sample: replace with a favourite book.", rating: 5, sample: true },
 ];
+
+export const SHOWS = ALL_SHOWS.filter((show) => !show.sample);
+export const BOOKS = ALL_BOOKS.filter((book) => !book.sample);
 
 const DEFAULT_ACCENT = "#6366f1";
 
