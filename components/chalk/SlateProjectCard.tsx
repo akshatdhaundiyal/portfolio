@@ -8,7 +8,7 @@ import ChalkCard from "@/components/chalk/ChalkCard";
 import ChalkMetricBadge from "@/components/chalk/ChalkMetricBadge";
 import ChalkButton from "@/components/chalk/ChalkButton";
 import MediaChronicleBlueprint from "@/components/chalk/diagrams/MediaChronicleBlueprint";
-import ActuarialGlmBlueprint from "@/components/chalk/diagrams/ActuarialGlmBlueprint";
+import BillsToy from "@/components/work/pricing/BillsToy";
 import ClaimsNlpBlueprint from "@/components/chalk/diagrams/ClaimsNlpBlueprint";
 import NowSentinelBlueprint from "@/components/chalk/diagrams/NowSentinelBlueprint";
 
@@ -27,6 +27,8 @@ export default function SlateProjectCard({
   variant = "full",
 }: SlateProjectCardProps) {
   const compact = variant === "compact";
+  // Something to play with takes the diagram's place, and shows on the compact card too
+  const toy = project.slug === "frequency-severity-pricing-model" ? <BillsToy /> : null;
   const [activeTab, setActiveTab] = useState<"blueprint" | "impact">("blueprint");
 
   // Determine the primary deep-dive destination
@@ -43,15 +45,13 @@ export default function SlateProjectCard({
       : undefined);
 
   const renderBlueprint = () => {
-    if (blueprintSlot) {
-      return blueprintSlot;
+    if (blueprintSlot || toy) {
+      return blueprintSlot || toy;
     }
 
     switch (project.slug) {
       case "media-chronicle":
         return <MediaChronicleBlueprint />;
-      case "frequency-severity-pricing-model":
-        return <ActuarialGlmBlueprint />;
       case "claims-text-analytics-vertex-ai":
         return <ClaimsNlpBlueprint />;
       case "nowsentinel":
@@ -130,7 +130,7 @@ export default function SlateProjectCard({
             }`}
           >
             <Activity className="w-3.5 h-3.5 text-amber-500 dark:text-amber-300" />
-            <span>System Blueprint</span>
+            <span>{toy ? "Try It" : "System Blueprint"}</span>
           </button>
 
           <button
@@ -150,7 +150,7 @@ export default function SlateProjectCard({
 
         {/* Tab Content */}
         {compact ? (
-          <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed font-sans">{project.summary}</p>
+          toy ?? <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed font-sans">{project.summary}</p>
         ) : activeTab === "blueprint" ? (
           <div className="transition-all duration-300">
             {renderBlueprint()}
