@@ -1,6 +1,6 @@
 import React from "react";
 import SceneFrame from "@/components/about/SceneFrame";
-import type { RunRoute } from "@/lib/data/runSample";
+import type { RunRoute } from "@/lib/data/run";
 
 const css = (v: Record<string, string | number>) => v as React.CSSProperties;
 
@@ -25,15 +25,17 @@ function layout(route: RunRoute, box: Box) {
     d += ` C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
   }
 
-  // Kilometre markers at the right fraction of the way along the polyline
+  // Kilometre markers at the right fraction of the way along the polyline: every one, or every fifth on a long run
   const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
   const total = lens.reduce((a, b) => a + b, 0);
-  const kms = Array.from({ length: Math.floor(route.distanceKm) }, (_, k) => {
-    let target = (((k + 1) / route.distanceKm) * total);
+  const every = route.distanceKm > 10 ? 5 : 1;
+  const kms = Array.from({ length: Math.floor(route.distanceKm / every) }, (_, k) => {
+    const km = (k + 1) * every;
+    let target = (km / route.distanceKm) * total;
     let i = 0;
     while (i < lens.length - 1 && target > lens[i]) target -= lens[i++];
     const f = lens[i] ? target / lens[i] : 0;
-    return { km: k + 1, x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f };
+    return { km, x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f };
   });
 
   return { pts, d, kms, start: pts[0], finish: pts[pts.length - 1] };
@@ -63,8 +65,8 @@ export default function RunScene({ route }: { route: RunRoute }) {
       <path data-route className="sc-route" d={map.d} pathLength={1} stroke="#f97316" strokeWidth={3.4} />
 
       {/* Kilometre markers */}
-      {map.kms.map((k) => (
-        <g key={k.km} className="sc-km" style={css({ "--i": k.km })}>
+      {map.kms.map((k, i) => (
+        <g key={k.km} className="sc-km" style={css({ "--i": i + 1 })}>
           <circle cx={k.x} cy={k.y} r="9" fill="#1a1d28" stroke="#f97316" strokeWidth="2" className="fill-[#fcfbf9] dark:fill-[#1a1d28]" />
           <text x={k.x} y={k.y + 3.6} textAnchor="middle" fontSize="10" fill="currentColor" stroke="none" className="font-chalk">
             {k.km}
@@ -94,7 +96,7 @@ export default function RunScene({ route }: { route: RunRoute }) {
         elevation · +{route.elevationGain} m
       </text>
       <text x="416" y="200" textAnchor="end" fontSize="10" fill="currentColor" fillOpacity={0.7} stroke="none" className="font-handwritten">
-        {prof.lo}–{prof.hi} m
+        {Math.round(prof.lo)}–{Math.round(prof.hi)} m
       </text>
     </SceneFrame>
   );

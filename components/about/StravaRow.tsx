@@ -3,7 +3,7 @@ import HandDrawnOvalSvg from "@/components/nav/HandDrawnOvalSvg";
 import Doodle from "@/components/about/Doodle";
 import RunScene, { RouteSketch } from "@/components/about/RunScene";
 import type { PinnedStravaActivity } from "@/lib/settings";
-import type { RunRoute } from "@/lib/data/runSample";
+import type { RunRoute } from "@/lib/data/run";
 
 const pace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -20,8 +20,9 @@ const STATS = (a: PinnedStravaActivity, r: RunRoute) => [
  * on the right here. Phones get the card alone, with a small static sketch of the route.
  */
 export default function StravaRow({ activity, route }: { activity: PinnedStravaActivity; route: RunRoute }) {
-  const fastest = Math.min(...route.splits.map((s) => s.seconds));
-  const slowest = Math.max(...route.splits.map((s) => s.seconds));
+  const fastest = Math.min(...route.splits);
+  const slowest = Math.max(...route.splits);
+  const long = route.splits.length > 10;
 
   return (
     <>
@@ -48,15 +49,17 @@ export default function StravaRow({ activity, route }: { activity: PinnedStravaA
               (running so I can eat more without guilt)
             </span>
           </div>
-          <a
-            href={activity.stravaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative px-3.5 py-1 font-chalk text-sm font-bold text-orange-600 transition-transform hover:scale-105 dark:text-orange-400"
-          >
-            <span>Strava ↗</span>
-            <HandDrawnOvalSvg variant="word" />
-          </a>
+          {activity.stravaUrl && (
+            <a
+              href={activity.stravaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative px-3.5 py-1 font-chalk text-sm font-bold text-orange-600 transition-transform hover:scale-105 dark:text-orange-400"
+            >
+              <span>Strava ↗</span>
+              <HandDrawnOvalSvg variant="word" />
+            </a>
+          )}
         </div>
 
         {/* Which run this is, and (phones only) a small sketch of its route */}
@@ -75,20 +78,18 @@ export default function StravaRow({ activity, route }: { activity: PinnedStravaA
           ))}
         </div>
 
-        {/* Pace per kilometre: the fastest km is the tallest bar */}
+        {/* Pace per kilometre: the fastest km is the tallest bar. A long run only names its fastest, and every fifth km */}
         <div>
           <span className="block font-handwritten text-xs font-bold text-neutral-500 dark:text-neutral-400">PACE PER KM</span>
-          <div className="mt-1 flex items-end gap-2">
-            {route.splits.map((s) => {
-              const tall = 30 + (70 * (slowest - s.seconds)) / (slowest - fastest || 1);
+          <div className={`mt-1 flex items-end ${long ? "gap-[3px]" : "gap-2"}`}>
+            {route.splits.map((seconds, i) => {
+              const tall = 30 + (70 * (slowest - seconds)) / (slowest - fastest || 1);
+              const best = seconds === fastest;
               return (
-                <div key={s.km} className="flex flex-1 flex-col items-center gap-1">
-                  <div
-                    className={`w-full rounded-t-md ${s.seconds === fastest ? "bg-emerald-500" : "bg-orange-500/70"}`}
-                    style={{ height: `${tall * 0.6}px` }}
-                  />
-                  <span className="font-chalk text-xs font-bold text-neutral-800 dark:text-[#ece5d8]">{pace(s.seconds)}</span>
-                  <span className="font-handwritten text-[10px] text-neutral-500">km {s.km}</span>
+                <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                  <span className="h-4 whitespace-nowrap font-chalk text-xs font-bold text-neutral-800 dark:text-[#ece5d8]">{(!long || best) && pace(seconds)}</span>
+                  <div className={`w-full rounded-t-md ${best ? "bg-emerald-500" : "bg-orange-500/70"}`} style={{ height: `${tall * 0.6}px` }} />
+                  <span className="h-4 whitespace-nowrap font-handwritten text-[10px] text-neutral-500">{long ? (i + 1) % 5 === 0 && i + 1 : `km ${i + 1}`}</span>
                 </div>
               );
             })}

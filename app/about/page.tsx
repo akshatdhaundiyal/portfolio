@@ -7,7 +7,7 @@ import Mascot from "@/components/about/Mascot";
 import PersonalTrajectory from "@/components/about/PersonalTrajectory";
 import MusicRow from "@/components/about/MusicRow";
 import StravaRow from "@/components/about/StravaRow";
-import { SAMPLE_RUN_ACTIVITY, SAMPLE_RUN_ROUTE } from "@/lib/data/runSample";
+import { RUN_ACTIVITY, RUN_ROUTE } from "@/lib/data/run";
 import DowntimeRoom from "@/components/about/downtime/DowntimeRoom";
 import { getWorkspaceSettings } from "@/lib/settings";
 import WalkerStage from "@/components/about/walker/WalkerStage";
@@ -112,7 +112,7 @@ export default async function AboutPage() {
             route scene on the left with its card on the right */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-x-24 lg:gap-y-10">
           <MusicRow />
-          <StravaRow activity={settings.pinnedStrava ?? SAMPLE_RUN_ACTIVITY} route={SAMPLE_RUN_ROUTE} />
+          <StravaRow activity={settings.pinnedStrava ?? RUN_ACTIVITY} route={RUN_ROUTE} />
         </div>
       </section>
 
