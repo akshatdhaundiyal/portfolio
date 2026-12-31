@@ -61,7 +61,7 @@ export const SHOWS: Show[] = [
     note: "“Everybody lies. The only variable is about what.” Differential diagnosis as an engineering masterclass. (It's never lupus!)",
     motif: "pulse",
     featured: true,
-    status: { state: "rewatching", asOf: "2026-11-01" },
+    status: { state: "rewatching", asOf: "2026-12-31" },
   },
   { title: "Bleach", category: "Anime", note: "Soul Society arc, iconic drip, and legendary soundtracks.", motif: "sword", featured: true },
   { title: "Dragon Ball Z", category: "Anime", note: "Pure childhood grit, Saiyan screams, and unmatched nostalgia.", motif: "orb" },
@@ -84,7 +84,7 @@ export const BOOKS: Book[] = [
     blurb: "Interstellar dread, cosmic sociology, and what happens when humanity sends a message into the dark forest of space.",
     note: "Sample note: write your own take here. What stuck with you, and who should read it?",
     rating: 5,
-    status: { state: "reading", asOf: "2026-11-01" },
+    status: { state: "reading", asOf: "2026-12-31" },
   },
   {
     title: "Deception Point",
