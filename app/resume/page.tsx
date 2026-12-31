@@ -1,269 +1,80 @@
 import React from "react";
 import Link from "next/link";
-import {
-  FileText,
-  Mail,
-  Linkedin,
-  Github,
-  MapPin,
-  GraduationCap,
-  Briefcase,
-  Cpu,
-  Layers,
-  ArrowRight,
-  Sparkles,
-  Award,
-  ExternalLink,
-  BookOpen,
-} from "lucide-react";
-import PrintResumeButton from "@/components/resume/PrintResumeButton";
+import ChalkAnnotation from "@/components/chalk/ChalkAnnotation";
+import { WalkerMascot } from "@/components/about/Mascot";
 import { getAllExperiences } from "@/lib/experience";
 import { getWorkspaceSettings } from "@/lib/settings";
+import "@/components/about/about-motion.css"; // the stickman's poses
 
 export const metadata = {
-  title: "Executive Resume | Akshat Dhaundiyal",
-  description:
-    "Curriculum Vitae of Akshat Dhaundiyal: Lead Data Scientist, MBA Candidate, Applied ML Engineer, and AI Product Strategist.",
+  title: "Experience | Akshat Dhaundiyal",
+  description: "Where Akshat Dhaundiyal has worked and studied, in short. Ask for the full resume by email.",
 };
 
-export default async function ResumePage() {
-  const experiences = await getAllExperiences();
-  const settings = await getWorkspaceSettings();
+export const revalidate = 60;
+
+const STUDIES = [
+  { id: "mu", company: "Masters' Union", role: "PGP in Technology & Business Management", period: "2026 — Present", description: "On a merit scholarship. Won Startup Weekend." },
+  { id: "mit", company: "MIT Manipal", role: "B.Tech in Electronics & Communication", period: "2015 — 2019", description: "With a minor in digital signal processing." },
+];
+
+type Stop = { id: string; company: string; role: string; period: string; description?: string | null };
+
+function Stops({ title, stops }: { title: string; stops: Stop[] }) {
+  return (
+    <section>
+      <h2 className="text-2xl font-bold text-[#f59e0b]">{title}</h2>
+      <ol className="mt-4 space-y-7 border-l-2 border-dashed border-[#f4ede2]/30 pl-6">
+        {stops.map((stop) => (
+          <li key={stop.id} className="relative">
+            <span aria-hidden="true" className="absolute -left-[31px] top-2.5 h-3 w-3 rounded-full bg-[#f4ede2]" />
+            <h3 className="text-2xl font-bold leading-tight sm:text-3xl">{stop.company}</h3>
+            <p className="mt-0.5 text-lg text-[#ff8a70]">
+              {stop.role}, <span className="whitespace-nowrap">{stop.period}</span>
+            </p>
+            {stop.description && <p className="mt-1 max-w-xl font-sans text-base text-[#f4ede2]/80">{stop.description}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Where he has worked, in short. The full resume is sent on request, so there is no second copy here to go stale. */
+export default async function ExperiencePage() {
+  const [jobs, settings] = await Promise.all([getAllExperiences(), getWorkspaceSettings()]);
+  const ask = `mailto:${settings.contactEmail}?subject=${encodeURIComponent("Could I see your resume?")}&body=${encodeURIComponent("Hi Akshat,\n\nCould you send me your resume? It's for: ")}`;
 
   return (
-    <div className="resume-plain max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12 space-y-10 print:py-0 print:px-0 print:max-w-none text-neutral-900 dark:text-[#ece5d8]">
-      
-      {/* Top Action Toolbar (Hidden in Print) */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-6 print:hidden">
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono text-xs">
-            <FileText className="w-3.5 h-3.5" />
-            <span>OFFICIAL CURRICULUM VITAE // 2026</span>
-          </div>
-        </div>
+    <div className="mx-auto max-w-3xl px-4 pb-4 pt-6 font-chalk sm:px-6 sm:pt-12">
+      <h1 className="text-4xl font-bold text-neutral-900 dark:text-white sm:text-6xl">Where I&apos;ve worked.</h1>
+      <p className="mt-2 font-sans text-neutral-600 dark:text-neutral-300">
+        The short version. <Link href="/about" className="underline decoration-[#d94e34] underline-offset-4">The long one has a truck in it</Link>.
+      </p>
 
-        <PrintResumeButton />
+      <div className="mt-8 space-y-10 rounded-2xl border-[6px] border-[#8d6e53] bg-[#1a2220] px-6 py-8 text-[#f4ede2] sm:px-10">
+        <Stops title="Work" stops={jobs} />
+        <Stops title="School" stops={STUDIES} />
       </div>
 
-      {/* Main Resume Sheet Container */}
-      <article className="bg-white dark:bg-[#16171b] print:bg-transparent print:border-none border border-black/10 dark:border-white/10 rounded-2xl sm:rounded-3xl p-8 sm:p-12 shadow-xl print:shadow-none space-y-10 transition-colors">
-        
-        {/* Header Section */}
-        <header className="border-b border-black/10 dark:border-white/10 pb-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-neutral-900 dark:text-white">
-                {settings.displayName || "Akshat Dhaundiyal"}
-              </h1>
-              <p className="text-base sm:text-lg font-mono text-[#d94e34] dark:text-[#f87171] mt-1 font-medium">
-                {settings.headline || "AI Product Management (Technical / AI PM) · Senior Applied ML Engineering"}
-              </p>
-            </div>
-
-            <div className="font-mono text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5 sm:text-right">
-              <MapPin className="w-3.5 h-3.5 text-neutral-400" />
-              <span>{settings.locationPill || "India · Open to Global / Relocation"}</span>
-            </div>
-          </div>
-
-          {/* Contact Metadata Bar */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-neutral-600 dark:text-neutral-400 pt-2">
-            <a
-              href={`mailto:${settings.contactEmail || "akshatdhaundiyal@gmail.com"}`}
-              className="flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#d94e34]" />
-              <span>{settings.contactEmail || "akshatdhaundiyal@gmail.com"}</span>
+      <section className="mt-12 flex items-end justify-center gap-5">
+        <span aria-hidden="true" className="walker shrink-0" data-pose="point">
+          <WalkerMascot className="h-24 w-[3.75rem]" />
+        </span>
+        <div>
+          <h2 className="text-3xl font-bold text-neutral-900 dark:text-[#f4ede2] sm:text-4xl">Want the full resume?</h2>
+          <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 text-xl">
+            <a href={ask} className="px-3 py-1 font-bold text-[#d94e34] dark:text-[#ff7860]">
+              <ChalkAnnotation type="circle" color="#d94e34" trigger="inView" strokeWidth={2.4} padding={8}>
+                <span>Ask me for it</span>
+              </ChalkAnnotation>
             </a>
-            <a
-              href={settings.linkedinUrl || "https://linkedin.com/in/akshatdhaundiyal"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-              <span>LinkedIn</span>
+            <a href={settings.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-neutral-700 underline decoration-dashed underline-offset-4 dark:text-neutral-300">
+              or see my LinkedIn
             </a>
-            <a
-              href={`https://github.com/${settings.githubUsername || "akshatdhaundiyal"}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          {/* Executive Summary */}
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 pt-2 font-sans">
-            {settings.bio || "Data Scientist pursuing an MBA, blending Digital Signal Processing (DSP) mathematical rigor with commercial unit economics. Battle-tested delivering +$12M in premium adjustments with compound actuarial GLMs at EXL Service and building edge AI systems. Positioned for high-leverage roles leading Technical AI Product Management and Applied ML Engineering."}
           </p>
-
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 gap-3 pt-3">
-            <div className="p-3 rounded-xl bg-neutral-50 dark:bg-[#1f2026] border border-black/5 dark:border-white/5">
-              <div className="font-mono text-lg font-bold text-[#d94e34] dark:text-[#f87171]">+$12M</div>
-              <div className="text-[11px] font-mono text-neutral-500 uppercase">Annual GLM Recovery</div>
-            </div>
-            <div className="p-3 rounded-xl bg-neutral-50 dark:bg-[#1f2026] border border-black/5 dark:border-white/5">
-              <div className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400">&lt;100ms</div>
-              <div className="text-[11px] font-mono text-neutral-500 uppercase">On-Device Edge YOLO</div>
-            </div>
-          </div>
-        </header>
-
-        {/* Professional Experience Section */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 border-b border-black/10 dark:border-white/10 pb-2">
-            <Briefcase className="w-4 h-4" />
-            <span>Professional Experience & Systems Delivered</span>
-          </div>
-
-          <div className="space-y-8">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="space-y-2.5">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                  <div>
-                    <h3 className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white">
-                      {exp.role}
-                    </h3>
-                    <div className="font-mono text-xs text-[#d94e34] font-medium">
-                      {exp.company}
-                    </div>
-                  </div>
-                  <div className="font-mono text-xs text-neutral-500">{exp.period}</div>
-                </div>
-
-                <ul className="list-disc list-outside pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-sans">
-                  {exp.highlights.map((highlight, idx) => (
-                    <li key={idx}>
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Education & Credentials Section */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 border-b border-black/10 dark:border-white/10 pb-2">
-            <GraduationCap className="w-4 h-4" />
-            <span>Education & Strategic Credentials</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-[#1a1b20] border border-black/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-neutral-500">
-                <span>MBA CANDIDATE</span>
-                <span>2026 — Present</span>
-              </div>
-              <h4 className="text-base font-semibold text-neutral-900 dark:text-white">
-                Master of Business Administration (MBA)
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-                Concentration in Technology Product Strategy, Commercial Unit Economics, Go-To-Market Execution, and Financial Modeling.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-[#1a1b20] border border-black/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center justify-between font-mono text-xs text-neutral-500">
-                <span>UNDERGRADUATE</span>
-                <span>2019 — 2023</span>
-              </div>
-              <h4 className="text-base font-semibold text-neutral-900 dark:text-white">
-                B.Tech in Electronics & Communication
-              </h4>
-              <div className="text-xs font-mono text-cyan-600 dark:text-cyan-400">
-                Manipal Institute of Technology (MIT) · Minor in DSP
-              </div>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-                Rigorous grounding in Digital Signal Processing (DSP), Stochastic Processes, Linear Algebra, and Statistical Inference.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Technical & Strategic Toolchain */}
-        <section className="space-y-6">
-          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 border-b border-black/10 dark:border-white/10 pb-2">
-            <Cpu className="w-4 h-4" />
-            <span>Technical & Strategic Toolchain</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 font-sans text-xs">
-            <div className="space-y-2">
-              <div className="font-mono font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider text-[11px]">
-                Machine Learning & Vision
-              </div>
-              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                PyTorch, YOLO, Google Vertex AI, Hugging Face Transformers, Actuarial GLMs (Poisson / Gamma), Scikit-Learn, XGBoost, SpaCy.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="font-mono font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider text-[11px]">
-                Full-Stack Systems
-              </div>
-              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Next.js 15 (App Router), React 19, TypeScript, FastAPI (Python), WebSockets, PostgreSQL, Prisma ORM, Docker, Cloud Run.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="font-mono font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider text-[11px]">
-                Product & Commercial
-              </div>
-              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                AI Product Discovery, Unit Economics & Cost Calibrations, PRD Authoring, Regulated Underwriting Governance, GTM Strategy.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Technical Writing & Publications */}
-        <section className="space-y-4 pt-2">
-          <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-2">
-            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-              <BookOpen className="w-4 h-4" />
-              <span>Published System Papers</span>
-            </div>
-            <Link
-              href="/blog"
-              className="font-mono text-xs text-[#d94e34] hover:underline flex items-center gap-1 print:hidden"
-            >
-              <span>Read Papers</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-
-          <div className="space-y-2 text-xs text-neutral-700 dark:text-neutral-300 font-sans">
-            <p>
-              • <strong>Actuarial GLM Compound Modeling:</strong> Recovering +$12M in Non-Standard Property Casualty Books via Poisson-Gamma Optimization.
-            </p>
-            <p>
-              • <strong>Private On-Device Photo Search:</strong> Faces and Plain-Word Search That Never Leave the PC.
-            </p>
-            <p>
-              • <strong>The Unit Economics of Production AI:</strong> Overcoming Inference Margin Erosion in Enterprise LLM Deployments.
-            </p>
-          </div>
-        </section>
-
-      </article>
-
-      {/* Footer Navigation Back to Overview */}
-      <div className="flex items-center justify-between text-xs font-mono text-neutral-500 pt-4 print:hidden">
-        <Link href="/" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-          ← Return to Overview
-        </Link>
-        <Link href="/work" className="hover:text-neutral-900 dark:hover:text-white transition-colors">
-          Explore Case Studies →
-        </Link>
-      </div>
-
+        </div>
+      </section>
     </div>
   );
 }

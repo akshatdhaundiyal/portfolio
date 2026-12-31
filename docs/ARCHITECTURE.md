@@ -27,7 +27,7 @@ The application is structured into modular domains:
 ├── app/
 │   ├── page.tsx               # Flagship Editorial Showcase (ISR with 60s cache)
 │   ├── work/page.tsx          # Dedicated Case Studies & Builder Arsenal
-│   ├── resume/page.tsx        # Printable Executive CV (Clean @media print export)
+│   ├── resume/page.tsx        # Short work history; the full resume is sent on request
 │   ├── blog/                  # Technical Papers catalog & dynamic reader ([slug])
 │   ├── about/page.tsx         # Strategic Trajectory & 3-Stage Evolution
 │   ├── admin/                 # Super Admin Studio Workbench & CMS
@@ -43,7 +43,6 @@ The application is structured into modular domains:
 │   │   └── KineticMetricStrip.tsx # Live metrics counter and telemetry
 │   ├── artifacts/             # Physical Polymorphic Artifact Skins (boarding pass, crt)
 │   ├── background/            # Subtle neural wireframe terrain canvas & atmospheric dust
-│   ├── resume/                # Printable CV layout & PrintResumeButton
 │   ├── blog/                  # BlogCard and dynamic markdown renderer
 │   └── admin/                 # Studio navigation, forms, and editors
 ├── lib/                       # Prisma client, auth session, domain data services with offline fallbacks
@@ -62,8 +61,8 @@ The application is structured into modular domains:
 ### 1. Interactive 3-Pillar Architectural Blueprints
 The hero section hosts an interactive system schematic that lets recruiters and technical leaders inspect 3 core engineering domains:
 - **01 Vision & Edge**: Local YOLOv8 inference pipeline with sub-100ms on-device biometrics and zero-cloud egress.
-- **02 Enterprise ML**: Two-stage compound GLM pricing architecture (Poisson frequency × Gamma severity) unlocking +$12M in annual premium adjustments.
-- **03 Cloud Inference**: Google Vertex AI NLP pipeline extracting unstructured injury severity with <85ms SLA.
+- **02 Enterprise ML**: Two-stage compound GLM pricing architecture (Poisson frequency × Gamma severity) projecting $12M in premium uplift.
+- **03 Cloud Inference**: Google Vertex AI NLP pipeline extracting unstructured injury severity.
 
 ### 2. Physical Polymorphic Artifact Skins
 Case studies are rendered as physical, tangible real-world artifacts (flight boarding passes, vintage CRT terminals, train dispatch tickets, and graphite slate boards) rather than generic web cards, communicating craft and attention to detail.
@@ -84,7 +83,6 @@ Case studies are rendered as physical, tangible real-world artifacts (flight boa
 The platform adheres to [SHOWCASE_DESIGN.md](file:///d:/lab/projects/portfolio/docs/design/SHOWCASE_DESIGN.md):
 - Creative chalkboard textures, Rough.js hand-drawn annotations, tactile physical artifact skins, and editorial serif typography.
 - Monospace metadata labels and authentic ink-stamp seals (`.traditional-seal`).
-- Print-optimized CSS (`@media print`) on `/resume` for single-click clean PDF generation.
 
 ---
 

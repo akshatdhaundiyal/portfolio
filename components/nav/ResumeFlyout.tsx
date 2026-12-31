@@ -36,11 +36,6 @@ export default function ResumeFlyout() {
           {/* Small Star / Seal ✦ */}
           <circle cx="19" cy="22" r="2.5" fill="#d94e34" />
         </svg>
-
-        {/* Tactile Mini Pill: "PDF" */}
-        <span className="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#d94e34] text-white font-bold ml-0.5 shadow-sm">
-          PDF
-        </span>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Patrick_Hand, Shantell_Sans } from "next/font/google";
+import { JetBrains_Mono, Patrick_Hand, Shantell_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
@@ -9,19 +9,18 @@ import ChalkGritFilter from "@/components/chalk/ChalkGritFilter";
 // Two voices: Patrick Hand for headings, Shantell Sans for reading. globals.css maps the roles to them.
 const patrickHand = Patrick_Hand({ subsets: ["latin"], variable: "--font-chalk", weight: "400" });
 const shantellSans = Shantell_Sans({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-play" });
-// Inter is only for the printable resume, JetBrains Mono only for real code
-const inter = Inter({ subsets: ["latin"], variable: "--font-plain" });
+// JetBrains Mono is only for real code
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
 
 export const metadata: Metadata = {
-  title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
+  title: "Akshat Dhaundiyal | Data scientist moving into AI product",
   description:
-    "Executive portfolio of Akshat Dhaundiyal: Data Scientist & MBA candidate bridging commercial strategy, unit economics, and deep machine learning architectures.",
+    "I turn messy data into decisions people believe. Play with the things I have built, read about them, or say hi.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://akshatdhaundiyal.com"),
   openGraph: {
-    title: "Akshat Dhaundiyal | AI Product Strategy & Applied ML Systems",
+    title: "Akshat Dhaundiyal | Data scientist moving into AI product",
     description:
-      "Bridging data science rigor with product strategy: Actuarial GLMs (+$12M impact), and local-first AI systems.",
+      "I turn messy data into decisions people believe. Play with the things I have built, read about them, or say hi.",
     type: "website",
   },
 };
@@ -35,7 +34,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${patrickHand.variable} ${shantellSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${patrickHand.variable} ${shantellSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script
@@ -64,7 +63,7 @@ export default function RootLayout({
             {/* Ambient Desk Pattern Background */}
             <div className="fixed inset-0 bg-desk-pattern opacity-70 pointer-events-none z-0" />
 
-            {/* Hand-Drawn Craft Navigation & Ticket Footer */}
+            {/* Hand-drawn navigation and footer */}
             <div className="relative z-10 flex flex-col min-h-screen">
               <Navbar />
               <main className="flex-1">{children}</main>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ChalkAnnotation from "@/components/chalk/ChalkAnnotation";
@@ -135,12 +136,12 @@ export default function HeroSection() {
       {/* The plain version, for anyone who just wants the facts */}
       <div className="mx-auto mt-10 max-w-2xl space-y-5 text-center">
         <p className="font-sans text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-base">
-          Data scientist and MBA candidate. I turn ML into things people trust:{" "}
-          <strong className="font-mono font-bold text-emerald-600 dark:text-emerald-400">+$12M</strong> recovered in insurance audits, and two products in the works.
+          Data scientist, moving into AI product management. I turn ML into things people trust:{" "}
+          <strong className="font-mono font-bold text-emerald-600 dark:text-emerald-400">$12M</strong> in extra premium projected from insurance audits, and two products in the works.
         </p>
         <div className="flex select-none flex-col items-center gap-1.5 font-mono text-xs text-neutral-500 dark:text-neutral-400">
           <span className="font-handwritten text-base text-[#d94e34]">scroll for the good stuff</span>
-          <span className="animate-bounce text-[#d94e34]">↓</span>
+          <ArrowDown aria-hidden="true" className="h-4 w-4 animate-bounce text-[#d94e34]" />
         </div>
       </div>
       {/* After the board, which it measures as soon as it mounts */}

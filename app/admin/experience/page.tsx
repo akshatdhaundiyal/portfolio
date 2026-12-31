@@ -176,7 +176,7 @@ export default function ExperienceAdminPage() {
                 </h1>
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-1">
-                Manage career milestones, roles, and bullet points. Powers both /resume and the 3D pinboard.
+                Where you've worked. /resume shows the company, role, dates and description; the bullets don't show there, but anyone can read them at /api/experience.
               </p>
             </div>
 

@@ -48,8 +48,8 @@ const RISKS = [
 ];
 
 const ROAD = [
-  { title: "Built", mark: "✓", line: "border-solid border-emerald-600 dark:border-emerald-300", items: ["Agent, queue and dashboards", "Pause and resume across restarts, event intake", "14 sample incidents"] },
-  { title: "Next", mark: "○", line: "border-dashed border-amber-600 dark:border-amber-300", items: ["Investigation agent", "MCP server for the workflow", "State saved in a real database"] },
+  { title: "Built", mark: "✓", line: "border-solid border-emerald-600 dark:border-emerald-300", items: ["Agent, queue and dashboards", "Pause and resume across restarts, event intake", "14 sample incidents", "MCP server and approval steps, on sample data"] },
+  { title: "Next", mark: "○", line: "border-dashed border-amber-600 dark:border-amber-300", items: ["Investigation agent", "State saved in a real database"] },
   { title: "Later", mark: "○", line: "border-dotted border-sky-600 dark:border-sky-300", items: ["Plug into ServiceNow-style tools", "Several specialist agents", "Nightly quality checks"] },
 ];
 

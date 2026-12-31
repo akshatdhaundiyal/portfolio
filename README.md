@@ -2,7 +2,7 @@
 
 An executive-grade, full-stack portfolio platform built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **GSAP**, **Framer Motion**, and **Prisma ORM (PostgreSQL)**.
 
-Designed for an experienced Data Scientist pursuing an MBA, positioning at the intersection of **Technical AI Product Management (AI PM)** and **Senior Applied AI / Machine Learning Engineering**.
+Designed for an experienced Data Scientist moving into AI product management, positioning at the intersection of **Technical AI Product Management (AI PM)** and **Senior Applied AI / Machine Learning Engineering**.
 
 Synthesizes the design principles of **Jackie Hu** and **Jackie Zhang** (tactile editorial artifact skins, prominent metric badges, "Learnt that..." retrospectives, and chalkboard blueprint annotations) with enterprise-grade full-stack architecture.
 
@@ -13,15 +13,15 @@ Synthesizes the design principles of **Jackie Hu** and **Jackie Zhang** (tactile
 1. **Interactive Blackboard System Blueprints (`/`)**:
    - Dynamic 3-pillar architectural switchboard in the hero section allowing recruiters to inspect real engineering schematics:
      - **01 Vision & Edge**: Local YOLOv8 inference pipeline with sub-100ms biometrics and zero-cloud egress.
-     - **02 Enterprise ML**: Compound GLM pricing architecture (Poisson frequency × Gamma severity) unlocking **+$12M in annual premium adjustments** at EXL Service.
-     - **03 Cloud Inference**: Google Vertex AI NLP pipeline extracting unstructured claimant injury severity with **<85ms SLA**.
+     - **02 Enterprise ML**: Compound GLM pricing architecture (Poisson frequency × Gamma severity) projecting **$12M in premium uplift** at EXL Service.
+     - **03 Cloud Inference**: Google Vertex AI NLP pipeline extracting unstructured claimant injury severity.
 
 2. **Polymorphic Physical Artifact Skins**:
    - Case studies rendered as tangible real-world objects (airline boarding passes, vintage CRT phosphor displays, transit tickets, and dark slate frames) rather than generic web cards.
 
-3. **Dynamic Career Experience & Printable Resume (`/resume`)**:
+3. **Short Work History (`/resume`)**:
    - Career history backed by the Prisma `Experience` database model with instant offline fallbacks.
-   - Formatted with `@media print` rules for clean, single-click PDF export suitable for recruiters and executive hiring committees.
+   - Company, role, dates and one plain line each. The full resume is sent on request.
 
 4. **Super Admin Dynamic Studio (`/admin`)**:
    - Passcode-protected administrative studio (`ADMIN_PASSWORD`).
@@ -42,7 +42,7 @@ Synthesizes the design principles of **Jackie Hu** and **Jackie Zhang** (tactile
 ├── app/
 │   ├── page.tsx               # Flagship Editorial Showcase (ISR with 60s cache)
 │   ├── work/page.tsx          # Dedicated Case Studies & Builder Arsenal
-│   ├── resume/page.tsx        # Printable Executive CV (Clean @media print export)
+│   ├── resume/page.tsx        # Short work history; the full resume is sent on request
 │   ├── blog/                  # Technical Papers catalog & dynamic reader ([slug])
 │   ├── about/page.tsx         # Strategic Trajectory & 3-Stage Evolution
 │   ├── admin/                 # Super Admin Studio Workbench & CMS
@@ -58,7 +58,6 @@ Synthesizes the design principles of **Jackie Hu** and **Jackie Zhang** (tactile
 │   │   └── KineticMetricStrip.tsx # Live metrics counter and telemetry
 │   ├── artifacts/             # Physical Polymorphic Artifact Skins
 │   ├── background/            # Subtle neural wireframe terrain canvas & atmospheric dust
-│   ├── resume/                # Printable CV layout & PrintResumeButton
 │   ├── blog/                  # BlogCard and dynamic markdown renderer
 │   └── admin/                 # Studio navigation, forms, and editors
 ├── lib/                       # Prisma client, auth session, domain data services

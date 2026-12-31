@@ -38,14 +38,9 @@
     font-family: var(--font-sans), cursive;
   }
 
-  /* The resume stays plain so it prints cleanly */
-  .resume-plain {
-    --font-sans: var(--font-plain);
-    --font-mono: var(--font-plain);
-    --font-handwritten: var(--font-plain);
-    --font-serif: var(--font-plain);
-    --font-chalk: var(--font-plain);
-    font-family: var(--font-plain), sans-serif;
+  /* Patrick Hand is already narrow: pulled tighter, its letters touch */
+  .font-serif.tracking-tight {
+    letter-spacing: normal;
   }
 }
 
@@ -367,7 +362,7 @@
   box-shadow: 0 0 12px rgba(217, 78, 52, 0.2);
 }
 
-/* Print Stylesheet for Executive Resume & Invoices */
+/* Print styles for pages and invoices */
 @media print {
   @page {
     margin: 1.2cm;
