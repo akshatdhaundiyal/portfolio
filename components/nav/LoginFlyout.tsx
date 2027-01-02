@@ -88,8 +88,8 @@ export default function LoginFlyout({ user, onMouseEnter, onClick }: LoginFlyout
           </svg>
         )}
 
-        <span className="font-mono text-[9px] tracking-widest uppercase text-[#d94e34] dark:text-[#f87171]">
-          {user ? "LOGOUT" : "LOGIN / SIGNUP"}
+        <span className="font-mono text-xs text-[#d94e34] dark:text-[#f87171]">
+          {user ? "logout" : "login / signup"}
         </span>
       </button>
     </div>

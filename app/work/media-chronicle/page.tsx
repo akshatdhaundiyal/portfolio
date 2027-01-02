@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function MediaChroniclePage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-1 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 pb-12 pt-1 sm:px-6 sm:pb-16">
       <h1 className="text-center font-chalk text-4xl font-bold">Media Chronicle</h1>
       <p className="mb-3 text-center font-handwritten text-xl text-neutral-600 dark:text-neutral-400">
         Ask your photos. Nothing leaves your PC. Still being built.

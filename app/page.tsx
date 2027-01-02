@@ -53,7 +53,7 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="relative space-y-20 sm:space-y-28 pb-24">
+    <div className="relative space-y-20 sm:space-y-28 pb-12 sm:pb-16">
       {/* Faint chalk specks behind the hero */}
       <DustField />
 

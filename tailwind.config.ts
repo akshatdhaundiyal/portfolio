@@ -10,6 +10,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Makes border-current/30 and friends work; Tailwind 3 ignores an opacity on currentColor
+        current: "color-mix(in srgb, currentColor calc(<alpha-value> * 100%), transparent)",
         paper: {
           DEFAULT: "#f4ede2",
           dark: "#e7ded0",

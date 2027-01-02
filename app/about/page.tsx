@@ -25,7 +25,7 @@ export default async function AboutPage() {
   const settings = await getWorkspaceSettings();
 
   return (
-    <WalkerStage className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-6 sm:pb-14 space-y-16">
+    <WalkerStage className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 sm:pt-6 sm:pb-16 space-y-16">
       
       {/* 1. Playful Chalkboard Hero */}
       <section className="relative space-y-6 text-center sm:text-left select-none">
@@ -85,7 +85,7 @@ export default async function AboutPage() {
 
       {/* 2. Personal Trajectory: 5 Life Chapters */}
       <section className="space-y-4">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-2">
           <h2 className="font-chalk text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-[#ece5d8]">
             The Journey So Far
           </h2>

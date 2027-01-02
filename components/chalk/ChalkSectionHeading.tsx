@@ -39,7 +39,7 @@ export default function ChalkSectionHeading({
       {actionLink && (
         <Link
           href={actionLink.href}
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors shrink-0 group"
+          className="-my-2 inline-flex items-center gap-1.5 py-2 font-mono text-xs text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors shrink-0 group"
         >
           <span>{actionLink.label}</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

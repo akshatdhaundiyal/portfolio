@@ -34,6 +34,12 @@ export async function POST(req: NextRequest) {
         );
       }
       user = registerUser(username, displayName || username, password, "user");
+      if (!user) {
+        return NextResponse.json(
+          { error: "That username is already taken. Please choose another." },
+          { status: 409 }
+        );
+      }
     } else {
       user = validateCredentials(username, password);
       if (!user) {

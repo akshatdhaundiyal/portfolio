@@ -60,7 +60,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="flex items-center justify-between gap-4 border-b border-black/10 dark:border-white/[0.08] pb-6 font-mono text-xs">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
+          className="-my-2 inline-flex items-center gap-1.5 py-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>All posts</span>

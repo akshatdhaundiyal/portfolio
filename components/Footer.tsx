@@ -10,19 +10,19 @@ const PLATFORM = process.env.NEXT_PUBLIC_PLATFORM_URL || "https://platform.aksha
 
 // The same names as the menu at the top
 const PAGES = [
-  ["Home", "/"],
-  ["About", "/about"],
-  ["Work", "/work"],
-  ["Products", "/products"],
-  ["Writing", "/blog"],
-  ["Experience", "/resume"],
+  ["home", "/"],
+  ["about", "/about"],
+  ["work", "/work"],
+  ["products", "/products"],
+  ["writing", "/blog"],
+  ["experience", "/resume"],
 ];
 
 const ELSEWHERE = [
   ["GitHub", "https://github.com/akshatdhaundiyal"],
   ["LinkedIn", "https://linkedin.com/in/akshatdhaundiyal"],
-  ["Start a project", `${PLATFORM}/inquiry`],
-  ["Client login", `${PLATFORM}/portal`],
+  ["start a project", `${PLATFORM}/inquiry`],
+  ["client login", `${PLATFORM}/portal`],
 ];
 
 const link = "underline-offset-4 hover:text-[#d94e34] hover:underline";
@@ -46,7 +46,7 @@ export default function Footer() {
 
   // content-visibility: the browser skips the footer, swinging legs included, until it is near the screen
   return (
-    <footer className="mx-auto mt-16 w-full max-w-5xl px-4 pb-10 pt-8 [contain-intrinsic-size:auto_18rem] [content-visibility:auto] font-chalk text-neutral-800 dark:text-[#f4ede2] sm:px-6 lg:px-8">
+    <footer id="connect-footer" className="mx-auto mt-16 w-full max-w-6xl px-4 pb-10 pt-8 [contain-intrinsic-size:auto_18rem] [content-visibility:auto] font-chalk text-neutral-800 dark:text-[#f4ede2] sm:px-6 lg:px-8">
       <div className="relative">
         <button
           type="button"
@@ -71,7 +71,7 @@ export default function Footer() {
           </button>
         </div>
         <div className="space-y-2 text-lg sm:text-right">
-          <nav aria-label="Pages" className="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end">
+          <nav aria-label="Pages" className="grid grid-cols-3 gap-x-5 gap-y-1 sm:flex sm:flex-wrap sm:justify-end">
             {PAGES.map(([name, href]) => (
               <Link key={href} href={href} className={link}>{name}</Link>
             ))}
