@@ -271,14 +271,15 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #121316;
+  background: transparent;
 }
+/* Mid grey, so it shows on both the light page and the dark boards */
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(128, 128, 128, 0.45);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(128, 128, 128, 0.7);
 }
 
 /* Handwritten Font Utility */

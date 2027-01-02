@@ -43,21 +43,21 @@ export default function ProductsClient() {
   return (
     <div className="space-y-16 animate-fade-in">
       {/* Currency Switcher Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-xl bg-neutral-900/60 dark:bg-neutral-900/40 border border-neutral-700/60 dark:border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 rounded-xl bg-white dark:bg-neutral-900/40 border border-black/10 dark:border-white/[0.08]">
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
           <span>Secure checkout with Razorpay</span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-neutral-400">Pay in</span>
-          <div className="inline-flex rounded-lg p-1 bg-neutral-800/80 border border-neutral-700 text-xs font-mono">
+          <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">Pay in</span>
+          <div className="inline-flex rounded-lg p-1 bg-black/[0.05] dark:bg-neutral-800/80 border border-black/15 dark:border-neutral-700 text-xs font-mono">
             <button
               onClick={() => setCurrency("INR")}
               className={`px-3 py-1 rounded transition-colors cursor-pointer ${
                 currency === "INR"
                   ? "bg-[#d94e34] text-white font-bold shadow"
-                  : "text-neutral-400 hover:text-white"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               ₹ INR
@@ -67,7 +67,7 @@ export default function ProductsClient() {
               className={`px-3 py-1 rounded transition-colors cursor-pointer ${
                 currency === "USD"
                   ? "bg-[#d94e34] text-white font-bold shadow"
-                  : "text-neutral-400 hover:text-white"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               $ USD
@@ -85,10 +85,7 @@ export default function ProductsClient() {
           return (
             <div
               key={product.slug}
-              className="relative flex flex-col justify-between rounded-2xl bg-[#14181b] border border-neutral-700/80 p-6 sm:p-8 text-[#ece5d8] shadow-xl hover:border-neutral-500 transition-all duration-200"
-              style={{
-                boxShadow: "0 20px 40px -15px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.05)",
-              }}
+              className="relative flex flex-col justify-between rounded-2xl bg-white dark:bg-[#14181b] border border-black/10 dark:border-neutral-700/80 p-6 sm:p-8 text-neutral-900 dark:text-[#ece5d8] shadow-lg dark:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.05)] hover:border-black/25 dark:hover:border-neutral-500 transition-all duration-200"
             >
               {/* Highlight ribbon accent */}
               <div
@@ -110,46 +107,46 @@ export default function ProductsClient() {
                     {product.badge}
                   </span>
 
-                  <span className="text-xs font-mono text-neutral-400 flex items-center gap-1">
+                  <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
                     <Download className="w-3.5 h-3.5 text-rose-400" /> Windows, 64-bit
                   </span>
                 </div>
 
                 {/* Title & Tagline */}
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-serif text-neutral-900 dark:text-white tracking-tight">
                     {product.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-neutral-400 font-sans mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans mt-2 leading-relaxed">
                     {product.tagline}
                   </p>
                 </div>
 
                 {/* Price Display */}
-                <div className="py-4 px-5 rounded-xl bg-neutral-900/90 border border-neutral-800 flex items-baseline justify-between">
+                <div className="py-4 px-5 rounded-xl bg-black/[0.03] dark:bg-neutral-900/90 border border-black/10 dark:border-neutral-800 flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <span className="text-sm text-neutral-400 block">
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400 block">
                       Pay once, it&apos;s yours
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-0.5">
-                      <span className="text-3xl sm:text-4xl font-bold font-mono text-white">
+                      <span className="text-3xl sm:text-4xl font-bold font-mono text-neutral-900 dark:text-white">
                         {currencySymbol}{price.toLocaleString()}
                       </span>
-                      <span className="text-xs font-mono text-neutral-400">{currency}</span>
+                      <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">{currency}</span>
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded">
+                  <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 px-2.5 py-1 rounded">
                     30-day money-back guarantee
                   </span>
                 </div>
 
                 {/* Feature Highlights */}
                 <div className="space-y-3 pt-2">
-                  <div className="text-sm text-neutral-400">
+                  <div className="text-sm text-neutral-600 dark:text-neutral-400">
                     What you get
                   </div>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
                     {product.highlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <CheckCircle2
@@ -164,7 +161,7 @@ export default function ProductsClient() {
               </div>
 
               {/* Action Button */}
-              <div className="pt-8 mt-6 border-t border-neutral-800/80">
+              <div className="pt-8 mt-6 border-t border-black/10 dark:border-neutral-800/80">
                 <button
                   onClick={() => handleBuy(product)}
                   className="w-full py-3.5 px-6 rounded-xl text-white font-medium font-chalk text-lg tracking-wide transition-all duration-150 shadow-lg cursor-pointer flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
@@ -185,7 +182,7 @@ export default function ProductsClient() {
       </div>
 
       {/* FAQ Accordion Section */}
-      <div className="space-y-6 pt-10 border-t border-neutral-700/60 dark:border-white/[0.08]">
+      <div className="space-y-6 pt-10 border-t border-black/10 dark:border-white/[0.08]">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <h3 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-white">
             Before you buy
@@ -198,7 +195,7 @@ export default function ProductsClient() {
             return (
               <div
                 key={idx}
-                className="rounded-xl border border-neutral-700/60 dark:border-neutral-800 bg-[#14181b] overflow-hidden text-[#ece5d8]"
+                className="rounded-xl border border-black/10 dark:border-neutral-800 bg-white dark:bg-[#14181b] overflow-hidden text-neutral-900 dark:text-[#ece5d8]"
               >
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -212,7 +209,7 @@ export default function ProductsClient() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-neutral-400 font-sans leading-relaxed border-t border-neutral-800/80 pt-3">
+                  <div className="px-5 pb-5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans leading-relaxed border-t border-black/10 dark:border-neutral-800/80 pt-3">
                     {faq.a}
                   </div>
                 )}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { ProductConfig, PaymentCurrency, VerifyPaymentResponse } from "@/lib/payments/types";
 
 interface RazorpayCheckoutModalProps {
@@ -197,14 +198,12 @@ export default function RazorpayCheckoutModal({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/80 backdrop-blur-md animate-fade-in">
+  // Drawn on the body, or the sticky header would sit on top of it
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex overflow-y-auto p-4 bg-neutral-950/40 dark:bg-neutral-950/80 backdrop-blur-md animate-fade-in">
       {/* Blackboard container */}
       <div
-        className="relative w-full max-w-lg bg-[#14181b] border border-neutral-700/80 rounded-2xl shadow-2xl p-6 sm:p-8 text-[#ece5d8] overflow-hidden"
-        style={{
-          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.08)",
-        }}
+        className="relative m-auto w-full max-w-lg bg-white dark:bg-[#14181b] border border-black/10 dark:border-neutral-700/80 rounded-2xl shadow-2xl p-6 sm:p-8 text-neutral-900 dark:text-[#ece5d8] overflow-hidden"
       >
         {/* Subtle Chalkboard Texture Accent */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#d94e34] via-[#f59e0b] to-[#10b981]" />
@@ -213,7 +212,7 @@ export default function RazorpayCheckoutModal({
         <button
           onClick={onClose}
           disabled={status === "verifying"}
-          className="absolute top-5 right-5 p-1.5 text-neutral-400 hover:text-white rounded-lg transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5" stroke="currentColor" strokeWidth="2" fill="none">
@@ -226,36 +225,36 @@ export default function RazorpayCheckoutModal({
           /* SUCCESS STATE: TACTILE CONFIRMATION CARD */
           <div className="space-y-6 pt-2 animate-fade-in">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+              <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30">
                 <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </div>
               <div>
-                <span className="text-xs text-emerald-400">
+                <span className="text-xs text-emerald-700 dark:text-emerald-400">
                   Payment received
                 </span>
-                <h3 className="text-xl font-bold font-chalk text-white">Order Confirmed</h3>
+                <h3 className="text-xl font-bold font-chalk text-neutral-900 dark:text-white">Order Confirmed</h3>
               </div>
             </div>
 
             {/* Product & Receipt Stamp */}
-            <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-700/60 space-y-3 relative overflow-hidden">
+            <div className="p-4 rounded-xl bg-black/[0.03] dark:bg-neutral-900/90 border border-black/10 dark:border-neutral-700/60 space-y-3 relative overflow-hidden">
               <div className="flex justify-between items-start">
                 <div>
-                  <div className="text-sm font-semibold text-neutral-200">{fulfillment.productName}</div>
-                  <div className="text-xs font-mono text-neutral-400">Receipt: {fulfillment.receiptNumber}</div>
+                  <div className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">{fulfillment.productName}</div>
+                  <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400">Receipt: {fulfillment.receiptNumber}</div>
                 </div>
                 {/* Traditional Seal Aesthetic */}
-                <div className="px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-400 text-xs bg-emerald-950/30">
+                <div className="px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-700 dark:text-emerald-400 text-xs bg-emerald-50 dark:bg-emerald-950/30">
                   Paid
                 </div>
               </div>
 
               {/* Fulfillment Token or Booking Link */}
               {fulfillment.fulfillmentToken && (
-                <div className="pt-2 border-t border-neutral-800 space-y-1.5">
-                  <div className="text-xs text-neutral-400 flex justify-between items-center">
+                <div className="pt-2 border-t border-black/10 dark:border-neutral-800 space-y-1.5">
+                  <div className="text-xs text-neutral-600 dark:text-neutral-400 flex justify-between items-center">
                     <span>
                       {fulfillment.deliverableType === "license_key"
                         ? "Cryptographic License Key (3 PCs):"
@@ -263,20 +262,20 @@ export default function RazorpayCheckoutModal({
                     </span>
                     <button
                       onClick={handleCopyToken}
-                      className="text-xs text-amber-400 hover:text-amber-300 font-mono flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 font-mono flex items-center gap-1 cursor-pointer"
                     >
                       {copied ? "✓ Copied" : "Copy string"}
                     </button>
                   </div>
-                  <div className="p-2.5 rounded bg-black/60 border border-neutral-800 font-mono text-xs sm:text-sm text-amber-300 tracking-wider break-all select-all">
+                  <div className="p-2.5 rounded bg-black/[0.04] dark:bg-black/60 border border-black/10 dark:border-neutral-800 font-mono text-xs sm:text-sm text-amber-800 dark:text-amber-300 tracking-wider break-all select-all">
                     {fulfillment.fulfillmentToken}
                   </div>
                 </div>
               )}
 
-              <p className="text-xs text-neutral-400 leading-relaxed">
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                 {fulfillment.message} A copy of this receipt and onboarding instructions have also been sent to{" "}
-                <strong className="text-neutral-200">{email}</strong>.
+                <strong className="text-neutral-800 dark:text-neutral-200">{email}</strong>.
               </p>
             </div>
 
@@ -292,18 +291,18 @@ export default function RazorpayCheckoutModal({
           <div className="space-y-6 pt-2">
             {/* Header with Product Info */}
             <div className="space-y-1">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between pr-8">
                 <span className="text-xs text-[#d94e34] font-bold">
                   {product.badge}
                 </span>
 
                 {/* Currency Switcher */}
-                <div className="inline-flex rounded-lg p-0.5 bg-neutral-900 border border-neutral-700 text-xs font-mono">
+                <div className="inline-flex rounded-lg p-0.5 bg-black/[0.05] dark:bg-neutral-900 border border-black/15 dark:border-neutral-700 text-xs font-mono">
                   <button
                     type="button"
                     onClick={() => setCurrency("INR")}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
-                      currency === "INR" ? "bg-[#d94e34] text-white font-bold" : "text-neutral-400 hover:text-white"
+                      currency === "INR" ? "bg-[#d94e34] text-white font-bold" : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
                     ₹ INR
@@ -312,7 +311,7 @@ export default function RazorpayCheckoutModal({
                     type="button"
                     onClick={() => setCurrency("USD")}
                     className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
-                      currency === "USD" ? "bg-[#d94e34] text-white font-bold" : "text-neutral-400 hover:text-white"
+                      currency === "USD" ? "bg-[#d94e34] text-white font-bold" : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
                     $ USD
@@ -320,30 +319,30 @@ export default function RazorpayCheckoutModal({
                 </div>
               </div>
 
-              <h2 className="text-2xl font-bold font-chalk text-white">{product.title}</h2>
-              <p className="text-xs text-neutral-400 leading-relaxed">{product.tagline}</p>
+              <h2 className="text-2xl font-bold font-chalk text-neutral-900 dark:text-white">{product.title}</h2>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">{product.tagline}</p>
             </div>
 
             {/* Price Banner */}
-            <div className="p-3.5 rounded-xl bg-neutral-900/80 border border-neutral-700/60 flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-black/[0.03] dark:bg-neutral-900/80 border border-black/10 dark:border-neutral-700/60 flex items-center justify-between">
               <div>
-                <span className="text-xs text-neutral-400 block">Total, paid once</span>
-                <span className="text-2xl font-bold text-white font-mono">
+                <span className="text-xs text-neutral-600 dark:text-neutral-400 block">Total, paid once</span>
+                <span className="text-2xl font-bold text-neutral-900 dark:text-white font-mono">
                   {currencySymbol}
                   {currentPrice.toLocaleString()}
                 </span>
-                <span className="text-[11px] text-neutral-400 ml-1.5">{currency}</span>
+                <span className="text-[11px] text-neutral-600 dark:text-neutral-400 ml-1.5">{currency}</span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded block">
+                <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded block">
                   30-DAY MONEY-BACK
                 </span>
-                <span className="text-[10px] text-neutral-400 mt-1 block">Instant Digital Delivery</span>
+                <span className="text-[10px] text-neutral-600 dark:text-neutral-400 mt-1 block">Instant Digital Delivery</span>
               </div>
             </div>
 
             {errorMessage && (
-              <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 text-xs text-red-300">
+              <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-500/40 text-xs text-red-700 dark:text-red-300">
                 {errorMessage}
               </div>
             )}
@@ -351,8 +350,8 @@ export default function RazorpayCheckoutModal({
             {/* Checkout Form */}
             <form onSubmit={handleProceedToPayment} className="space-y-4">
               <div>
-                <label className="block text-xs font-mono text-neutral-300 mb-1">
-                  Delivery Email Address <span className="text-red-400">*</span>
+                <label className="block text-xs font-mono text-neutral-700 dark:text-neutral-300 mb-1">
+                  Delivery Email Address <span className="text-red-600 dark:text-red-400">*</span>
                 </label>
                 <input
                   type="email"
@@ -360,21 +359,21 @@ export default function RazorpayCheckoutModal({
                   placeholder="you@domain.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900/90 border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#d94e34] font-sans"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-black/[0.03] dark:bg-neutral-900/90 border border-black/15 dark:border-neutral-700 text-sm text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-[#d94e34] font-sans"
                 />
-                <span className="text-[11px] text-neutral-400 mt-1 block">
+                <span className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1 block">
                   Your cryptographic license key and receipt will be sent here.
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-neutral-300 mb-1">Full Name (Optional)</label>
+                <label className="block text-xs font-mono text-neutral-700 dark:text-neutral-300 mb-1">Full Name (Optional)</label>
                 <input
                   type="text"
                   placeholder="Akshat Dhaundiyal"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-900/90 border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#d94e34] font-sans"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-black/[0.03] dark:bg-neutral-900/90 border border-black/15 dark:border-neutral-700 text-sm text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:border-[#d94e34] font-sans"
                 />
               </div>
 
@@ -397,9 +396,9 @@ export default function RazorpayCheckoutModal({
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-3 text-[11px] font-mono text-neutral-400 pt-1">
+              <div className="flex items-center justify-center gap-3 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 pt-1">
                 <span className="flex items-center gap-1">
-                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                   256-Bit Encrypted
@@ -413,6 +412,7 @@ export default function RazorpayCheckoutModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

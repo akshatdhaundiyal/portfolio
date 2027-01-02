@@ -61,7 +61,7 @@ const LESSONS = [
 
 export default function NowSentinelPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-1 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 pb-12 pt-1 sm:px-6 sm:pb-16">
       <h1 className="text-center font-chalk text-4xl font-bold">NowSentinel</h1>
       <p className="mb-3 text-center font-handwritten text-lg text-neutral-600 dark:text-neutral-400">
         A copilot for IT incidents. It runs; version 2 is partly built.

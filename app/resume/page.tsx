@@ -46,7 +46,7 @@ export default async function ExperiencePage() {
   const ask = `mailto:${settings.contactEmail}?subject=${encodeURIComponent("Could I see your resume?")}&body=${encodeURIComponent("Hi Akshat,\n\nCould you send me your resume? It's for: ")}`;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-4 pt-6 font-chalk sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-3xl px-4 pb-12 pt-6 font-chalk sm:px-6 sm:pb-16 sm:pt-12">
       <h1 className="text-4xl font-bold text-neutral-900 dark:text-white sm:text-6xl">Where I&apos;ve worked.</h1>
       <p className="mt-2 font-sans text-neutral-600 dark:text-neutral-300">
         The short version. <Link href="/about" className="underline decoration-[#d94e34] underline-offset-4">The long one has a truck in it</Link>.

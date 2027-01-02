@@ -54,7 +54,7 @@ export default function BlogCard({ blog }: Props) {
 
           <ChalkButton
             href={`/blog/${blog.slug}`}
-            variant="ghost"
+            variant="ghost" className="shrink-0 whitespace-nowrap"
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           >
             Read it

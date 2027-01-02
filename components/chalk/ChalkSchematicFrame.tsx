@@ -22,7 +22,7 @@ export default function ChalkSchematicFrame({
 
   return (
     <div
-      className={`relative rounded-xl bg-[#14161f] border border-white/10 overflow-hidden shadow-2xl transition-all duration-300 ${className}`}
+      className={`relative rounded-2xl bg-[#1a2220] border-4 border-[#8d6e52] overflow-hidden shadow-lg transition-all duration-300 ${className}`}
       style={{
         backgroundImage:
           "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0)",
@@ -30,7 +30,7 @@ export default function ChalkSchematicFrame({
       }}
     >
       {/* Blackboard Top Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.08] bg-[#0f1118]/80 text-xs font-mono">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.08] bg-black/20 text-xs font-mono">
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-white/20 border border-white/30" />
           <span

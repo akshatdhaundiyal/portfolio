@@ -120,7 +120,7 @@ export default function Navbar() {
     {/* Sticky with a negative top: the spare top padding scrolls away, so the header shrinks without changing
         height (a height change would shift the page and make the shrink flicker). */}
     <header
-      className={`${isAdmin ? "relative" : "sticky -top-2 sm:-top-6 lg:-top-9 print:static"} w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-3 sm:pb-4 lg:pb-6 select-none z-50 pointer-events-auto px-4 sm:px-6`}
+      className={`${isAdmin ? "relative" : "sticky -top-2 sm:-top-6 lg:-top-9 print:static"} w-full flex flex-col items-center pt-4 sm:pt-8 lg:pt-12 pb-3 sm:pb-4 lg:pb-6 select-none z-50 pointer-events-auto px-4 sm:px-6 lg:px-8`}
       onMouseLeave={handleMouseLeave}
     >
       {/* Background is its own layer: a blur on the header itself would trap the fixed menu and login modal */}
@@ -130,11 +130,11 @@ export default function Navbar() {
       />
 
       {/* Mobile / Tablet Top Bar (< lg) */}
-      <div className="w-full max-w-4xl flex lg:hidden items-center justify-between py-2">
+      <div className="w-full max-w-6xl flex lg:hidden items-center justify-between py-2">
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="relative px-3 py-1 font-chalk font-bold text-3xl tracking-tight text-neutral-800 dark:text-[#ece5d8] transition-transform active:scale-95 flex items-center justify-center"
+          className="relative -ml-3 px-3 py-1 font-chalk font-bold text-3xl tracking-tight text-neutral-800 dark:text-[#ece5d8] transition-transform active:scale-95 flex items-center justify-center"
           title="Home"
         >
           <span>:)</span>
@@ -164,7 +164,7 @@ export default function Navbar() {
           {/* Chalk Hamburger / Close Toggle */}
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="p-2 text-neutral-800 dark:text-[#ece5d8] hover:text-[#d94e34] dark:hover:text-[#f87171] transition-transform active:scale-95 cursor-pointer"
+            className="-mr-2 p-2 text-neutral-800 dark:text-[#ece5d8] hover:text-[#d94e34] dark:hover:text-[#f87171] transition-transform active:scale-95 cursor-pointer"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -185,7 +185,7 @@ export default function Navbar() {
       </div>
 
       {/* Hand-Drawn Navigation Cluster (Desktop >= lg) */}
-      <nav className={`hidden lg:flex items-center gap-4 xl:gap-7 font-chalk text-2xl xl:text-3xl text-neutral-800 dark:text-[#ece5d8] transition duration-200 motion-reduce:transition-none ${compact ? "scale-90" : ""}`}>
+      <nav className="hidden w-full max-w-6xl items-center justify-between font-chalk text-2xl text-neutral-800 dark:text-[#ece5d8] lg:flex xl:px-8 xl:text-[1.65rem]">
         
         {/* ITEM 0: :) (Smiley with Red Sunburst Rays) */}
         <div
@@ -195,7 +195,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            className="relative px-3 py-1 flex items-center justify-center font-bold tracking-tight transition-transform hover:scale-110"
+            className="relative -ml-3 px-3 py-1 flex items-center justify-center font-bold tracking-tight transition-transform hover:scale-110"
             title="Home"
           >
             <span>:)</span>
@@ -251,7 +251,7 @@ export default function Navbar() {
             onBlur={handleMouseLeave}
             className="relative px-4 py-1 font-normal tracking-wide transition-colors"
           >
-            <span>Work</span>
+            <span>work</span>
             {activeItem === "work" && <HandDrawnOvalSvg />}
           </Link>
 
@@ -271,7 +271,7 @@ export default function Navbar() {
             onBlur={handleMouseLeave}
             className="relative px-4 py-1 font-normal tracking-wide transition-colors"
           >
-            <span>Products</span>
+            <span>products</span>
             {activeItem === "products" && <HandDrawnOvalSvg />}
           </Link>
 
@@ -335,7 +335,7 @@ export default function Navbar() {
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
           >
-            <span>Connect</span>
+            <span>connect</span>
             {activeItem === "connect" && <HandDrawnOvalSvg />}
           </button>
 
@@ -439,7 +439,7 @@ export default function Navbar() {
         <div className="flex items-center pl-3 sm:pl-4 border-l border-neutral-300 dark:border-neutral-700">
           <button
             onClick={toggleTheme}
-            className="p-1 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-transform hover:scale-110 cursor-pointer"
+            className="-mr-1 p-1 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-transform hover:scale-110 cursor-pointer"
             title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
             aria-label="Toggle Theme"
           >
@@ -459,7 +459,7 @@ export default function Navbar() {
 
       {/* Mobile Chalk Drawer Overlay (< lg) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-[60px] sm:top-[76px] bottom-0 z-40 bg-[#f6f4ee]/98 dark:bg-[#121316]/98 backdrop-blur-md flex flex-col items-center justify-start pt-8 pb-16 px-6 overflow-y-auto lg:hidden border-t border-neutral-200 dark:border-neutral-800 transition-all animate-fadeIn">
+        <div className="fixed inset-x-0 top-[60px] sm:top-[76px] bottom-0 z-40 bg-[#f6f4ee]/[0.98] dark:bg-[#121316]/[0.98] backdrop-blur-md flex flex-col items-center justify-start pt-8 pb-16 px-6 overflow-y-auto lg:hidden border-t border-neutral-200 dark:border-neutral-800 transition-all animate-fadeIn">
           <nav className="flex flex-col items-center gap-6 font-chalk text-3xl sm:text-4xl text-neutral-800 dark:text-[#ece5d8] w-full max-w-xs">
             <Link
               href="/"
@@ -484,7 +484,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="relative px-6 py-2 tracking-wide transition-transform active:scale-95 text-center"
             >
-              <span>Work</span>
+              <span>work</span>
               {pathname.startsWith("/work") && <HandDrawnOvalSvg />}
             </Link>
 
@@ -493,7 +493,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="relative px-6 py-2 tracking-wide transition-transform active:scale-95 text-center"
             >
-              <span>Products</span>
+              <span>products</span>
               {pathname.startsWith("/products") && <HandDrawnOvalSvg />}
             </Link>
 
@@ -526,7 +526,7 @@ export default function Navbar() {
               }}
               className="relative px-6 py-2 tracking-wide transition-transform active:scale-95 text-center text-neutral-800 dark:text-[#ece5d8] cursor-pointer"
             >
-              <span>Connect</span>
+              <span>connect</span>
             </button>
 
             {/* Mobile Auth Button */}
