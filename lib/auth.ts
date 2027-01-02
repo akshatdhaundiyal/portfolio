@@ -151,8 +151,11 @@ export function validateCredentials(username?: string, password?: string): AuthU
   return null;
 }
 
-export function registerUser(username: string, displayName: string, password: string, role: UserRole = "user"): AuthUser {
+/** Returns null when the username is already taken. */
+export function registerUser(username: string, displayName: string, password: string, role: UserRole = "user"): AuthUser | null {
   const cleanUsername = username.toLowerCase().trim();
+  if (USERS[cleanUsername]) return null;
+
   const newUser: AuthUser = {
     username: cleanUsername,
     role,
